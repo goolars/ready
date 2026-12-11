@@ -276,7 +276,27 @@ main { position:relative; z-index:1; }
   </section>
 </main>
 
+<script src="static/local.js"></script>
 <script>
+/* With the server (laptop or any host running server.py) the page asks it, and the language model writes the tips.
+   Hosted as plain files (GitHub Pages) there is no server, so the same calculations run here in the browser (static/local.js). */
+const STATIC_SITE = false;  // build_site.sh sets this to true for the GitHub Pages copy
+async function call(path, opts = {}) {
+  if (!STATIC_SITE) return fetch(path, opts);
+  const reply = (ok, data) => ({ ok, status: ok ? 200 : 400, json: async () => data });
+  try {
+    const q = new URL(path, location.href).searchParams, demo = path.match(/^api\/demo\/([^?]+)/);
+    if (path === 'api/demo') return reply(true, await ReadyLocal.demoList());
+    if (demo) {
+      const age = q.get('age');
+      if (age !== null && !(age !== '' && isFinite(+age))) return reply(false, { detail: 'age must be a number' });
+      return reply(true, await ReadyLocal.demo(decodeURIComponent(demo[1]), age, q.get('sex')));
+    }
+    if (path === 'api/eeg') return reply(true, await ReadyLocal.eeg(opts.body.get('file'), opts.body.get('age'), opts.body.get('sex')));
+    if (path === 'api/profile') return reply(true, await ReadyLocal.profile(JSON.parse(opts.body)));
+  } catch (e) { return reply(false, { detail: e.message }); }
+  return reply(false, { detail: 'Not Found' });
+}
 const $ = id => document.getElementById(id);
 const ord = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({1:'st',2:'nd',3:'rd'}[n % 10] || 'th'));
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -502,7 +522,7 @@ async function upload(f) {
   $('drop').classList.add('busy'); $('eegErr').textContent = ''; $('eegOk').hidden = true;
   const fd = new FormData(); fd.append('file', f); fd.append('age', S.age || 30); fd.append('sex', S.sex);
   try {
-    const r = await fetch('/api/eeg', { method:'POST', body:fd }); const d = await r.json();
+    const r = await call('api/eeg', { method:'POST', body:fd }); const d = await r.json();
     if (!r.ok) throw new Error(d.detail || 'Could not read this file.');
     if (!d.quality_ok) throw new Error('This recording is too noisy to use: ' + d.quality_issues.join('; ') + '.');
     showEeg(d, f.name);
@@ -514,13 +534,13 @@ $('file').onchange = e => upload(e.target.files[0]);
 ['dragleave','drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
 $('drop').addEventListener('drop', e => upload(e.dataTransfer.files[0]));
 let DEMO = [];
-fetch('/api/demo').then(r => r.json()).then(list => { DEMO = list; list.forEach((p, i) => {
+call('api/demo').then(r => r.json()).then(list => { DEMO = list; list.forEach((p, i) => {
   const b = document.createElement('button'), name = 'Sample ' + (i + 1);
   b.className = 'chip'; b.textContent = name;
   b.onclick = async () => {
     $('drop').classList.add('busy'); $('eegOk').hidden = true; $('eegErr').textContent = '';
     try {
-      const r = await fetch(`/api/demo/${p.id}?age=${S.age || 30}&sex=${encodeURIComponent(S.sex)}`, { method:'POST' }), d = await r.json();
+      const r = await call(`api/demo/${p.id}?age=${S.age || 30}&sex=${encodeURIComponent(S.sex)}`, { method:'POST' }), d = await r.json();
       if (!r.ok || !d.alpha) throw new Error('This sample could not be loaded. Try another one.');
       showEeg(d, name);
     } catch (e) { $('eegErr').textContent = e.message; }
@@ -660,7 +680,7 @@ $('tmtNext').onclick = () => go('results');
 /* example result */
 async function openExample() {
   reset(); Object.assign(S, EXAMPLE, { sample:true });
-  try { if (DEMO.length) { const d = await (await fetch(`/api/demo/${DEMO[0].id}?age=${S.age}&sex=${S.sex}`, { method:'POST' })).json(); S.eeg = d.alpha; S.spec = d.features.spectrum; } } catch (e) {}
+  try { if (DEMO.length) { const d = await (await call(`api/demo/${DEMO[0].id}?age=${S.age}&sex=${S.sex}`, { method:'POST' })).json(); S.eeg = d.alpha; S.spec = d.features.spectrum; } } catch (e) {}
   go('results');
 }
 $('exLink').onclick = openExample;
@@ -699,7 +719,7 @@ async function buildResults() {
     rt_ms:S.rt, tmt_ratio:S.tmt, mem_silent:S.memSilent, mem_sound:S.memSound, mem_rounds:S.rounds };
   let d;
   try {
-    const r = await fetch('/api/profile', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) });
+    const r = await call('api/profile', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) });
     d = await r.json(); if (!r.ok || !Array.isArray(d.plan)) throw new Error(r.status);
   } catch (e) { $('resLoading').textContent = 'Something went wrong. Please try again.'; return; }
   $('exPill').hidden = !S.sample;

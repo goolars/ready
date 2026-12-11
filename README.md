@@ -2,11 +2,11 @@
 
 Three short browser tests and an optional EEG recording become a study plan with clear actions.
 
-**[Try it live](https://rental-active-href-changing.trycloudflare.com)** · **[Watch the 55-second demo](https://claude.ai/artifact/5RYhWdf22WBNHhuWAy9RcF)**
+**[Try it live](https://goolars.github.io/ready/)** · **[Watch the 55-second demo](https://claude.ai/artifact/5RYhWdf22WBNHhuWAy9RcF)**
 
 [![Ready demo video](docs/demo_poster.jpg)](https://claude.ai/artifact/5RYhWdf22WBNHhuWAy9RcF)
 
-The live link runs from our laptop during NY HACKS 2026; to run it yourself, see [Run](#run).
+The live site runs entirely in your browser, so your recordings and results never leave your device. Its tips come from the built-in rules. The version where a language model writes the tips runs from our laptop while it is on: [Ready with AI tips](https://rental-active-href-changing.trycloudflare.com). To run it yourself, see [Run](#run).
 
 - **Memory, with and without sound:** 8 rounds of 7 digits. Half the rounds play background sound, so you see whether sound costs you recall. This decides *where* you study.
 - **Speed:** a 10-trial reaction test, scored against age- and sex-matched norms.
@@ -31,7 +31,11 @@ echo "ADAPTION_API_KEY=your-key" > .env   # optional; without it the built-in ti
 uvicorn server:app --port 8000
 ```
 
-Open http://localhost:8000. To use the fine-tuned model from any OpenAI-compatible server (Ollama, vLLM, LM Studio), set `PROFILE_BACKEND=openai`, `OPENAI_BASE_URL` and `OPENAI_MODEL`.
+Open http://localhost:8000.
+
+Browser-only copy: `bash build_site.sh` builds `_site/`, the folder GitHub Pages serves (see `.github/workflows/pages.yml`). There, `static/local.js` repeats the server's calculations: the plan rules and percentiles from `server.py`, and the EEG steps from `features.py` (MNE's 1–45 Hz filter, the Welch spectrum, the FOOOF peak fit with scipy's bounded least squares). We checked it against the server on 3,000 random test results and 44 recordings. The plans were identical, and so was every EEG number.
+
+To use the fine-tuned model from any OpenAI-compatible server (Ollama, vLLM, LM Studio), set `PROFILE_BACKEND=openai`, `OPENAI_BASE_URL` and `OPENAI_MODEL`.
 
 ## Data
 
