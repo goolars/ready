@@ -36,6 +36,6 @@ Open http://localhost:8000. To use the fine-tuned model from any OpenAI-compatib
 ## Data
 
 - **Norms:** reaction time, trail-test ratio and alpha frequency, fitted on MPI-LEMON and SRM (`norms.json`).
-- **Sample recordings:** `demo_files/` contains eight resting recordings from the SRM dataset (OpenNeuro ds003775, CC0).
+- **Sample recordings:** `demo_files/` contains two resting recordings from the SRM dataset (OpenNeuro ds003775, CC0).
 
 Ready is a study tool, not a medical test.
