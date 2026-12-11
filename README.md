@@ -6,7 +6,7 @@ Three short browser tests and an optional EEG recording become a study plan with
 
 [![Ready demo video](docs/demo_poster.jpg)](https://claude.ai/artifact/5RYhWdf22WBNHhuWAy9RcF)
 
-The live site runs entirely in your browser, so your recordings and results never leave your device. Its tips come from the built-in rules. The version where a language model writes the tips runs from our laptop while it is on: [Ready with AI tips](https://rental-active-href-changing.trycloudflare.com). To run it yourself, see [Run](#run).
+The live site runs entirely in your browser, so your recordings and results never leave your device. Its tips come from the built-in rules. The version where a language model writes the tips runs from our laptop while it is on: [Ready with AI tips](https://tokyo-analyses-calcium-giant.trycloudflare.com). To run it yourself, see [Run](#run).
 
 - **Memory, with and without sound:** 8 rounds of 7 digits. Half the rounds play background sound, so you see whether sound costs you recall. This decides *where* you study.
 - **Speed:** a 10-trial reaction test, scored against age- and sex-matched norms.
