@@ -232,7 +232,7 @@ main { position:relative; z-index:1; }
     <div class="card form">
       <div class="field"><label for="age">Age</label><input class="age" id="age" type="number" inputmode="numeric" min="16" max="90"></div>
       <div class="field"><label>Sex</label><div class="seg" data-k="sex"><button data-v="female">Female</button><button data-v="male">Male</button><button data-v="" class="on">Skip</button></div></div>
-      <div class="field"><label>Do you read A, B, C every day?</label><div class="seg" data-k="alphabet"><button data-v="latin" class="on">Yes</button><button data-v="other">No</button></div></div>
+      <div class="field"><label>Your first language is written in</label><div class="seg" data-k="alphabet"><button data-v="latin" class="on">A–Z</button><button data-v="other">Another script</button></div></div>
     </div>
     <div class="stack" style="gap:8px">
       <span class="glabel">Today <span>· for the tests you're about to take</span></span>
@@ -419,7 +419,7 @@ function drawBrain() {
   const avail = innerHeight - top;
   wrap.style.top = top + 'px';
   if (avail < 80) { wrap.style.display = 'none'; return; }
-  const W = Math.max(vw * 0.86, 620), k = W / 1000, drawH = Math.min(760 * k, avail + 4), dpr = Math.min(2, devicePixelRatio || 1);
+  const W = Math.max(vw * 0.86, 620, avail * 2.35)  /* the window bottom always cuts through the cerebrum (above y≈425 of 1000), so the underside never shows */, k = W / 1000, drawH = Math.min(760 * k, avail + 4), dpr = Math.min(2, devicePixelRatio || 1);
   let cv = wrap.querySelector('canvas'); if (!cv) { cv = document.createElement('canvas'); wrap.appendChild(cv); }
   Object.assign(cv.style, { width:W + 'px', height:drawH + 'px', left:(vw - W) / 2 + 'px' });
   cv.width = Math.round(W * dpr); cv.height = Math.round(drawH * dpr);
