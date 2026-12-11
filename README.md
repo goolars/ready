@@ -2,6 +2,12 @@
 
 Three short browser tests and an optional EEG recording become a study plan with clear actions.
 
+**[Try it live](https://shell-bet-scheduling-mainland.trycloudflare.com)** · **[Watch the 55-second demo](https://claude.ai/artifact/5RYhWdf22WBNHhuWAy9RcF)**
+
+[![Ready demo video](docs/demo_poster.jpg)](https://claude.ai/artifact/5RYhWdf22WBNHhuWAy9RcF)
+
+The live link runs from our laptop during NY HACKS 2026; to run it yourself, see [Run](#run).
+
 - **Memory, with and without sound:** 8 rounds of 7 digits. Half the rounds play background sound, so you see whether sound costs you recall. This decides *where* you study.
 - **Speed:** a 10-trial reaction test, scored against age- and sex-matched norms.
 - **Switching:** a two-part trail test (numbers, then numbers and letters). It decides whether you should study one subject per block or mix topics.
@@ -30,6 +36,6 @@ Open http://localhost:8000. To use the fine-tuned model from any OpenAI-compatib
 ## Data
 
 - **Norms:** reaction time, trail-test ratio and alpha frequency, fitted on MPI-LEMON and SRM (`norms.json`).
-- **Sample recordings:** `demo_files/` contains two resting recordings from the SRM dataset (OpenNeuro ds003775, CC0).
+- **Sample recordings:** `demo_files/` contains eight resting recordings from the SRM dataset (OpenNeuro ds003775, CC0).
 
 Ready is a study tool, not a medical test.
