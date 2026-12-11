@@ -59,11 +59,18 @@ main.wide { max-width:960px; }
 @media (min-width:820px) { .landing { grid-template-columns:1.05fr 1fr; gap:48px; } }
 .example { padding:20px; display:flex; flex-direction:column; gap:18px; cursor:pointer; transition:transform .2s; text-align:left; font:inherit; }
 .example:hover { transform:translateY(-2px); }
-.ex-top { display:flex; justify-content:space-between; font-size:13px; color:rgba(240,232,255,.6); }
-.ex-row { display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:1px solid rgba(255,255,255,.1); }
-.ex-row:first-of-type { border-top:0; padding-top:0; }
-.ex-row small { font-size:13px; color:#f9a8d4; font-weight:600; }
+.ex-foot { display:flex; justify-content:space-between; font-size:13px; color:rgba(240,232,255,.6); padding-top:14px; border-top:1px solid rgba(255,255,255,.1); }
+.ex-row { display:flex; flex-direction:column; gap:10px; }
 .ex-row b { font-size:19px; font-weight:650; color:#fff; }
+.exlink { display:none; }
+@media (max-width:819px) { .example { display:none; } .exlink { display:inline-flex; } }
+
+/* giant brain under the landing block: fixed, clipped at the bottom of the window, never scrolls */
+body.lock { overflow:hidden; }
+main { position:relative; z-index:1; }
+#brainWrap { position:fixed; left:0; right:0; bottom:0; top:100%; overflow:hidden; pointer-events:none; z-index:0; }
+#brainWrap canvas { position:absolute; top:0; opacity:0; transform:translateY(28px); transition:opacity 1s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+#brainWrap.on canvas { opacity:1; transform:none; }
 
 /* form */
 .form { padding:4px 20px; }
@@ -125,8 +132,34 @@ main.wide { max-width:960px; }
 .plan { display:flex; flex-direction:column; gap:12px; }
 .prow { display:grid; grid-template-columns:1fr; gap:18px; padding:22px; }
 @media (min-width:760px) { .prow { grid-template-columns:1.15fr 1fr; gap:32px; align-items:center; } }
-.plabel { font-size:13px; font-weight:600; color:var(--pink); }
-.paction { display:block; font-size:22px; font-weight:700; letter-spacing:-.01em; line-height:1.2; margin:4px 0 6px; }
+.rhead { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.rhead .pill { align-self:center; }
+.ahead { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+.paction { font-size:22px; font-weight:700; letter-spacing:-.01em; line-height:1.2; }
+.start { font-size:12px; font-weight:600; color:#fff; background:var(--pink); border-radius:6px; padding:3px 8px; }
+.vcap b { color:var(--ink); font-weight:600; }
+.cols { display:flex; gap:8px; align-items:stretch; height:128px; }
+.cols.short { height:64px; gap:5px; }
+.col { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.col em { font-style:normal; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.col span { font-size:12px; color:var(--faint); }
+.cbar { flex:1; width:100%; display:flex; align-items:flex-end; background:var(--soft); border-radius:6px; overflow:hidden; }
+.cbar i { display:block; width:100%; height:0; border-radius:6px; transition:height .8s cubic-bezier(.2,.8,.2,1); }
+.legend, .mcard .mhead .legend { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:400; color:var(--muted); }
+.legend i { width:8px; height:8px; border-radius:2px; margin-left:6px; }
+/* next session: the plan turned into one hour */
+.chips { display:flex; gap:6px; flex-wrap:wrap; }
+.chip { font-size:12px; font-weight:600; color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:4px 10px; }
+.sess { display:flex; gap:3px; height:46px; }
+.sess i { display:flex; align-items:center; justify-content:center; font-style:normal; font-size:12px; font-weight:600; color:#fff; border-radius:7px; min-width:0; overflow:hidden; white-space:nowrap;
+  transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.2,.8,.2,1); }
+.sess.go i { transform:none; }
+.taxis { display:flex; justify-content:space-between; font-size:12px; color:var(--faint); margin-top:-4px; }
+.days { display:grid; grid-template-columns:repeat(8, 1fr); gap:5px; }
+.days div { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11px; color:var(--faint); }
+.days b { width:100%; height:10px; border-radius:5px; background:var(--soft); }
+.days .on b { background:var(--brand); }
+.days .on { color:var(--ink); font-weight:600; }
 .ptip { color:var(--muted); font-size:15px; }
 .viz { display:flex; flex-direction:column; gap:8px; }
 .vcap { font-size:13px; color:var(--muted); }
@@ -148,7 +181,7 @@ main.wide { max-width:960px; }
 .dark .scale .band { background:rgba(255,255,255,.16); }
 .dark .scale .mk { border-color:var(--deep); }
 .also { display:grid; grid-template-columns:1fr; gap:12px; }
-@media (min-width:760px) { .also { grid-template-columns:1fr 1.4fr; } }
+@media (min-width:760px) { .also { grid-template-columns:1fr 1fr; } }
 .mcard { padding:20px; display:flex; flex-direction:column; gap:12px; }
 .mcard .mhead { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
 .mcard .mhead b { font-size:15px; }
@@ -172,6 +205,7 @@ main.wide { max-width:960px; }
 </style>
 </head>
 <body>
+<div id="brainWrap" aria-hidden="true"></div>
 <header>
   <div class="hwrap"><div class="logo" id="home"><i></i>Ready</div><div class="step" id="step"></div></div>
   <div class="progress"><div id="prog"></div></div>
@@ -183,13 +217,12 @@ main.wide { max-width:960px; }
     <div class="landing">
       <div class="stack" style="gap:18px">
         <h1>How do you study best?</h1>
-        <p class="sub">Three short tests. A study plan built on your own results.</p>
-        <div class="row" style="margin-top:6px"><button class="btn primary" id="startBtn">Start · 3 min</button></div>
+        <div class="row" style="margin-top:6px"><button class="btn primary" id="startBtn">Start · 3 min</button><button class="btn exlink" id="exLink">See an example</button></div>
       </div>
       <div class="card dark example" id="exampleCard" role="button" tabindex="0">
-        <div class="ex-top"><span>Example result</span><span>See it →</span></div>
-        <div class="ex-row"><small>Where</small><b>Study in silence</b><div class="viz" id="exWhere"></div></div>
-        <div class="ex-row"><small>Switching</small><b>One subject per block</b><div class="viz" id="exMix"></div></div>
+        <div class="ex-row"><b>Study in silence</b><div class="viz" id="exWhere"></div></div>
+        <div class="ex-row"><b>One subject per block</b><div class="viz" id="exMix"></div></div>
+        <div class="ex-foot"><span>Example result</span><span>See it →</span></div>
       </div>
     </div>
   </section>
@@ -199,7 +232,7 @@ main.wide { max-width:960px; }
     <div class="card form">
       <div class="field"><label for="age">Age</label><input class="age" id="age" type="number" inputmode="numeric" min="16" max="90"></div>
       <div class="field"><label>Sex</label><div class="seg" data-k="sex"><button data-v="female">Female</button><button data-v="male">Male</button><button data-v="" class="on">Skip</button></div></div>
-      <div class="field"><label>Everyday alphabet</label><div class="seg" data-k="alphabet"><button data-v="latin" class="on">A B C</button><button data-v="other">Other</button></div></div>
+      <div class="field"><label>Do you read A, B, C every day?</label><div class="seg" data-k="alphabet"><button data-v="latin" class="on">Yes</button><button data-v="other">No</button></div></div>
     </div>
     <div class="stack" style="gap:8px">
       <span class="glabel">Today <span>· for the tests you're about to take</span></span>
@@ -247,9 +280,10 @@ main.wide { max-width:960px; }
   <section class="screen" id="s-results">
     <div class="row small" id="resLoading"><div class="spinner"></div>Building your plan</div>
     <div class="stack" id="resBody" hidden style="gap:28px">
-      <div class="stack" style="gap:12px"><span class="pill" id="exPill" hidden>Example</span><h1>Your study plan</h1></div>
+      <div class="rhead"><h1>Your study plan</h1><span class="pill" id="exPill" hidden>Example</span></div>
       <div class="plan" id="plan"></div>
-      <div class="stack" id="alsoWrap" style="gap:12px"><h3>Also measured</h3><div class="also" id="also"></div></div>
+      <div id="session"></div>
+      <div id="alsoWrap"><div class="also" id="also"></div></div>
       <div class="notes" id="notes"></div>
       <div class="between" style="border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap"><p class="fine" id="fine"></p><button class="btn" id="again">Start over</button></div>
     </div>
@@ -265,9 +299,12 @@ const FLOW = ['landing','you','eeg','speed','memory','switch','results'];
 const ICON_SOUND = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6v4h2.5l3.5 3V3L5 6H2.5z"/><path d="M11 5.5a3.5 3.5 0 010 5M12.8 3.8a6 6 0 010 8.4"/></svg>';
 const ICON_MUTE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6v4h2.5l3.5 3V3L5 6H2.5z"/><path d="M11 6l3 4M14 6l-3 4"/></svg>';
 // Example result: illustrative inputs (the landing card shows the same numbers the server computes from them)
-const EXAMPLE = { age:31, sex:'female', sleep:'normal', caffeine:'usual', alphabet:'latin', rt:294, memSilent:.93, memSound:.75, tmt:2.6 };
+const EXAMPLE = { age:31, sex:'female', sleep:'normal', caffeine:'usual', alphabet:'latin', rt:294, memSilent:.93, memSound:.75, tmt:2.6,
+  trials:[312, 281, 298, 276, 305, 290, 288, 341, 279, 300], tmtTimes:[6.2, 16.1],
+  rounds:[[0, 7], [1, 5], [1, 6], [0, 6], [0, 7], [1, 5], [1, 5], [0, 6]].map(([sound, hits]) => ({ sound, hits })) };
 let S;
-const reset = () => { S = { age:null, sex:'', sleep:'normal', caffeine:'usual', alphabet:'latin', eeg:null, spec:null, rt:null, memSilent:null, memSound:null, tmt:null, sample:false }; };
+const reset = () => { S = { age:null, sex:'', sleep:'normal', caffeine:'usual', alphabet:'latin', eeg:null, spec:null, rt:null, trials:null,
+  memSilent:null, memSound:null, rounds:null, tmt:null, tmtTimes:null, sample:false }; };
 reset();
 
 function go(name) {
@@ -276,6 +313,8 @@ function go(name) {
   const i = FLOW.indexOf(name);
   $('prog').style.width = (name === 'landing' ? 0 : i / (FLOW.length - 1) * 100) + '%';
   $('step').textContent = i >= 1 && i <= 5 ? `${i} / 5` : '';
+  document.body.classList.toggle('lock', name === 'landing');
+  if (name !== 'landing') { $('brainWrap').classList.remove('on'); $('brainWrap').style.display = 'none'; }
   window.scrollTo(0, 0);
   if (name === 'results') buildResults();
 }
@@ -283,11 +322,138 @@ $('home').onclick = () => location.reload();
 $('again').onclick = () => location.reload();
 $('startBtn').onclick = () => go('you');
 $('main').classList.add('wide');
+document.body.classList.add('lock');
+
+/* Giant brain: lateral view of the left hemisphere, drawn from anatomy in code (lobes, major sulci, generated folds) */
+const BR = {
+  cerebrum: [[40,330],[50,258],[98,184],[190,98],[318,42],[470,18],[620,26],[762,70],[882,146],[954,230],[974,318],[954,400],[892,464],[802,520],[716,558],[598,586],[452,592],[332,562],[290,506],[304,458],[262,452],[150,450],[64,414]],
+  cerebellum: [[690,566],[780,522],[880,490],[946,470],[972,522],[940,604],[862,660],[770,672],[698,644],[668,602]],
+  stem: [[596,560],[694,566],[706,640],[694,760],[600,760],[610,660]],
+  lobes: [
+    { c:'rgba(167,139,250,.22)', p:[[0,0],[530,0],[530,22],[517,92],[500,166],[487,236],[471,306],[453,372],[441,418],[370,433],[302,456],[0,470]] },
+    { c:'rgba(244,114,182,.18)', p:[[530,0],[872,0],[842,300],[714,320],[690,353],[640,385],[570,399],[470,413],[441,418],[453,372],[471,306],[487,236],[500,166],[517,92],[530,22]] },
+    { c:'rgba(103,232,249,.20)', p:[[872,0],[1000,0],[1000,760],[800,760],[802,520],[842,300]] },
+    { c:'rgba(251,146,60,.17)', p:[[0,470],[302,456],[370,433],[470,413],[570,399],[640,385],[690,353],[714,320],[842,300],[802,520],[800,760],[0,760]] },
+  ],
+};
+function smoothPath(pts, closed) {
+  const p = new Path2D(), n = pts.length, P = i => pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
+  p.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const a = P(i - 1), b = P(i), c = P(i + 1), d = P(i + 2);
+    p.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
+  }
+  if (closed) p.closePath();
+  return p;
+}
+const polyPath = pts => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p; };
+function hash2(x, y, s) { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(s, 1442695041); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function vnoise(x, y, s) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash2(xi, yi, s), b = hash2(xi + 1, yi, s), c = hash2(xi, yi + 1, s), d = hash2(xi + 1, yi + 1, s);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+function foldField(x, y, ang, s) {  // folds stretched along `ang`, like gyri
+  const c = Math.cos(ang), sn = Math.sin(ang), u = (x * c + y * sn) / 62, v = (-x * sn + y * c) / 19;
+  return vnoise(u, v, s) * .7 + vnoise(u * 2.1 + 5.3, v * 2.1 + 1.7, s + 7) * .3 - .5;
+}
+const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function folds(x, y) {  // gyri run front-back in the frontal lobe, top-down along the central sulcus, along the Sylvian fissure in the temporal lobe
+  const dc = x - (530 - 0.236 * (y - 22)), c = Math.exp(-((dc / 75) ** 2));
+  const t = x > 280 ? sstep(-15, 25, y - (456 - 0.264 * (x - 302))) : 0, front = 1 - sstep(-40, 40, dc);
+  return (1 - c) * (1 - t) * front * foldField(x, y, 0.06, 1) + c * (1 - t) * foldField(x, y, 1.8, 2)
+       + (1 - c) * (1 - t) * (1 - front) * foldField(x, y, 0.45, 3) + t * foldField(x, y, -0.3, 4);
+}
+const CX = { nx:250, ny:180, cell:4 };
+function blurLine(src, dst, nx, ny, r, horiz) {  // running-sum box blur along rows or columns
+  const len = horiz ? nx : ny, lines = horiz ? ny : nx, w = 2 * r + 1;
+  for (let L = 0; L < lines; L++) {
+    const at = q => horiz ? L * nx + Math.min(len - 1, Math.max(0, q)) : Math.min(len - 1, Math.max(0, q)) * nx + L;
+    let s = 0;
+    for (let q = -r; q <= r; q++) s += src[at(q)];
+    for (let q = 0; q < len; q++) { dst[at(q)] = s / w; s += src[at(q + r + 1)] - src[at(q - r)]; }
+  }
+}
+const boxBlur = (v, out, t, nx, ny, r) => {  // three box passes ~ a round Gaussian, so no grid artefacts
+  blurLine(v, t, nx, ny, r, true); blurLine(t, out, nx, ny, r, false);
+  blurLine(out, t, nx, ny, r, true); blurLine(t, out, nx, ny, r, false);
+  blurLine(out, t, nx, ny, r, true); blurLine(t, out, nx, ny, r, false);
+};
+let CORTEX = null;
+function cortexField() {
+  // Short-range activation, longer-range inhibition: the oriented fold field settles into winding ridges of even width, like gyri
+  const { nx, ny, cell } = CX, n = nx * ny, v = new Float32Array(n), a = new Float32Array(n), b = new Float32Array(n), t = new Float32Array(n), jit = new Float32Array(n);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * nx + i; jit[k] = (hash2(i, j, 11) - .5) * .08; v[k] = folds(i * cell, j * cell) * 6 + jit[k] * 3; }
+  for (let it = 0; it < 14; it++) {
+    boxBlur(v, a, t, nx, ny, 1); boxBlur(v, b, t, nx, ny, 4);
+    for (let k = 0; k < n; k++) v[k] = Math.tanh(4 * (a[k] - b[k]) + jit[k]);
+  }
+  return v;
+}
+function traceFolds(g, v) {  // marching squares: the zero line of the field becomes the sulcus between two gyri
+  const { nx, ny, cell: st } = CX, f = (a, b) => a / (a - b);
+  g.beginPath();
+  for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+    const a = v[j * nx + i], b = v[j * nx + i + 1], c = v[(j + 1) * nx + i + 1], d = v[(j + 1) * nx + i], x = i * st, y = j * st, q = [];
+    if ((a > 0) !== (b > 0)) q.push([x + st * f(a, b), y]);
+    if ((b > 0) !== (c > 0)) q.push([x + st, y + st * f(b, c)]);
+    if ((d > 0) !== (c > 0)) q.push([x + st * f(d, c), y + st]);
+    if ((a > 0) !== (d > 0)) q.push([x, y + st * f(a, d)]);
+    if (q.length >= 2) { g.moveTo(q[0][0], q[0][1]); g.lineTo(q[1][0], q[1][1]); }
+    if (q.length === 4) { g.moveTo(q[2][0], q[2][1]); g.lineTo(q[3][0], q[3][1]); }
+  }
+}
+function foldShade(v) {  // dark in the groove, light on the crest: each gyrus reads as rounded
+  const { nx, ny } = CX, c = document.createElement('canvas'); c.width = nx; c.height = ny;
+  const x = c.getContext('2d'), img = x.createImageData(nx, ny), d = img.data;
+  for (let k = 0; k < nx * ny; k++) { const a = 1 - Math.abs(v[k]); d[k * 4] = 76; d[k * 4 + 1] = 29; d[k * 4 + 2] = 149; d[k * 4 + 3] = Math.round(Math.pow(a, 1.6) * 70); }
+  x.putImageData(img, 0, 0);
+  return c;
+}
+let FOLD_SHADE = null;
+function drawBrain() {
+  const wrap = $('brainWrap');
+  if (!$('s-landing').classList.contains('on')) return;
+  wrap.style.display = '';
+  const top = document.querySelector('.landing').getBoundingClientRect().bottom + 28, vw = document.documentElement.clientWidth;
+  const avail = innerHeight - top;
+  wrap.style.top = top + 'px';
+  if (avail < 80) { wrap.style.display = 'none'; return; }
+  const W = Math.max(vw * 0.86, 620), k = W / 1000, drawH = Math.min(760 * k, avail + 4), dpr = Math.min(2, devicePixelRatio || 1);
+  let cv = wrap.querySelector('canvas'); if (!cv) { cv = document.createElement('canvas'); wrap.appendChild(cv); }
+  Object.assign(cv.style, { width:W + 'px', height:drawH + 'px', left:(vw - W) / 2 + 'px' });
+  cv.width = Math.round(W * dpr); cv.height = Math.round(drawH * dpr);
+  const g = cv.getContext('2d'), lw = px => px / k, ink = a => `rgba(29,10,53,${a})`;
+  g.setTransform(dpr * k, 0, 0, dpr * k, 0, 0); g.lineCap = 'round'; g.lineJoin = 'round';
+  const cer = smoothPath(BR.cerebrum, true), cbl = smoothPath(BR.cerebellum, true), stem = smoothPath(BR.stem, true);
+  g.fillStyle = '#fff'; g.fill(stem); g.fillStyle = 'rgba(167,139,250,.10)'; g.fill(stem); g.lineWidth = lw(1.6); g.strokeStyle = ink(.4); g.stroke(stem);
+  g.fillStyle = '#fff'; g.fill(cbl); g.fillStyle = 'rgba(167,139,250,.16)'; g.fill(cbl);
+  g.save(); g.clip(cbl); g.beginPath();
+  for (let r = 14; r < 230; r += 9) { g.moveTo(822 + r, 540); g.arc(822, 540, r, 0, Math.PI); }
+  g.lineWidth = lw(1); g.strokeStyle = ink(.22); g.stroke(); g.restore();
+  g.lineWidth = lw(1.8); g.strokeStyle = ink(.45); g.stroke(cbl);
+  g.fillStyle = '#fff'; g.fill(cer);
+  g.save(); g.clip(cer);
+  g.filter = `blur(${Math.round(16 * k * dpr)}px)`;  // soft lobe edges
+  BR.lobes.forEach(l => { g.fillStyle = l.c; g.fill(polyPath(l.p)); });
+  g.filter = 'none';
+  CORTEX = CORTEX || cortexField(); FOLD_SHADE = FOLD_SHADE || foldShade(CORTEX);
+  g.imageSmoothingEnabled = true; g.filter = `blur(${(3 * k * dpr).toFixed(1)}px)`; g.drawImage(FOLD_SHADE, 0, 0, CX.nx * CX.cell, CX.ny * CX.cell); g.filter = 'none';
+  traceFolds(g, CORTEX); g.lineWidth = lw(1.3); g.strokeStyle = ink(.28); g.stroke();
+  g.filter = `blur(${Math.round(14 * k * dpr)}px)`; g.lineWidth = 60; g.strokeStyle = 'rgba(29,10,53,.10)'; g.stroke(cer); g.filter = 'none';  // inner edge shading
+  g.restore();
+  g.lineWidth = lw(2.4); g.strokeStyle = ink(.6); g.stroke(cer);
+  requestAnimationFrame(() => wrap.classList.add('on'));
+}
+let brainTimer;
+addEventListener('resize', () => { clearTimeout(brainTimer); brainTimer = setTimeout(drawBrain, 150); });
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(drawBrain);
 
 /* visual blocks, shared by the landing example and the results */
 const viz = {
-  bars: (s, n) => `<div class="bars"><span>Silent</span><div class="track"><i data-w="${s}" style="background:#a78bfa"></i></div><b>${s}%</b>
-    <span>With sound</span><div class="track"><i data-w="${n}" style="background:#fb923c"></i></div><b>${n}%</b></div>`,
+  bars: (s, n, impact, consistency) => `<div class="bars"><span>Silent</span><div class="track"><i data-w="${s}" style="background:#a78bfa"></i></div><b>${s}%</b>
+    <span>With sound</span><div class="track"><i data-w="${n}" style="background:#fb923c"></i></div><b>${n}%</b></div>
+    ${impact ? `<span class="vcap"><b>${esc(impact)}</b>${consistency ? ` · ${esc(consistency)}` : ''}</span>` : ''}`,
   digits: held => `<div class="cells">${Array.from({ length:7 }, (_, k) => {
       const f = Math.max(0, Math.min(1, held - k));
       return `<i style="background:linear-gradient(90deg,#a78bfa ${f * 100}%,var(--soft) ${f * 100}%)"></i>`; }).join('')}</div>
@@ -300,6 +466,7 @@ function animate(root) {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     root.querySelectorAll('[data-w]').forEach(el => el.style.width = el.dataset.w + '%');
     root.querySelectorAll('[data-l]').forEach(el => el.style.left = el.dataset.l + '%');
+    root.querySelectorAll('[data-h]').forEach(el => el.style.height = el.dataset.h + '%');
   }));
 }
 $('exWhere').innerHTML = viz.bars(93, 75);
@@ -385,7 +552,7 @@ function rtHit() {
   if (rt.state !== 'go') return;
   rt.trials.push(performance.now() - rt.t0); dots($('rtDots'), RT_N, rt.trials.length);
   if (rt.trials.length < RT_N) { rt.state = 'pause'; $('pad').className = 'pad'; $('pad').innerHTML = `<span class="num">${Math.round(rt.trials.at(-1))} ms</span>`; setTimeout(rtArm, 500); return; }
-  const s = [...rt.trials].sort((a, b) => a - b); S.rt = (s[4] + s[5]) / 2; rt.state = 'done';
+  const s = [...rt.trials].sort((a, b) => a - b); S.rt = (s[4] + s[5]) / 2; S.trials = rt.trials.map(Math.round); rt.state = 'done';
   $('pad').className = 'pad done'; $('pad').innerHTML = `<div><div class="big">${Math.round(S.rt)} ms</div><span class="cap">your median reaction time</span></div>`;
   $('speedNext').hidden = false; $('speedSkip').hidden = true;
 }
@@ -426,7 +593,7 @@ const MEM_LEN = 7, MEM_ORDER = [0, 1, 1, 0, 0, 1, 1, 0];
 let mem = { i:0, seq:'', hits:[[], []] };
 dots($('memDots'), MEM_ORDER.length, 0);
 $('testSound').onclick = async () => { $('testSound').disabled = true; startSound(); await wait(1500); stopSound(); $('testSound').disabled = false; };
-$('memStart').onclick = () => { $('memIntro').hidden = true; $('memSkip').hidden = true; mem = { i:0, seq:'', hits:[[], []] }; memRound(); };
+$('memStart').onclick = () => { $('memIntro').hidden = true; $('memSkip').hidden = true; mem = { i:0, seq:'', hits:[[], []], rounds:[] }; memRound(); };
 async function memRound() {
   const sound = MEM_ORDER[mem.i] === 1;
   $('memTag').hidden = false; $('memTag').className = 'tag' + (sound ? ' sound' : '');
@@ -444,12 +611,12 @@ async function memAnswer() {
   const a = $('ans').value.replace(/\D/g, ''); let hit = 0;
   for (let k = 0; k < MEM_LEN; k++) if (a[k] === mem.seq[k]) hit++;
   stopSound();
-  mem.hits[MEM_ORDER[mem.i]].push(hit); mem.i++; dots($('memDots'), MEM_ORDER.length, mem.i);
+  mem.hits[MEM_ORDER[mem.i]].push(hit); mem.rounds.push({ sound:MEM_ORDER[mem.i], hits:hit }); mem.i++; dots($('memDots'), MEM_ORDER.length, mem.i);
   $('ansRow').hidden = true; $('memOut').hidden = false; $('memOut').innerHTML = `<div class="big">${hit}/${MEM_LEN}</div>`;
   await wait(700);
   if (mem.i < MEM_ORDER.length) return memRound();
   const share = arr => arr.reduce((x, y) => x + y, 0) / (arr.length * MEM_LEN);
-  S.memSilent = share(mem.hits[0]); S.memSound = share(mem.hits[1]);
+  S.memSilent = share(mem.hits[0]); S.memSound = share(mem.hits[1]); S.rounds = mem.rounds;
   $('memTag').hidden = true;
   $('memOut').innerHTML = `<div class="big">${Math.round(S.memSilent * 100)}% → ${Math.round(S.memSound * 100)}%</div><span class="cap">recalled in silence → with sound</span>`;
   $('memNext').hidden = false;
@@ -485,7 +652,7 @@ function tmtClick(d) {
     tm.tA = t; $('board').innerHTML = `<div class="stack" style="align-items:center;gap:14px"><span class="small">Part 1: ${t.toFixed(1)} s</span><button class="btn primary" id="tmtB">Start part 2</button></div>`;
     $('tmtB').onclick = () => tmtStart(2); $('tmtLead').textContent = 'Part 2 mixes numbers and letters.';
   } else {
-    S.tmt = t / tm.tA;
+    S.tmt = t / tm.tA; S.tmtTimes = [tm.tA, t];
     $('board').innerHTML = `<div><div class="big">${S.tmt.toFixed(1)}× slower</div><span class="cap">when switching (${tm.tA.toFixed(1)} s → ${t.toFixed(1)} s)</span></div>`;
     $('tmtNext').hidden = false;
   }
@@ -501,13 +668,41 @@ async function openExample() {
   go('results');
 }
 $('exampleCard').onclick = openExample;
+$('exLink').onclick = openExample;
 $('exampleCard').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openExample(); } };
+
+/* The plan turned into one concrete hour: chunk size sets the blocks, mixing sets the subjects, each block ends in recall without notes */
+function sessionCard(plan) {
+  const by = Object.fromEntries(plan.map(r => [r.key, r.action]));
+  if (!by.CHUNKS && !by.MIXING && !by.WHERE) return '';
+  const chunk = by.CHUNKS || 'Chunk new material', mix = by.MIXING || 'Learn in blocks, review mixed';
+  const [n, learn, recall] = chunk === 'Learn in small chunks' ? [4, 9, 3] : chunk === 'Take on whole problems' ? [2, 22, 6] : [3, 12, 4];
+  const segs = [];
+  for (let i = 0; i < n; i++) {
+    const b = mix === 'Mix topics when practising' && i % 2 === 1;
+    const t = mix === 'Mix topics when practising' ? (b ? 'Topic B' : 'Topic A') : 'Learn';
+    segs.push({ m:learn, c:b ? '#f472b6' : '#8b5cf6', t }, { m:recall, c:'#fb923c', t:'Recall' });
+  }
+  if (mix === 'Learn in blocks, review mixed') segs.push({ m:8, c:'linear-gradient(90deg,#8b5cf6,#f472b6)', t:'Mix' });
+  const total = segs.reduce((a, x) => a + x.m, 0);
+  const where = { 'Study in silence':'In silence', 'Add background sound':'With background sound', 'Study anywhere':'Any place' }[by.WHERE];
+  const chips = [where, mix === 'One subject per block' ? 'Phone in another room' : null, by.SLEEP ? 'Stop before bedtime' : null].filter(Boolean);
+  const legend = `<span class="legend"><i style="background:#8b5cf6"></i>${mix === 'Mix topics when practising' ? 'Topic A' : 'Learn'}${mix === 'Mix topics when practising' ? '<i style="background:#f472b6"></i>Topic B' : ''}<i style="background:#fb923c"></i>Recall</span>`;
+  const days = [['Today', 1], ['+1', 1], ['+2', 0], ['+3', 1], ['+4', 0], ['+5', 0], ['+6', 0], ['+7', 1]];
+  return `<div class="card mcard"><div class="mhead"><b>Your next session</b><span>${total} min</span></div>
+    ${chips.length ? `<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>` : ''}
+    <div class="sess">${segs.map(x => `<i style="flex:${x.m};background:${x.c}" title="${x.m} min">${x.m * 6 >= x.t.length * 7 ? x.t : ''}</i>`).join('')}</div>
+    <div class="taxis"><span>0</span>${legend}<span>${total} min</span></div>
+    <span class="vcap">After each block, close your notes and write down what you remember, then check. Testing yourself beats rereading.</span>
+    <div class="days">${days.map(([l, on]) => `<div class="${on ? 'on' : ''}"><b></b>${l}</div>`).join('')}</div>
+    <span class="vcap">Repeat that recall tomorrow, in three days and in a week. Spaced reviews make it stick.</span></div>`;
+}
 
 /* results */
 async function buildResults() {
   $('resLoading').hidden = false; $('resBody').hidden = true;
   const body = { age:S.age || 30, sex:S.sex || null, sleep:S.sleep, caffeine:S.caffeine, alphabet:S.alphabet, eeg:S.eeg,
-    rt_ms:S.rt, tmt_ratio:S.tmt, mem_silent:S.memSilent, mem_sound:S.memSound };
+    rt_ms:S.rt, tmt_ratio:S.tmt, mem_silent:S.memSilent, mem_sound:S.memSound, mem_rounds:S.rounds };
   let d;
   try { d = await (await fetch('/api/profile', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) })).json(); }
   catch (e) { $('resLoading').textContent = 'Something went wrong. Please try again.'; return; }
@@ -515,13 +710,32 @@ async function buildResults() {
 
   $('plan').innerHTML = d.plan.length ? d.plan.map(r => {
     const v = r.viz;
-    const vis = v.type === 'bars' ? viz.bars(v.silent, v.sound) : v.type === 'digits' ? viz.digits(v.held)
+    const vis = v.type === 'bars' ? viz.bars(v.silent, v.sound, v.impact, v.consistency) : v.type === 'digits' ? viz.digits(v.held)
       : v.type === 'scale' ? viz.scale(v.pct, v.caption) : viz.text(v.value, v.caption);
-    return `<div class="card prow"><div><span class="plabel">${esc(r.label)}</span><b class="paction">${esc(r.action)}</b><p class="ptip">${esc(r.tip)}</p></div><div class="viz">${vis}</div></div>`;
+    return `<div class="card prow"><div><div class="ahead"><b class="paction">${esc(r.action)}</b>${r.start ? '<span class="start">Start here</span>' : ''}</div><p class="ptip">${esc(r.tip)}</p></div><div class="viz">${vis}</div></div>`;
   }).join('') : '<div class="card prow"><p class="ptip">Take at least one test to get a plan.</p></div>';
 
+  $('session').innerHTML = sessionCard(d.plan);
+
+  // The raw data behind the plan
+  const col = (h, color, top, bottom) => `<div class="col">${top != null ? `<em>${top}</em>` : ''}<div class="cbar"><i data-h="${h}" style="background:${color}"></i></div>${bottom != null ? `<span>${bottom}</span>` : ''}</div>`;
   let also = '';
-  if (d.speed) also += `<div class="card mcard"><div class="mhead"><b>Reaction speed</b><span>${Math.round(d.speed.rt_ms)} ms</span></div>${viz.scale(d.speed.percentile, ord(d.speed.percentile) + ' percentile for your age')}</div>`;
+  if (S.rounds && S.rounds.length) also += `<div class="card mcard"><div class="mhead"><b>Memory, round by round</b><span class="legend"><i style="background:#a78bfa"></i>Silent<i style="background:#fb923c"></i>Sound</span></div>
+    <div class="cols">${S.rounds.map((r, i) => col(r.hits / 7 * 100, r.sound ? '#fb923c' : '#a78bfa', r.hits, i + 1)).join('')}</div>
+    <span class="vcap">Digits recalled out of 7 in each round, in the order you played them</span></div>`;
+  if (d.speed) {
+    const tr = S.trials, mx = tr ? Math.max(...tr) : 1;
+    also += `<div class="card mcard"><div class="mhead"><b>Reaction speed</b><span>${Math.round(d.speed.rt_ms)} ms</span></div>
+      ${tr ? `<div class="cols short">${tr.map(t => col(t / mx * 100, '#f472b6')).join('')}</div><span class="vcap">Your ${tr.length} taps in order, shorter is faster</span>` : ''}
+      ${viz.scale(d.speed.percentile, ord(d.speed.percentile) + ' percentile for your age')}</div>`;
+  }
+  if (S.tmtTimes) {
+    const [a, b] = S.tmtTimes, mx = Math.max(a, b);
+    also += `<div class="card mcard"><div class="mhead"><b>Switching cost</b><span>${(b / a).toFixed(1)}×</span></div>
+      <div class="bars"><span>Numbers</span><div class="track"><i data-w="${a / mx * 100}" style="background:#a78bfa"></i></div><b>${a.toFixed(1)} s</b>
+      <span>Numbers + letters</span><div class="track"><i data-w="${b / mx * 100}" style="background:#f472b6"></i></div><b>${b.toFixed(1)} s</b></div>
+      <span class="vcap">Time to tap all 16 circles in each part</span></div>`;
+  }
   if (S.eeg) also += `<div class="card dark mcard spectrum"><div class="mhead"><b>Your brain rhythm</b><span>${S.eeg.iaf_hz.toFixed(1)} Hz</span></div>
     ${S.spec ? spectrumSVG(S.spec, S.eeg.iaf_hz) : ''}<span class="vcap">Alpha peak, ${ord(S.eeg.percentile_for_age)} percentile for your age. It changes with age, not with ability.</span></div>`;
   $('also').innerHTML = also; $('alsoWrap').hidden = !also;
@@ -530,6 +744,7 @@ async function buildResults() {
     + (d.writer ? ` Tips written by ${d.writer}.` : '');
   $('resLoading').hidden = true; $('resBody').hidden = false;
   animate($('resBody'));
+  requestAnimationFrame(() => document.querySelectorAll('.sess i').forEach((e, i) => { e.style.transitionDelay = i * 60 + 'ms'; e.parentNode.classList.add('go'); }));
 }
 </script>
 </body>

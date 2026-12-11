@@ -36,6 +36,18 @@ Output one line per plan decision, in the same order, formatted exactly as:
 KEY: tip
 KEY is the decision's key as written in the input (WHERE, CHUNKS, MIXING or SLEEP). The tip is one sentence of 10 to 22 words that tells the student concretely what to do this week: a place, a tool or a routine. Follow the decision; do not argue with it. Make each tip fit this student, combining results where it helps (for example a quiet place and writing every step down). Plain text only: no other lines, headings, bullets, quotes or emojis.
 
+What a good tip does for each decision (pick one idea and make it specific; never vague advice like "focus" or "stay organised"):
+- Study in silence: a named quiet place or earplugs, and no songs with lyrics while learning.
+- Add background sound: a café, brown noise or instrumental music, never lyrics.
+- Study anywhere: pick the place that is easiest to reach, and spend the effort on testing yourself instead.
+- Learn in small chunks: one idea at a time, then write it from memory before moving on.
+- Chunk new material: a few ideas per sitting, then close the book and recall them, then try whole problems.
+- Take on whole problems: full past-paper or textbook problems from start to finish before checking the solution.
+- One subject per block: one subject per study block, phone in another room, change subject only at a break.
+- Mix topics when practising: shuffle problem types in practice sets so you must choose the method yourself.
+- Learn in blocks, review mixed: learn each topic on its own, then mix topics in review and practice tests.
+- Protect your sleep: a fixed bedtime before exams, review the hardest material in the evening, no all-nighters.
+
 NEVER:
 - Use digits or numbers.
 - Diagnose or hint at any condition (no ADHD, dyslexia, autism, dementia, depression, giftedness, disorder, deficit, impairment).
@@ -102,19 +114,35 @@ def context_notes(sleep, caffeine, alphabet=None, has_tmt=False):
 
 # ---- The plan: decisions are fixed rules on the results; only the tips are written by the model ----
 
-def plan_rows(caps: Dict[str, Optional[int]], mem: Optional[dict], sleep=None, tmt_ratio=None) -> List[dict]:
+def round_pairs(rounds):
+    """Pair the i-th silent round with the i-th sound round (the test runs them in ABBA order)."""
+    sil = [r["hits"] for r in rounds if not r.get("sound")]
+    snd = [r["hits"] for r in rounds if r.get("sound")]
+    return list(zip(sil, snd))
+
+
+def plan_rows(caps: Dict[str, Optional[int]], mem: Optional[dict], sleep=None, tmt_ratio=None, rounds=None) -> List[dict]:
+    """Rows in fixed order (WHERE, CHUNKS, MIXING, SLEEP); `priority` says how much each one should change the routine."""
     rows = []
     if mem:
         s, n = mem["silent_pct"], mem["sound_pct"]
         d = s - n  # 10 points ~ 3 of 28 digits
+        pairs = round_pairs(rounds) if rounds else []
         if d >= 10:
             r = ("Study in silence", "Use the quiet floor of the library or earplugs, and skip music with lyrics while you learn.")
+            impact, prio = f"Sound cost you about 1 in {max(2, round(s / d))} digits", d / 10
+            same = sum(a > b for a, b in pairs)
         elif d <= -10:
             r = ("Add background sound", "Try a café or brown noise in your headphones, and keep lyrics out of it.")
+            impact, prio = f"You recalled {-d} points more with sound", -d / 12
+            same = sum(b > a for a, b in pairs)
         else:
             r = ("Study anywhere", "Background sound didn't change your recall, so pick whatever place is easiest to get to.")
-        rows.append({"key": "WHERE", "label": "Where", "action": r[0], "tip": r[1],
-                     "viz": {"type": "bars", "silent": s, "sound": n}})
+            impact, prio, same = "Sound made no real difference", 0.2, None
+        viz = {"type": "bars", "silent": s, "sound": n, "impact": impact}
+        if pairs and same is not None:
+            viz["consistency"] = f"{'Lower' if d > 0 else 'Higher'} with sound in {same} of {len(pairs)} round pairs"
+        rows.append({"key": "WHERE", "label": "Where", "action": r[0], "tip": r[1], "priority": prio, "viz": viz})
     wm = caps.get("Working memory")
     if mem or wm is not None:
         s = mem["silent_pct"] if mem else None
@@ -127,7 +155,8 @@ def plan_rows(caps: Dict[str, Optional[int]], mem: Optional[dict], sleep=None, t
         else:
             r = ("Chunk new material", "Learn new topics in small pieces, then practise whole problems once the pieces click.")
         viz = {"type": "digits", "held": round(s * 7 / 100, 1)} if s is not None else {"type": "scale", "pct": wm, "caption": f"Working memory, {ordinal(wm)} percentile"}
-        rows.append({"key": "CHUNKS", "label": "Chunk size", "action": r[0], "tip": r[1], "viz": viz})
+        prio = ((75 - s) / 10 if s is not None else (50 - wm) / 15) if small else (0.1 if big else 0.3)
+        rows.append({"key": "CHUNKS", "label": "Chunk size", "action": r[0], "tip": r[1], "priority": prio, "viz": viz})
     flex = caps.get("Mental flexibility")
     if flex is not None:
         if flex < 40:
@@ -137,10 +166,11 @@ def plan_rows(caps: Dict[str, Optional[int]], mem: Optional[dict], sleep=None, t
         else:
             r = ("Learn in blocks, review mixed", "Learn each new topic on its own, then mix topics together when you review.")
         cap = f"{ordinal(flex)} percentile for your age" + (f" · {tmt_ratio:.1f}× slower when switching" if tmt_ratio else "")
-        rows.append({"key": "MIXING", "label": "Switching", "action": r[0], "tip": r[1],
+        prio = (50 - flex) / 15 if flex < 40 else (0.2 if flex >= 60 else 0.4)
+        rows.append({"key": "MIXING", "label": "Switching", "action": r[0], "tip": r[1], "priority": prio,
                      "viz": {"type": "scale", "pct": flex, "caption": cap}})
     if sleep == "under6":
-        rows.append({"key": "SLEEP", "label": "Sleep", "action": "Protect your sleep",
+        rows.append({"key": "SLEEP", "label": "Sleep", "action": "Protect your sleep", "priority": 1.5,
                      "tip": "Memories settle while you sleep, so get a full night before exams and retake these tests rested.",
                      "viz": {"type": "text", "value": "< 6 h", "caption": "Sleep last night"}})
     return rows
@@ -237,6 +267,7 @@ class ProfileReq(BaseModel):
     lab_percentiles: Optional[Dict[str, int]] = None  # optional real lab results
     mem_silent: Optional[float] = None     # share of digits recalled in order, silent rounds (0-1)
     mem_sound: Optional[float] = None      # same, rounds with background sound (0-1)
+    mem_rounds: Optional[List[Dict[str, int]]] = None  # [{"sound": 0/1, "hits": 0-7}] in the order played
 
 
 @app.post("/api/profile")
@@ -251,7 +282,7 @@ def profile(req: ProfileReq):
     mem = None
     if req.mem_silent is not None and req.mem_sound is not None:
         mem = {"silent_pct": round(req.mem_silent * 100), "sound_pct": round(req.mem_sound * 100)}
-    rows = plan_rows(caps, mem, req.sleep, req.tmt_ratio)
+    rows = plan_rows(caps, mem, req.sleep, req.tmt_ratio, req.mem_rounds)
     card = build_card(req.age, caps, req.eeg, mem, rows, req.sleep, req.tmt_ratio)
     writer, note = None, ""
     if rows:
@@ -269,7 +300,10 @@ def profile(req: ProfileReq):
                     note = f"{len(rows) - used} of {len(rows)} tips from built-in rules (model output missing or failed the safety check)."
         except Exception as e:
             note = f"Model unavailable ({type(e).__name__}); tips from built-in rules."
-    return {"plan": rows,
+    shown = sorted(rows, key=lambda r: -r["priority"])  # what to change first
+    for i, r in enumerate(shown):
+        r["start"] = i == 0 and r["priority"] >= 1 and len(shown) > 1
+    return {"plan": shown,
             "speed": {"rt_ms": req.rt_ms, "percentile": caps["Processing speed"]} if caps["Processing speed"] is not None else None,
             "memory": mem, "context_notes": context_notes(req.sleep, req.caffeine, req.alphabet, bool(req.tmt_ratio)),
             "card": card, "writer": writer, "note": note}
