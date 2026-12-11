@@ -1,0 +1,303 @@
+"""Ready: three browser tests (+ optional EEG) -> an honest, actionable study plan.
+
+Run:  uvicorn server:app --port 8000
+The plan's decisions come from fixed rules on the test results (auditable). The tips are written by a model:
+  adaption  -> Adaption Responses API (needs ADAPTION_API_KEY; model from ADAPTION_MODEL)
+  openai    -> any OpenAI-compatible server, e.g. our fine-tuned Qwen3.5-4B served by
+               Ollama / LM Studio / vLLM / mlx (OPENAI_BASE_URL, OPENAI_MODEL)
+  template  -> built-in tips (always works, used per line as fallback)
+"""
+import json, math, os, re, tempfile
+from pathlib import Path
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from typing import Optional, Dict, List
+
+from features import extract
+
+HERE = Path(__file__).parent
+# Optional .env next to this file (KEY=VALUE lines), e.g. ADAPTION_API_KEY, PROFILE_BACKEND, OPENAI_BASE_URL
+if (HERE / ".env").exists():
+    for _line in (HERE / ".env").read_text().splitlines():
+        if "=" in _line and not _line.strip().startswith("#"):
+            _k, _v = _line.split("=", 1)
+            os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+NORMS = json.loads((HERE / "norms.json").read_text())
+DEMO = {k: v for k, v in json.loads((HERE / "demo_truth.json").read_text()).items()
+        if (HERE / "demo_files" / f"{k}.edf").exists()}  # sample recordings that are present
+CAPS = ["Processing speed", "Working memory", "Mental flexibility", "Verbal learning", "Reasoning"]
+BROWSER_LATENCY_MS = float(os.getenv("BROWSER_LATENCY_MS", "65"))  # browser vs. lab button box: public browser median ~273 ms vs. LEMON young adults ~205 ms
+
+BLUEPRINT = """You write the tips in a student's study plan. The input lists their test results and the plan decisions, which are already made.
+
+Output one line per plan decision, in the same order, formatted exactly as:
+KEY: tip
+KEY is the decision's key as written in the input (WHERE, CHUNKS, MIXING or SLEEP). The tip is one sentence of 10 to 22 words that tells the student concretely what to do this week: a place, a tool or a routine. Follow the decision; do not argue with it. Make each tip fit this student, combining results where it helps (for example a quiet place and writing every step down). Plain text only: no other lines, headings, bullets, quotes or emojis.
+
+NEVER:
+- Use digits or numbers.
+- Diagnose or hint at any condition (no ADHD, dyslexia, autism, dementia, depression, giftedness, disorder, deficit, impairment).
+- Mention IQ or intelligence.
+- Say the EEG or alpha rhythm shows, predicts or explains ability.
+- Use fatalistic language (born with, wired for, can't, always will be)."""
+
+BANNED = re.compile(r"\b(adhd|dyslexi|autis|dementia|depress|gifted|disorder|deficit|impair|iq\b|intelligence|wired for|born with)", re.I)
+
+
+def ncdf(z):
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
+def pct(z):
+    return int(min(99, max(1, round(ncdf(z) * 100))))
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def female_weight(sex):
+    """1 = female, 0 = male, 0.5 = not given (average of both norms)."""
+    return {"female": 1.0, "male": 0.0}.get((sex or "").lower(), 0.5)
+
+
+def norm_expected(key, age, sex):
+    n = NORMS[key]
+    return n["intercept"] + n["slope_per_year"] * age + n.get("female", 0.0) * female_weight(sex)
+
+
+def alpha_info(iaf, age, sex=None):
+    n = NORMS["iaf"]
+    expected = norm_expected("iaf", age, sex)
+    return {"iaf_hz": iaf, "expected_for_age_hz": round(expected, 2),
+            "percentile_for_age": pct((iaf - expected) / n["resid_sd"]),
+            "retest_variation_hz": NORMS["retest_iaf_abs_diff_hz"]}
+
+
+def rt_percentile(rt_ms, age, sex=None):
+    lab_equiv = max(120.0, rt_ms - BROWSER_LATENCY_MS)
+    z = (math.log(lab_equiv) - norm_expected("rt_log_ms", age, sex)) / NORMS["rt_log_ms"]["resid_sd"]
+    return pct(-z)  # faster = higher percentile
+
+
+def tmt_percentile(ratio, age, sex=None):
+    """Trail making: time for the switching part (B) / time for the plain part (A). Lower = more flexible."""
+    z = (math.log(max(ratio, 0.5)) - norm_expected("tmt_log_ratio", age, sex)) / NORMS["tmt_log_ratio"]["resid_sd"]
+    return pct(-z)
+
+
+def context_notes(sleep, caffeine, alphabet=None, has_tmt=False):
+    """One-line notes on how to read today's results. Short sleep is handled as a plan row instead."""
+    notes = []
+    if alphabet == "other" and has_tmt:
+        notes.append("The switching test uses A, B, C. If that isn't your everyday alphabet, your switching result may read low.")
+    if sleep == "over9":
+        notes.append("Long sleep can leave you groggy, so your speed may read a little low.")
+    if caffeine == "more":
+        notes.append("Extra caffeine can speed up reactions, so your speed may read a little high.")
+    return notes
+
+
+# ---- The plan: decisions are fixed rules on the results; only the tips are written by the model ----
+
+def plan_rows(caps: Dict[str, Optional[int]], mem: Optional[dict], sleep=None, tmt_ratio=None) -> List[dict]:
+    rows = []
+    if mem:
+        s, n = mem["silent_pct"], mem["sound_pct"]
+        d = s - n  # 10 points ~ 3 of 28 digits
+        if d >= 10:
+            r = ("Study in silence", "Use the quiet floor of the library or earplugs, and skip music with lyrics while you learn.")
+        elif d <= -10:
+            r = ("Add background sound", "Try a café or brown noise in your headphones, and keep lyrics out of it.")
+        else:
+            r = ("Study anywhere", "Background sound didn't change your recall, so pick whatever place is easiest to get to.")
+        rows.append({"key": "WHERE", "label": "Where", "action": r[0], "tip": r[1],
+                     "viz": {"type": "bars", "silent": s, "sound": n}})
+    wm = caps.get("Working memory")
+    if mem or wm is not None:
+        s = mem["silent_pct"] if mem else None
+        big = s >= 86 if s is not None else wm >= 60
+        small = s < 65 if s is not None else wm < 40
+        if big:
+            r = ("Take on whole problems", "Work multi-step problems from start to finish before you check your notes or the solution.")
+        elif small:
+            r = ("Learn in small chunks", "Split each topic into a few short points, write every step down and sketch diagrams.")
+        else:
+            r = ("Chunk new material", "Learn new topics in small pieces, then practise whole problems once the pieces click.")
+        viz = {"type": "digits", "held": round(s * 7 / 100, 1)} if s is not None else {"type": "scale", "pct": wm, "caption": f"Working memory, {ordinal(wm)} percentile"}
+        rows.append({"key": "CHUNKS", "label": "Chunk size", "action": r[0], "tip": r[1], "viz": viz})
+    flex = caps.get("Mental flexibility")
+    if flex is not None:
+        if flex < 40:
+            r = ("One subject per block", "Put your phone in another room, keep one tab open and finish one subject before starting the next.")
+        elif flex >= 60:
+            r = ("Mix topics when practising", "Shuffle problem types within a practice session, which helps you pick the right method on exams.")
+        else:
+            r = ("Learn in blocks, review mixed", "Learn each new topic on its own, then mix topics together when you review.")
+        cap = f"{ordinal(flex)} percentile for your age" + (f" · {tmt_ratio:.1f}× slower when switching" if tmt_ratio else "")
+        rows.append({"key": "MIXING", "label": "Switching", "action": r[0], "tip": r[1],
+                     "viz": {"type": "scale", "pct": flex, "caption": cap}})
+    if sleep == "under6":
+        rows.append({"key": "SLEEP", "label": "Sleep", "action": "Protect your sleep",
+                     "tip": "Memories settle while you sleep, so get a full night before exams and retake these tests rested.",
+                     "viz": {"type": "text", "value": "< 6 h", "caption": "Sleep last night"}})
+    return rows
+
+
+def build_card(age, caps: Dict[str, Optional[int]], eeg: Optional[dict], mem: Optional[dict], rows: List[dict],
+               sleep=None, tmt_ratio=None):
+    lo = int(age // 5 * 5)
+    L = [f"Student, age {lo}-{lo + 5}.", "", "Results:"]
+    if mem:
+        d = mem["silent_pct"] - mem["sound_pct"]
+        diff = f"{d} points lower with sound" if d > 0 else (f"{-d} points higher with sound" if d < 0 else "no difference")
+        L.append(f"- Memory for digits in order: {mem['silent_pct']}% in silence, {mem['sound_pct']}% with background sound ({diff})")
+    if caps.get("Working memory") is not None:
+        L.append(f"- Working memory: {ordinal(caps['Working memory'])} percentile for age")
+    if caps.get("Mental flexibility") is not None:
+        L.append(f"- Switching between tasks: {ordinal(caps['Mental flexibility'])} percentile for age"
+                 + (f" ({tmt_ratio:.1f}x slower when switching)" if tmt_ratio else ""))
+    if caps.get("Processing speed") is not None:
+        L.append(f"- Reaction speed: {ordinal(caps['Processing speed'])} percentile for age")
+    if eeg:
+        L.append(f"- Resting EEG alpha rhythm: {eeg['iaf_hz']:.1f} Hz, {ordinal(eeg['percentile_for_age'])} percentile for age "
+                 "(tracks age, not ability)")
+    if sleep == "under6":
+        L.append("- Slept under 6 hours last night")
+    L += ["", "Plan decisions:"] + [f"- {r['key']}: {r['action']}" for r in rows]
+    L += ["", "Write one tip for each plan decision."]
+    return "\n".join(L)
+
+
+def tip_ok(t):
+    words = len(t.split())
+    return 6 <= words <= 32 and not re.search(r"\d", t) and not BANNED.search(t)
+
+
+def parse_tips(text, keys):
+    tips = {}
+    for line in (text or "").splitlines():
+        m = re.match(r"\s*[-*•]?\s*\**\s*([A-Za-z]+)\s*\**\s*[:\-–—]\s*(.+)$", line)
+        if m and m.group(1).upper() in keys and m.group(1).upper() not in tips:
+            t = m.group(2).strip().strip("*").strip().strip('"').strip()
+            tips[m.group(1).upper()] = t if t.endswith((".", "!")) else t + "."
+    return tips
+
+
+def llm_tips(card):
+    backend = os.getenv("PROFILE_BACKEND", "adaption" if os.getenv("ADAPTION_API_KEY") else "template")
+    if backend == "adaption":
+        from adaption import Adaption
+        model = os.getenv("ADAPTION_MODEL", "gemma-4-31b-it")
+        r = Adaption().responses.create(model=model, instructions=BLUEPRINT, input=card, max_output_tokens=1500, temperature=0.3)
+        return r.output_text, f"{model} via Adaption"
+    if backend == "openai":
+        import httpx
+        model = os.getenv("OPENAI_MODEL", "ready-qwen3.5-4b")
+        r = httpx.post(os.getenv("OPENAI_BASE_URL", "http://localhost:11434/v1") + "/chat/completions", timeout=120,
+                       json={"model": model, "temperature": 0.3,
+                             "messages": [{"role": "system", "content": BLUEPRINT}, {"role": "user", "content": card}]})
+        return r.json()["choices"][0]["message"]["content"], model
+    return None, None
+
+
+app = FastAPI(title="Ready")
+
+
+@app.post("/api/eeg")
+async def eeg(file: UploadFile = File(...), age: float = Form(...), sex: str = Form("")):
+    suffix = Path(file.filename or "x.edf").suffix.lower()
+    if suffix not in (".edf", ".bdf", ".csv"):
+        raise HTTPException(400, "Upload an EDF or BDF file, or a Muse CSV export (Mind Monitor).")
+    with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
+        tmp.write(await file.read())
+    try:
+        f = extract(tmp.name)
+    except Exception as e:
+        raise HTTPException(400, f"Couldn't read this recording: {e}")
+    finally:
+        os.unlink(tmp.name)
+    out = {"features": f, "quality_ok": f["quality_ok"], "quality_issues": f["quality_issues"]}
+    if f["quality_ok"]:
+        out["alpha"] = alpha_info(f["iaf_hz"], age, sex)
+    return out
+
+
+class ProfileReq(BaseModel):
+    age: float
+    sex: Optional[str] = None              # female / male / None (prefer not to say)
+    sleep: Optional[str] = None            # under6 / normal / over9 (last night, i.e. before today's tests)
+    caffeine: Optional[str] = None         # none / usual / more (today)
+    alphabet: Optional[str] = None         # latin / other (everyday alphabet; matters for the switching test)
+    eeg: Optional[dict] = None             # alpha_info() result
+    rt_ms: Optional[float] = None          # browser reaction-time median
+    tmt_ratio: Optional[float] = None      # browser trail making: time B / time A
+    lab_percentiles: Optional[Dict[str, int]] = None  # optional real lab results
+    mem_silent: Optional[float] = None     # share of digits recalled in order, silent rounds (0-1)
+    mem_sound: Optional[float] = None      # same, rounds with background sound (0-1)
+
+
+@app.post("/api/profile")
+def profile(req: ProfileReq):
+    caps = {c: None for c in CAPS}
+    if req.lab_percentiles:
+        caps.update({c: v for c, v in req.lab_percentiles.items() if c in caps})
+    if req.rt_ms:
+        caps["Processing speed"] = rt_percentile(req.rt_ms, req.age, req.sex)
+    if req.tmt_ratio:
+        caps["Mental flexibility"] = tmt_percentile(req.tmt_ratio, req.age, req.sex)
+    mem = None
+    if req.mem_silent is not None and req.mem_sound is not None:
+        mem = {"silent_pct": round(req.mem_silent * 100), "sound_pct": round(req.mem_sound * 100)}
+    rows = plan_rows(caps, mem, req.sleep, req.tmt_ratio)
+    card = build_card(req.age, caps, req.eeg, mem, rows, req.sleep, req.tmt_ratio)
+    writer, note = None, ""
+    if rows:
+        try:
+            text, model = llm_tips(card)
+            if model:
+                tips = parse_tips(text, {r["key"] for r in rows})
+                used = 0
+                for r in rows:
+                    t = tips.get(r["key"])
+                    if t and tip_ok(t):
+                        r["tip"] = t; used += 1
+                writer = model if used else None
+                if used < len(rows):
+                    note = f"{len(rows) - used} of {len(rows)} tips from built-in rules (model output missing or failed the safety check)."
+        except Exception as e:
+            note = f"Model unavailable ({type(e).__name__}); tips from built-in rules."
+    return {"plan": rows,
+            "speed": {"rt_ms": req.rt_ms, "percentile": caps["Processing speed"]} if caps["Processing speed"] is not None else None,
+            "memory": mem, "context_notes": context_notes(req.sleep, req.caffeine, req.alphabet, bool(req.tmt_ratio)),
+            "card": card, "writer": writer, "note": note}
+
+
+@app.get("/api/demo")
+def demo_list():
+    return [{"id": k, "age": v["age"], "sex": v.get("sex")} for k, v in DEMO.items()]
+
+
+@app.post("/api/demo/{sid}")
+def demo_run(sid: str):
+    if sid not in DEMO:
+        raise HTTPException(404)
+    f = extract(str(HERE / "demo_files" / f"{sid}.edf"))
+    age, sex = DEMO[sid]["age"], DEMO[sid].get("sex")
+    a = alpha_info(f["iaf_hz"], age, sex) if f["quality_ok"] else None
+    return {"id": sid, "age": age, "sex": sex, "features": f, "alpha": a, "lab_percentiles": DEMO[sid]["percentiles"]}
+
+
+@app.get("/api/meta")
+def meta():
+    return {"norms": NORMS, "writer": os.getenv("PROFILE_BACKEND", "adaption" if os.getenv("ADAPTION_API_KEY") else "template")}
+
+
+app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+
+
+@app.get("/")
+def index():
+    return FileResponse(HERE / "static" / "index.html")

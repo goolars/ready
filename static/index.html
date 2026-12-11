@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf9">
+<title>Ready</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230c0a09'/><rect x='19' y='19' width='6' height='6' rx='1.5' fill='%23db2777'/></svg>">
+<style>
+:root {
+  --bg:#fafaf9; --surface:#ffffff; --ink:#0c0a09; --muted:#57534e; --faint:#a8a29e;
+  --line:#e7e5e4; --line2:#d6d3d1; --soft:#f5f5f4; --accent:#db2777; --good:#15803d; --bad:#dc2626;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { background:var(--bg); }
+body { margin:0; color:var(--ink); font:16px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(34px,5.2vw,52px); line-height:1.06; letter-spacing:-.035em; font-weight:700; }
+h2 { font-size:28px; line-height:1.15; letter-spacing:-.025em; font-weight:700; }
+.sub { color:var(--muted); font-size:17px; max-width:560px; }
+.small { font-size:14px; color:var(--muted); }
+.num { font-variant-numeric:tabular-nums; }
+
+/* header */
+header { position:sticky; top:0; z-index:5; background:rgba(250,250,249,.9); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+.hwrap { max-width:880px; margin:0 auto; height:56px; padding:0 20px; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:8px; font-weight:700; font-size:17px; letter-spacing:-.02em; cursor:pointer; user-select:none; }
+.logo i { width:18px; height:18px; border-radius:5px; background:var(--ink); position:relative; }
+.logo i::after { content:""; position:absolute; right:3px; bottom:3px; width:6px; height:6px; border-radius:1.5px; background:var(--accent); }
+.step { font-size:14px; color:var(--muted); }
+.progress { height:2px; background:transparent; }
+.progress div { height:100%; width:0; background:var(--ink); transition:width .4s ease; }
+
+/* layout */
+main { max-width:640px; margin:0 auto; padding:56px 20px 96px; }
+main.wide { max-width:880px; }
+.screen { display:none; flex-direction:column; gap:28px; }
+.screen.on { display:flex; animation:in .3s ease both; }
+@keyframes in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+.stack { display:flex; flex-direction:column; gap:10px; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.between { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:44px; }
+
+/* controls */
+.btn { height:44px; padding:0 18px; border-radius:10px; border:1px solid var(--line2); background:var(--surface); color:var(--ink);
+  font:600 15px/1 var(--sans); cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background .15s, border-color .15s; }
+.btn:hover { background:var(--soft); }
+.btn.primary { background:var(--ink); border-color:var(--ink); color:#fff; }
+.btn.primary:hover { background:#292524; }
+.btn:disabled { opacity:.35; pointer-events:none; }
+.link { background:none; border:0; padding:0; color:var(--muted); font:500 14px var(--sans); cursor:pointer; }
+.link:hover { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:14px; }
+
+/* landing list */
+.list { border-top:1px solid var(--line); }
+.list div { display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+.list b { font-weight:600; }
+.list span { color:var(--muted); }
+
+/* form */
+.form { padding:6px 20px; }
+.field { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.field:last-child { border-bottom:0; }
+.field > label { font-weight:500; }
+.seg { display:inline-flex; border:1px solid var(--line2); border-radius:10px; overflow:hidden; background:var(--surface); }
+.seg button { height:36px; padding:0 14px; border:0; border-right:1px solid var(--line2); background:transparent; color:var(--muted); font:500 14px var(--sans); cursor:pointer; }
+.seg button:last-child { border-right:0; }
+.seg button:hover { color:var(--ink); background:var(--soft); }
+.seg button.on { background:var(--ink); color:#fff; }
+.age { width:88px; height:36px; padding:0 12px; border:1px solid var(--line2); border-radius:10px; font:500 15px var(--sans); color:var(--ink); background:var(--surface); }
+.age:focus, .ans:focus { outline:2px solid var(--ink); outline-offset:1px; }
+
+/* eeg */
+.drop { display:flex; flex-direction:column; align-items:center; gap:4px; padding:40px 20px; border:1px dashed var(--line2); border-radius:14px; background:var(--surface); cursor:pointer; text-align:center; transition:border-color .15s, background .15s; }
+.drop:hover, .drop.over { border-color:var(--ink); background:var(--soft); }
+.drop b { font-weight:600; }
+.drop.busy { opacity:.6; pointer-events:none; }
+.result { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; }
+.result b { font-size:20px; font-weight:700; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { height:32px; padding:0 12px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--muted); font:500 13px var(--sans); cursor:pointer; }
+.chip:hover { color:var(--ink); border-color:var(--ink); }
+.err { color:var(--bad); font-size:14px; }
+.err:empty { display:none; }
+
+/* tests */
+.pad { height:300px; border-radius:14px; border:1px solid var(--line); background:var(--surface); display:grid; place-items:center;
+  font-size:20px; font-weight:600; color:var(--muted); cursor:pointer; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+.pad.go { background:var(--good); border-color:var(--good); color:#fff; }
+.pad.early { background:#fef2f2; border-color:#fecaca; color:var(--bad); }
+.pad.done { cursor:default; color:var(--ink); }
+.dots { display:flex; gap:5px; }
+.dots i { width:8px; height:8px; border-radius:50%; background:var(--line2); }
+.dots i.on { background:var(--ink); }
+.big { font-size:44px; font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:var(--ink); line-height:1; }
+.cap { font-size:14px; color:var(--muted); margin-top:8px; font-weight:400; }
+
+.stage { height:300px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; }
+.tag { position:absolute; top:14px; left:16px; display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); }
+.tag svg { width:15px; height:15px; }
+.tag.sound { color:var(--accent); }
+.digit { font-size:104px; font-weight:700; line-height:1; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+.digit:empty { display:none; }
+.ansrow { display:flex; gap:8px; width:min(380px,88%); }
+.ans { flex:1; min-width:0; height:48px; padding:0 14px; border:1px solid var(--line2); border-radius:10px; font:600 22px var(--sans); letter-spacing:.18em; text-align:center; color:var(--ink); }
+.ansrow .btn { height:48px; }
+
+.board { height:340px; position:relative; overflow:hidden; display:grid; place-items:center; }
+.dot { position:absolute; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font:600 15px var(--sans);
+  background:var(--surface); border:1.5px solid var(--line2); cursor:pointer; user-select:none; font-variant-numeric:tabular-nums; }
+.dot:hover { border-color:var(--ink); }
+.dot.done { background:var(--ink); border-color:var(--ink); color:#fff; }
+.dot.wrong { border-color:var(--bad); color:var(--bad); }
+
+/* results */
+.metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+.metric { padding:18px; display:flex; flex-direction:column; gap:8px; }
+.metric .lbl { font-size:14px; color:var(--muted); }
+.metric .val { font-size:32px; font-weight:700; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums; }
+.metric .val small { font-size:15px; font-weight:500; color:var(--muted); letter-spacing:0; }
+.metric .note { font-size:13px; color:var(--muted); }
+.bar { height:4px; background:var(--soft); border-radius:2px; position:relative; }
+.bar div { position:absolute; left:0; top:0; bottom:0; background:var(--ink); border-radius:2px; }
+.bar::after { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:var(--line2); }
+.summary { padding:22px 24px; }
+.summary h3 { margin:0 0 10px; font-size:14px; font-weight:600; color:var(--muted); }
+.summary p { font-size:17px; line-height:1.65; }
+.summary p + p { margin-top:12px; }
+.notes { display:flex; flex-direction:column; gap:8px; }
+.notes:empty { display:none; }
+.notes p { font-size:14px; color:var(--muted); padding-left:14px; border-left:2px solid var(--accent); }
+.fine { font-size:13px; color:var(--faint); }
+.spinner { width:16px; height:16px; border-radius:50%; border:2px solid var(--line2); border-top-color:var(--ink); animation:spin .7s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+@media (max-width:560px) {
+  main { padding-top:36px; }
+  .field { flex-direction:column; align-items:flex-start; }
+  .pad, .stage { height:260px; }
+  .digit { font-size:84px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap"><div class="logo" id="home"><i></i>Ready</div><div class="step" id="step"></div></div>
+  <div class="progress"><div id="prog"></div></div>
+</header>
+
+<main id="main">
+
+  <section class="screen on" id="s-landing">
+    <div class="stack" style="gap:16px">
+      <h1>Find out how your brain works best.</h1>
+      <p class="sub">Three short tests and an optional EEG. See your strengths, and whether background sound helps or hurts your focus.</p>
+    </div>
+    <div class="row"><button class="btn primary" id="startBtn">Start</button><button class="btn" id="sampleBtn">See an example</button></div>
+    <div class="list">
+      <div><b>Speed</b><span>30 sec</span></div>
+      <div><b>Memory, with and without sound</b><span>90 sec</span></div>
+      <div><b>Switching between tasks</b><span>40 sec</span></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-you">
+    <h2>About you</h2>
+    <div class="card form">
+      <div class="field"><label for="age">Age</label><input class="age" id="age" type="number" inputmode="numeric" min="16" max="90"></div>
+      <div class="field"><label>Sex</label><div class="seg" data-k="sex"><button data-v="female">Female</button><button data-v="male">Male</button><button data-v="" class="on">Skip</button></div></div>
+      <div class="field"><label>Sleep last night</label><div class="seg" data-k="sleep"><button data-v="under6">&lt; 6 h</button><button data-v="normal" class="on">6–9 h</button><button data-v="over9">&gt; 9 h</button></div></div>
+      <div class="field"><label>Caffeine today</label><div class="seg" data-k="caffeine"><button data-v="none">None</button><button data-v="usual" class="on">Usual</button><button data-v="more">More</button></div></div>
+      <div class="field"><label>Everyday alphabet</label><div class="seg" data-k="alphabet"><button data-v="latin" class="on">A B C</button><button data-v="other">Other</button></div></div>
+    </div>
+    <div class="row"><button class="btn primary" id="youNext" disabled>Continue</button></div>
+  </section>
+
+  <section class="screen" id="s-eeg">
+    <div class="stack"><h2>EEG</h2><p class="sub">Optional. A resting recording with eyes closed, 90 seconds or longer.</p></div>
+    <label class="drop" id="drop"><input type="file" id="file" accept=".edf,.bdf,.csv" hidden><b>Upload a file</b><span class="small">EDF, BDF or Muse CSV</span></label>
+    <div class="card result" id="eegOk" hidden></div>
+    <p class="err" id="eegErr"></p>
+    <div class="stack"><span class="small">Or use a sample recording</span><div class="chips" id="samples"></div></div>
+    <div class="between"><button class="link" id="eegSkip">Skip</button><button class="btn primary" id="eegNext" hidden>Continue</button></div>
+  </section>
+
+  <section class="screen" id="s-speed">
+    <div class="stack"><h2>Speed</h2><p class="sub">Tap as soon as the box turns green. You can also press Space.</p></div>
+    <div class="pad" id="pad">Tap to start</div>
+    <div class="between"><div class="dots" id="rtDots"></div><button class="btn primary" id="speedNext" hidden>Continue</button><button class="link" id="speedSkip">Skip</button></div>
+  </section>
+
+  <section class="screen" id="s-memory">
+    <div class="stack"><h2>Memory</h2><p class="sub">Type the digits in the order shown. Some rounds play background sound, so turn your volume up.</p></div>
+    <div class="card stage">
+      <div class="tag" id="memTag" hidden></div>
+      <div class="digit" id="digit"></div>
+      <div class="ansrow" id="ansRow" hidden><input class="ans" id="ans" inputmode="numeric" autocomplete="off"><button class="btn primary" id="ansBtn">Enter</button></div>
+      <div class="row" id="memIntro"><button class="btn" id="testSound">Play sound</button><button class="btn primary" id="memStart">Start</button></div>
+    </div>
+    <div class="between"><div class="dots" id="memDots"></div><button class="btn primary" id="memNext" hidden>Continue</button><button class="link" id="memSkip">Skip</button></div>
+  </section>
+
+  <section class="screen" id="s-switch">
+    <div class="stack"><h2>Switching</h2><p class="sub" id="tmtLead">Click the circles in order: 1, 2, 3 …</p></div>
+    <div class="card board" id="board"><button class="btn primary" id="tmtStart">Start</button></div>
+    <div class="between"><span></span><button class="btn primary" id="tmtNext" hidden>See results</button><button class="link" id="tmtSkip">Skip</button></div>
+  </section>
+
+  <section class="screen" id="s-results">
+    <div class="row small" id="resLoading"><div class="spinner"></div>Building your profile</div>
+    <div class="stack" id="resBody" hidden style="gap:28px">
+      <div class="stack" style="gap:12px"><span class="small" id="resKicker"></span><h1 id="headline"></h1><p class="sub" id="subline"></p></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="card summary"><h3>Summary</h3><div id="summary"></div></div>
+      <div class="notes" id="notes"></div>
+      <div class="between" style="border-top:1px solid var(--line);padding-top:16px"><p class="fine" id="fine"></p><button class="btn" id="again">Start over</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const ord = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({1:'st',2:'nd',3:'rd'}[n % 10] || 'th'));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const FLOW = ['landing','you','eeg','speed','memory','switch','results'];
+const NAMES = { you:'About you', eeg:'EEG', speed:'Speed', memory:'Memory', switch:'Switching' };
+const ICON_SOUND = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6v4h2.5l3.5 3V3L5 6H2.5z"/><path d="M11 5.5a3.5 3.5 0 010 5M12.8 3.8a6 6 0 010 8.4"/></svg>';
+const ICON_MUTE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6v4h2.5l3.5 3V3L5 6H2.5z"/><path d="M11 6l3 4M14 6l-3 4"/></svg>';
+let S;
+const reset = () => { S = { age:null, sex:'', sleep:'normal', caffeine:'usual', alphabet:'latin', eeg:null, rt:null, memSilent:null, memSound:null, tmt:null, lab:null, sample:false }; };
+reset();
+
+function go(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
+  $('main').classList.toggle('wide', name === 'results');
+  const i = FLOW.indexOf(name);
+  $('prog').style.width = (name === 'landing' ? 0 : i / (FLOW.length - 1) * 100) + '%';
+  $('step').textContent = NAMES[name] ? `${i} of 5 · ${NAMES[name]}` : '';
+  window.scrollTo(0, 0);
+  if (name === 'results') buildResults();
+}
+$('home').onclick = () => location.reload();
+$('again').onclick = () => location.reload();
+$('startBtn').onclick = () => go('you');
+
+/* about you */
+document.querySelectorAll('.seg').forEach(seg => seg.onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  S[seg.dataset.k] = b.dataset.v;
+});
+$('age').oninput = () => { const a = +$('age').value; S.age = a >= 16 && a <= 90 ? a : null; $('youNext').disabled = !S.age; };
+$('age').onkeydown = e => { if (e.key === 'Enter' && S.age) go('eeg'); };
+$('youNext').onclick = () => go('eeg');
+
+/* eeg */
+function showEeg(a, label) {
+  S.eeg = a; $('eegErr').textContent = ''; $('eegOk').hidden = false; $('eegNext').hidden = false;
+  $('eegOk').innerHTML = `<div><b class="num">${a.iaf_hz.toFixed(1)} Hz</b> <span class="small">alpha rhythm, ${ord(a.percentile_for_age)} percentile for age</span></div><span class="small">${label}</span>`;
+}
+async function upload(f) {
+  if (!f) return;
+  $('drop').classList.add('busy'); $('eegErr').textContent = ''; $('eegOk').hidden = true;
+  const fd = new FormData(); fd.append('file', f); fd.append('age', S.age || 35); fd.append('sex', S.sex);
+  try {
+    const r = await fetch('/api/eeg', { method:'POST', body:fd }); const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || 'Could not read this file.');
+    if (!d.quality_ok) throw new Error('This recording is too noisy to use (' + d.quality_issues.join('; ') + ').');
+    showEeg(d.alpha, f.name);
+  } catch (e) { $('eegErr').textContent = e.message; }
+  $('drop').classList.remove('busy');
+}
+$('file').onchange = e => upload(e.target.files[0]);
+['dragenter','dragover'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave','drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => upload(e.dataTransfer.files[0]));
+fetch('/api/demo').then(r => r.json()).then(list => list.forEach((p, i) => {
+  const b = document.createElement('button'), name = 'Sample ' + (i + 1);
+  b.className = 'chip'; b.textContent = `${name} · ${p.sex === 'female' ? 'F' : 'M'}, ${p.age}`;
+  b.onclick = async () => {
+    $('drop').classList.add('busy'); $('eegOk').hidden = true;
+    const d = await (await fetch('/api/demo/' + p.id, { method:'POST' })).json();
+    $('drop').classList.remove('busy'); showEeg(d.alpha, name);
+  };
+  $('samples').appendChild(b);
+}));
+$('eegSkip').onclick = () => { S.eeg = null; go('speed'); };
+$('eegNext').onclick = () => go('speed');
+
+/* speed */
+const RT_N = 10;
+let rt = { trials:[], state:'idle', t0:0, timer:null };
+const dots = (el, n, k) => el.innerHTML = Array.from({ length:n }, (_, i) => `<i class="${i < k ? 'on' : ''}"></i>`).join('');
+dots($('rtDots'), RT_N, 0);
+function rtArm() {
+  rt.state = 'wait'; $('pad').className = 'pad'; $('pad').textContent = 'Wait for green';
+  rt.timer = setTimeout(() => { rt.state = 'go'; rt.t0 = performance.now(); $('pad').className = 'pad go'; $('pad').textContent = 'Tap'; }, 1100 + Math.random() * 2200);
+}
+function rtHit() {
+  if (rt.state === 'idle' || rt.state === 'early') return rtArm();
+  if (rt.state === 'wait') { clearTimeout(rt.timer); rt.state = 'early'; $('pad').className = 'pad early'; $('pad').textContent = 'Too early. Tap to try again'; return; }
+  if (rt.state !== 'go') return;
+  rt.trials.push(performance.now() - rt.t0); dots($('rtDots'), RT_N, rt.trials.length);
+  if (rt.trials.length < RT_N) { rt.state = 'pause'; $('pad').className = 'pad'; $('pad').innerHTML = `<span class="num">${Math.round(rt.trials.at(-1))} ms</span>`; setTimeout(rtArm, 500); return; }
+  const s = [...rt.trials].sort((a, b) => a - b); S.rt = (s[4] + s[5]) / 2; rt.state = 'done';
+  $('pad').className = 'pad done'; $('pad').innerHTML = `<div style="text-align:center"><div class="big">${Math.round(S.rt)} ms</div><div class="cap">median reaction time</div></div>`;
+  $('speedNext').hidden = false; $('speedSkip').hidden = true;
+}
+$('pad').addEventListener('pointerdown', e => { e.preventDefault(); rtHit(); });
+document.addEventListener('keydown', e => { if (e.code === 'Space' && $('s-speed').classList.contains('on') && rt.state !== 'done') { e.preventDefault(); rtHit(); } });
+$('speedSkip').onclick = () => { clearTimeout(rt.timer); go('memory'); };
+$('speedNext').onclick = () => go('memory');
+
+/* background sound: shifting chatter-like tones over low noise */
+let AC = null, snd = null;
+function startSound() {
+  AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+  if (AC.state === 'suspended') AC.resume();
+  stopSound();
+  const master = AC.createGain(); master.gain.setValueAtTime(0, AC.currentTime); master.gain.linearRampToValueAtTime(1, AC.currentTime + .25); master.connect(AC.destination);
+  const buf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate), d = buf.getChannelData(0); let last = 0;
+  for (let i = 0; i < d.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; const ng = AC.createGain(); ng.gain.value = .22; src.connect(ng).connect(master); src.start();
+  const me = { src, master, timer:null }, notes = [196, 220, 247, 262, 294, 330, 349, 392, 440, 494];
+  const tick = () => {
+    const t = AC.currentTime, f = notes[Math.floor(Math.random() * notes.length)], dur = .12 + Math.random() * .12;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * (.85 + Math.random() * .3), t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .02); g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(g).connect(master); o.start(t); o.stop(t + dur + .02);
+    me.timer = setTimeout(tick, 150 + Math.random() * 130);
+  };
+  tick(); snd = me;
+}
+function stopSound() {
+  if (!snd) return; const me = snd; snd = null; clearTimeout(me.timer);
+  me.master.gain.linearRampToValueAtTime(0, AC.currentTime + .15);
+  setTimeout(() => { try { me.src.stop(); me.master.disconnect(); } catch (e) {} }, 220);
+}
+
+/* memory: 8 rounds of 7 digits, silent and sound rounds alternate in pairs */
+const MEM_LEN = 7, MEM_ORDER = [0, 1, 1, 0, 0, 1, 1, 0];
+let mem = { i:0, seq:'', hits:[[], []] };
+dots($('memDots'), MEM_ORDER.length, 0);
+$('testSound').onclick = async () => { $('testSound').disabled = true; startSound(); await wait(1500); stopSound(); $('testSound').disabled = false; };
+$('memStart').onclick = () => { $('memIntro').hidden = true; $('memSkip').hidden = true; mem = { i:0, seq:'', hits:[[], []] }; memRound(); };
+async function memRound() {
+  const sound = MEM_ORDER[mem.i] === 1;
+  $('memTag').hidden = false; $('memTag').className = 'tag' + (sound ? ' sound' : '');
+  $('memTag').innerHTML = `${sound ? ICON_SOUND : ICON_MUTE}Round ${mem.i + 1} of ${MEM_ORDER.length} · ${sound ? 'with sound' : 'silent'}`;
+  $('ansRow').hidden = true; $('digit').textContent = '';
+  let seq = ''; while (seq.length < MEM_LEN) { const c = String(1 + Math.floor(Math.random() * 9)); if (c !== seq.at(-1)) seq += c; }
+  mem.seq = seq;
+  if (sound) startSound();
+  await wait(700);
+  for (const c of seq) { $('digit').textContent = c; await wait(650); $('digit').textContent = ''; await wait(200); }
+  $('ansRow').hidden = false; $('ans').value = ''; $('ans').focus();
+}
+async function memAnswer() {
+  if ($('ansRow').hidden) return;
+  const a = $('ans').value.replace(/\D/g, ''); let hit = 0;
+  for (let k = 0; k < MEM_LEN; k++) if (a[k] === mem.seq[k]) hit++;
+  stopSound();
+  mem.hits[MEM_ORDER[mem.i]].push(hit); mem.i++; dots($('memDots'), MEM_ORDER.length, mem.i);
+  $('ansRow').hidden = true; $('digit').innerHTML = `<span class="big">${hit}/${MEM_LEN}</span>`;
+  await wait(700);
+  if (mem.i < MEM_ORDER.length) return memRound();
+  const share = arr => arr.reduce((x, y) => x + y, 0) / (arr.length * MEM_LEN);
+  S.memSilent = share(mem.hits[0]); S.memSound = share(mem.hits[1]);
+  $('memTag').hidden = true;
+  $('digit').innerHTML = `<div style="text-align:center"><div class="big">${Math.round(S.memSilent * 100)}% → ${Math.round(S.memSound * 100)}%</div><div class="cap">digits recalled, silent → with sound</div></div>`;
+  $('memNext').hidden = false;
+}
+$('ansBtn').onclick = memAnswer;
+$('ans').onkeydown = e => { if (e.key === 'Enter') memAnswer(); };
+$('memSkip').onclick = () => { stopSound(); go('switch'); };
+$('memNext').onclick = () => go('switch');
+
+/* switching: part 1 numbers, part 2 numbers and letters */
+const TMT_N = 16;
+let tm = { part:0, tA:null, seq:[], i:0, t0:0 };
+function tmtStart(part) {
+  const board = $('board'); board.innerHTML = ''; tm.part = part; tm.i = 0;
+  tm.seq = part === 1 ? Array.from({ length:TMT_N }, (_, k) => String(k + 1)) : Array.from({ length:TMT_N }, (_, k) => k % 2 === 0 ? String(k / 2 + 1) : 'ABCDEFGH'[(k - 1) / 2]);
+  $('tmtLead').textContent = part === 1 ? 'Click the circles in order: 1, 2, 3 …' : 'Now alternate numbers and letters: 1, A, 2, B, 3, C …';
+  const W = board.clientWidth, H = board.clientHeight, pts = []; let minD = 70;
+  for (let t = 0; pts.length < TMT_N && t < 30000; t++) {
+    if (t % 1500 === 1499 && minD > 46) minD -= 4;
+    const p = { x:12 + Math.random() * (W - 64), y:12 + Math.random() * (H - 64) };
+    if (pts.every(q => Math.hypot(q.x - p.x, q.y - p.y) > minD)) pts.push(p);
+  }
+  pts.forEach((p, k) => { const d = document.createElement('div'); d.className = 'dot'; d.textContent = tm.seq[k]; d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; d.onpointerdown = () => tmtClick(d); board.appendChild(d); });
+  tm.t0 = performance.now(); $('tmtSkip').hidden = true;
+}
+function tmtClick(d) {
+  if (d.classList.contains('done')) return;
+  if (d.textContent !== tm.seq[tm.i]) { d.classList.add('wrong'); setTimeout(() => d.classList.remove('wrong'), 300); return; }
+  d.classList.add('done'); tm.i++;
+  if (tm.i < TMT_N) return;
+  const t = (performance.now() - tm.t0) / 1000;
+  if (tm.part === 1) {
+    tm.tA = t; $('board').innerHTML = `<div class="stack" style="align-items:center;gap:14px"><span class="small">Part 1 done in ${t.toFixed(1)} s</span><button class="btn primary" id="tmtB">Start part 2</button></div>`;
+    $('tmtB').onclick = () => tmtStart(2); $('tmtLead').textContent = 'Part 2 mixes numbers and letters.';
+  } else {
+    S.tmt = t / tm.tA;
+    $('board').innerHTML = `<div style="text-align:center"><div class="big">${S.tmt.toFixed(2)}×</div><div class="cap">slower when switching (${tm.tA.toFixed(1)} s → ${t.toFixed(1)} s)</div></div>`;
+    $('tmtNext').hidden = false;
+  }
+}
+$('tmtStart').onclick = () => tmtStart(1);
+$('tmtSkip').onclick = () => go('results');
+$('tmtNext').onclick = () => go('results');
+
+/* example result: a real, lab-tested person */
+$('sampleBtn').onclick = async () => {
+  $('sampleBtn').disabled = true;
+  const d = await (await fetch('/api/demo/sub-012', { method:'POST' })).json();
+  reset(); Object.assign(S, { age:d.age, sex:d.sex || '', eeg:d.alpha, lab:d.lab_percentiles, sample:true });
+  $('sampleBtn').disabled = false; go('results');
+};
+
+/* results */
+const SHORT = { 'Processing speed':'Speed', 'Mental flexibility':'Switching', 'Working memory':'Working memory', 'Verbal learning':'Verbal learning', 'Reasoning':'Reasoning' };
+const metric = (lbl, val, note, pct) => `<div class="card metric"><span class="lbl">${lbl}</span><span class="val">${val}</span>${pct != null ? `<div class="bar"><div style="width:${pct}%"></div></div>` : ''}<span class="note">${note}</span></div>`;
+async function buildResults() {
+  $('resLoading').hidden = false; $('resBody').hidden = true;
+  const body = { age:S.age || 35, sex:S.sex || null, sleep:S.sleep, caffeine:S.caffeine, alphabet:S.alphabet, eeg:S.eeg,
+    rt_ms:S.rt, tmt_ratio:S.tmt, mem_silent:S.memSilent, mem_sound:S.memSound, lab_percentiles:S.lab };
+  let d;
+  try { d = await (await fetch('/api/profile', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) })).json(); }
+  catch (e) { $('resLoading').textContent = 'Something went wrong. Please try again.'; return; }
+
+  const caps = d.capabilities.filter(c => c.percentile != null).sort((a, b) => b.percentile - a.percentile);
+  const m = d.memory;
+  let head = 'No results yet.', sub = 'Take at least one test to see your profile.';
+  if (m) {
+    const diff = m.silent_pct - m.sound_pct;
+    if (diff >= 12) { head = 'You focus best in silence.'; sub = `Background sound dropped your memory from ${m.silent_pct}% to ${m.sound_pct}%.`; }
+    else if (diff <= -12) { head = 'Background sound helps you focus.'; sub = `You remembered more with sound: ${m.sound_pct}% vs. ${m.silent_pct}% in silence.`; }
+    else { head = 'Background sound doesn’t affect you.'; sub = `Your memory held steady: ${m.silent_pct}% in silence, ${m.sound_pct}% with sound.`; }
+  } else if (caps.length) {
+    head = `Your strongest area is ${SHORT[caps[0].name].toLowerCase()}.`;
+    sub = `${ord(caps[0].percentile)} percentile for your age.`;
+  }
+  $('resKicker').textContent = S.sample ? 'Example · a real person with lab test results' : 'Your results';
+  $('headline').textContent = head; $('subline').textContent = sub;
+
+  let html = '';
+  for (const c of caps) {
+    let note = 'Lab test';
+    if (c.name === 'Processing speed' && S.rt) note = `${Math.round(S.rt)} ms median reaction`;
+    if (c.name === 'Mental flexibility' && S.tmt) note = `${S.tmt.toFixed(2)}× slower when switching`;
+    html += metric(SHORT[c.name], `${ord(c.percentile)} <small>percentile</small>`, note, c.percentile);
+  }
+  if (m) html += metric('Memory', `${m.silent_pct}% <small>→ ${m.sound_pct}%</small>`, 'Digits recalled, silent → with sound', null);
+  if (S.eeg) html += metric('Alpha rhythm', `${S.eeg.iaf_hz.toFixed(1)} <small>Hz</small>`, `${ord(S.eeg.percentile_for_age)} percentile for age. Tracks age, not ability.`, S.eeg.percentile_for_age);
+  $('metrics').innerHTML = html;
+  $('summary').innerHTML = d.profile.split(/\n\s*\n/).map(p => `<p>${p.replace(/</g, '&lt;')}</p>`).join('');
+  $('notes').innerHTML = (d.context_notes || []).map(n => `<p>${n}</p>`).join('');
+  const writer = d.writer.startsWith('adaption:') ? d.writer.replace('adaption:', '') + ' via Adaption' : 'Ready';
+  $('fine').textContent = `Compared with adults of your age and sex in Germany and Norway. Summary by ${writer}.`;
+  $('resLoading').hidden = true; $('resBody').hidden = false;
+}
+</script>
+</body>
+</html>

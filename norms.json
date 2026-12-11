@@ -1,0 +1,31 @@
+{
+ "iaf": {
+  "intercept": 10.391080416080833,
+  "slope_per_year": -0.012889948595861279,
+  "resid_sd": 0.8976490082947879,
+  "n": 310,
+  "female": 0.16366680212818258
+ },
+ "rt_log_ms": {
+  "intercept": 5.216245288399507,
+  "slope_per_year": 0.0047601795558685775,
+  "resid_sd": 0.14407564831347966,
+  "n": 202,
+  "source": "MPI-LEMON TAP Alertness median RT",
+  "female": 0.02180824947462867
+ },
+ "retest_iaf_abs_diff_hz": 0.46,
+ "retest_iaf_r": 0.744,
+ "validation": {
+  "n_people": 310,
+  "note": "After age adjustment, resting EEG features predicted no capability (|r|<=0.13, LEMON->SRM)"
+ },
+ "tmt_log_ratio": {
+  "intercept": 0.6540510157278426,
+  "slope_per_year": 0.002273951861420892,
+  "female": -0.010652452093234831,
+  "resid_sd": 0.294613933872386,
+  "n": 226,
+  "source": "MPI-LEMON Trail Making Test, log(B time / A time)"
+ }
+}

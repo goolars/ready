@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+demo_files/*
+!demo_files/sub-005.edf
+!demo_files/sub-012.edf
