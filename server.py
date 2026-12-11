@@ -8,14 +8,16 @@ The plan's decisions come from fixed rules on the test results (auditable). The 
   template  -> built-in tips (always works, used per line as fallback)
 """
 import json, math, os, re, tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional, Dict, List
 
-from features import extract
+from features import extract, RecordingError
 
 HERE = Path(__file__).parent
 # Optional .env next to this file (KEY=VALUE lines), e.g. ADAPTION_API_KEY, PROFILE_BACKEND, OPENAI_BASE_URL
@@ -28,6 +30,8 @@ NORMS = json.loads((HERE / "norms.json").read_text())
 DEMO = {k: v for k, v in json.loads((HERE / "demo_truth.json").read_text()).items()
         if (HERE / "demo_files" / f"{k}.edf").exists()}  # sample recordings that are present
 CAPS = ["Processing speed", "Working memory", "Mental flexibility", "Verbal learning", "Reasoning"]
+LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "25"))  # past this, the plan uses the built-in tips instead of waiting
+LLM_POOL = ThreadPoolExecutor(4)
 BROWSER_LATENCY_MS = float(os.getenv("BROWSER_LATENCY_MS", "65"))  # browser vs. lab button box: public browser median ~273 ms vs. LEMON young adults ~205 ms
 
 BLUEPRINT = """You write the tips in a student's study plan. The input lists their test results and the plan decisions, which are already made.
@@ -244,9 +248,11 @@ async def eeg(file: UploadFile = File(...), age: float = Form(...), sex: str = F
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
         tmp.write(await file.read())
     try:
-        f = extract(tmp.name)
-    except Exception as e:
-        raise HTTPException(400, f"Couldn't read this recording: {e}")
+        f = await run_in_threadpool(extract, tmp.name)  # keeps the server responsive for other visitors
+    except RecordingError as e:
+        raise HTTPException(400, f"Couldn't use this recording: {e}.")
+    except Exception:
+        raise HTTPException(400, "Couldn't read this file. Upload a resting EEG recording as EDF or BDF, or a Muse CSV from Mind Monitor.")
     finally:
         os.unlink(tmp.name)
     out = {"features": f, "quality_ok": f["quality_ok"], "quality_issues": f["quality_issues"]}
@@ -287,7 +293,7 @@ def profile(req: ProfileReq):
     writer, note = None, ""
     if rows:
         try:
-            text, model = llm_tips(card)
+            text, model = LLM_POOL.submit(llm_tips, card).result(timeout=LLM_TIMEOUT_S)
             if model:
                 tips = parse_tips(text, {r["key"] for r in rows})
                 used = 0
@@ -315,11 +321,12 @@ def demo_list():
 
 
 @app.post("/api/demo/{sid}")
-def demo_run(sid: str):
+def demo_run(sid: str, age: Optional[float] = None, sex: Optional[str] = None):
+    """A sample recording; with `age` (and `sex`) it is scored for the person taking the tests, like their own file."""
     if sid not in DEMO:
         raise HTTPException(404)
     f = extract(str(HERE / "demo_files" / f"{sid}.edf"))
-    age, sex = DEMO[sid]["age"], DEMO[sid].get("sex")
+    age, sex = (age, sex or None) if age else (DEMO[sid]["age"], DEMO[sid].get("sex"))
     a = alpha_info(f["iaf_hz"], age, sex) if f["quality_ok"] else None
     return {"id": sid, "age": age, "sex": sex, "features": f, "alpha": a, "lab_percentiles": DEMO[sid]["percentiles"]}
 

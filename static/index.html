@@ -518,9 +518,13 @@ fetch('/api/demo').then(r => r.json()).then(list => { DEMO = list; list.forEach(
   const b = document.createElement('button'), name = 'Sample ' + (i + 1);
   b.className = 'chip'; b.textContent = name;
   b.onclick = async () => {
-    $('drop').classList.add('busy'); $('eegOk').hidden = true;
-    const d = await (await fetch('/api/demo/' + p.id, { method:'POST' })).json();
-    $('drop').classList.remove('busy'); showEeg(d, name);
+    $('drop').classList.add('busy'); $('eegOk').hidden = true; $('eegErr').textContent = '';
+    try {
+      const r = await fetch(`/api/demo/${p.id}?age=${S.age || 30}&sex=${encodeURIComponent(S.sex)}`, { method:'POST' }), d = await r.json();
+      if (!r.ok || !d.alpha) throw new Error('This sample could not be loaded. Try another one.');
+      showEeg(d, name);
+    } catch (e) { $('eegErr').textContent = e.message; }
+    $('drop').classList.remove('busy');
   };
   $('samples').appendChild(b);
 }); });
@@ -583,7 +587,9 @@ const MEM_LEN = 7, MEM_ORDER = [0, 1, 1, 0, 0, 1, 1, 0];
 let mem = { i:0, seq:'', hits:[[], []] };
 dots($('memDots'), MEM_ORDER.length, 0);
 $('testSound').onclick = async () => { $('testSound').disabled = true; startSound(); await wait(1500); stopSound(); $('testSound').disabled = false; };
-$('memStart').onclick = () => { $('memIntro').hidden = true; $('memSkip').hidden = true; mem = { i:0, seq:'', hits:[[], []], rounds:[] }; memRound(); };
+$('memStart').onclick = () => {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {}
+  $('memIntro').hidden = true; $('memSkip').hidden = true; mem = { i:0, seq:'', hits:[[], []], rounds:[] }; memRound(); };
 async function memRound() {
   const sound = MEM_ORDER[mem.i] === 1;
   $('memTag').hidden = false; $('memTag').className = 'tag' + (sound ? ' sound' : '');
@@ -654,7 +660,7 @@ $('tmtNext').onclick = () => go('results');
 /* example result */
 async function openExample() {
   reset(); Object.assign(S, EXAMPLE, { sample:true });
-  try { if (DEMO.length) { const d = await (await fetch('/api/demo/' + DEMO[0].id, { method:'POST' })).json(); S.eeg = d.alpha; S.spec = d.features.spectrum; } } catch (e) {}
+  try { if (DEMO.length) { const d = await (await fetch(`/api/demo/${DEMO[0].id}?age=${S.age}&sex=${S.sex}`, { method:'POST' })).json(); S.eeg = d.alpha; S.spec = d.features.spectrum; } } catch (e) {}
   go('results');
 }
 $('exLink').onclick = openExample;
@@ -692,8 +698,10 @@ async function buildResults() {
   const body = { age:S.age || 30, sex:S.sex || null, sleep:S.sleep, caffeine:S.caffeine, alphabet:S.alphabet, eeg:S.eeg,
     rt_ms:S.rt, tmt_ratio:S.tmt, mem_silent:S.memSilent, mem_sound:S.memSound, mem_rounds:S.rounds };
   let d;
-  try { d = await (await fetch('/api/profile', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) })).json(); }
-  catch (e) { $('resLoading').textContent = 'Something went wrong. Please try again.'; return; }
+  try {
+    const r = await fetch('/api/profile', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) });
+    d = await r.json(); if (!r.ok || !Array.isArray(d.plan)) throw new Error(r.status);
+  } catch (e) { $('resLoading').textContent = 'Something went wrong. Please try again.'; return; }
   $('exPill').hidden = !S.sample;
 
   $('plan').innerHTML = d.plan.length ? d.plan.map(r => {
@@ -701,7 +709,7 @@ async function buildResults() {
     const vis = v.type === 'bars' ? viz.bars(v.silent, v.sound, v.impact, v.consistency) : v.type === 'digits' ? viz.digits(v.held)
       : v.type === 'scale' ? viz.scale(v.pct, v.caption) : viz.text(v.value, v.caption);
     return `<div class="card prow"><div><div class="ahead"><b class="paction">${esc(r.action)}</b>${r.start ? '<span class="start">Start here</span>' : ''}</div><p class="ptip">${esc(r.tip)}</p></div><div class="viz">${vis}</div></div>`;
-  }).join('') : '<div class="card prow"><p class="ptip">Take at least one test to get a plan.</p></div>';
+  }).join('') : `<div class="card prow"><p class="ptip">${S.rt || S.eeg ? 'Your plan comes from the memory and switching tests. Take one of them to get it.' : 'Take at least one test to get a plan.'}</p></div>`;
 
   $('session').innerHTML = sessionCard(d.plan);
 

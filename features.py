@@ -3,7 +3,7 @@
 Works on: EDF/BDF (research, clinical), EEGLAB .set (LEMON), Muse CSV (Mind Monitor RAW_* columns).
 Outputs: individual alpha frequency (IAF), aperiodic exponent/offset, relative band powers, quality flags.
 """
-import sys, json
+import re, sys, json
 import numpy as np
 import mne
 from fooof import FOOOF
@@ -12,6 +12,18 @@ mne.set_log_level("ERROR")
 
 POSTERIOR = ["O1", "O2", "Oz", "POz", "PO3", "PO4", "PO7", "PO8", "Pz", "P3", "P4",
              "TP9", "TP10"]  # TP9/TP10 = Muse's rear sensors
+POSTERIOR_U = {c.upper() for c in POSTERIOR}
+NOT_EEG = re.compile(r"ECG|EKG|EOG|EMG|RESP|PHOTIC|SPO2|PULSE|STATUS|TRIG|ANNOT|IBI|BURSTS|SUPPR")
+
+
+class RecordingError(ValueError):
+    """A problem with the recording that the person can fix; the message is shown to them."""
+
+
+def site(name):
+    """Electrode site from a channel label: 'EEG O1-REF', 'O1-A2', 'eeg_o1' -> 'O1'."""
+    parts = [x for x in re.split(r"[-\s:/_.]+", name.upper().replace("EEG", " ")) if x]
+    return parts[0] if parts else ""
 
 
 def load(path):
@@ -25,21 +37,25 @@ def load(path):
         df = pd.read_csv(path)
         cols = [c for c in df.columns if c.upper().startswith("RAW_")]
         if not cols:
-            raise ValueError("this CSV has no RAW_TP9/RAW_AF7/RAW_AF8/RAW_TP10 columns. Export raw EEG from the Mind Monitor app")
+            raise RecordingError("this CSV has no RAW_TP9/RAW_AF7/RAW_AF8/RAW_TP10 columns. Export raw EEG from the Mind Monitor app")
         data = df[cols].dropna().to_numpy().T * 1e-6  # Muse exports microvolts
         info = mne.create_info([c[4:] for c in cols], 256.0, "eeg")
         raw = mne.io.RawArray(data, info)
     else:
-        raise ValueError("Unsupported file type: use EDF, BDF, EEGLAB .set or Muse CSV")
+        raise RecordingError("Unsupported file type: use EDF, BDF, EEGLAB .set or Muse CSV")
     raw.pick("eeg", exclude="bads")
     return raw
 
 
 def extract(path):
     raw = load(path)
-    raw.filter(1.0, 45.0)
     dur = raw.times[-1]
-    chans = [c for c in raw.ch_names if c in POSTERIOR] or raw.ch_names
+    if dur < 10:
+        raise RecordingError("it is only a few seconds long. Record at least 90 seconds with your eyes closed")
+    raw.filter(1.0, min(45.0, raw.info["sfreq"] / 2 - 1))
+    # Alpha is strongest over the back of the head: use those sensors when the labels say where they are
+    eeg = [c for c in raw.ch_names if not NOT_EEG.search(c.upper())] or raw.ch_names
+    chans = [c for c in eeg if site(c) in POSTERIOR_U] or eeg
     psd = raw.compute_psd(method="welch", fmin=1, fmax=40, picks=chans,
                           n_fft=int(4 * raw.info["sfreq"]), n_overlap=int(2 * raw.info["sfreq"]))
     freqs, P = psd.freqs, psd.get_data()            # (n_ch, n_freq)
