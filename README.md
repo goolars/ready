@@ -2,7 +2,7 @@
 
 Three short browser tests and an optional EEG recording become a study plan with clear actions.
 
-**[Try it live](https://shell-bet-scheduling-mainland.trycloudflare.com)** · **[Watch the 55-second demo](https://claude.ai/artifact/5RYhWdf22WBNHhuWAy9RcF)**
+**[Try it live](https://circle-workshops-opt-nutrition.trycloudflare.com)** · **[Watch the 55-second demo](https://claude.ai/artifact/5RYhWdf22WBNHhuWAy9RcF)**
 
 [![Ready demo video](docs/demo_poster.jpg)](https://claude.ai/artifact/5RYhWdf22WBNHhuWAy9RcF)
 
