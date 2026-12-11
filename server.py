@@ -104,7 +104,7 @@ def context_notes(sleep, caffeine, alphabet=None, has_tmt=False):
     """One-line notes on how to read today's results. Short sleep is handled as a plan row instead."""
     notes = []
     if alphabet == "other" and has_tmt:
-        notes.append("The switching test uses A, B, C. If that isn't your everyday alphabet, your switching result may read low.")
+        notes.append("You don't read A, B, C every day, and the switching test uses those letters, so your switching result may read low.")
     if sleep == "over9":
         notes.append("Long sleep can leave you groggy, so your speed may read a little low.")
     if caffeine == "more":
