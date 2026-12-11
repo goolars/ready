@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <b>310</b> people analysed &nbsp;·&nbsp; <b>2</b> countries &nbsp;·&nbsp; <b>3</b> browser tests &nbsp;·&nbsp; <b>1,208</b> training cards &nbsp;·&nbsp; <b>0</b> sign-ups
+  <b>310</b> people analysed &nbsp;·&nbsp; <b>2</b> countries &nbsp;·&nbsp; <b>3</b> browser tests &nbsp;·&nbsp; <b>1,208</b> training cards &nbsp;·&nbsp; <b>137</b> sign-ups
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 Ready turns about three minutes of browser tests into a study plan built on your own numbers: where to study, how big to make each chunk, and whether to mix subjects. Add a resting EEG recording and you also see your alpha rhythm, compared with people your age.
 
-The live site runs entirely in your browser. Nothing to install, no account, and your recordings and results never leave your device.
+The live site runs entirely in your browser. Nothing to install, and your recordings and results never leave your device.
 
 ## Three tests, about three minutes
 
@@ -142,7 +142,7 @@ build_site.sh     builds the GitHub Pages copy
 - **Brought research-grade EEG analysis to the browser.** I ported MNE filtering, Welch spectra and FOOOF peak fits to JavaScript and checked them number for number against the Python reference.
 - **Compared every score with real people.** Reaction time, switching cost and alpha frequency are scored against norms I fitted on two open research datasets.
 - **Trained an open model on real data.** I turned 302 real people into 1,208 training cards, refined them with Adaption's Adaptive Data and launched a LoRA fine-tune of Qwen3.5-4B with AutoScientist.
-- **Shipped it.** A live site anyone can use without signing up, a 55-second pitch film, and this repo.
+- **Shipped it.** A live site with 137 sign-ups, a 55-second pitch film, and this repo.
 
 ## Data and credits
 

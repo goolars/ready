@@ -424,10 +424,12 @@ function drawBrain() {
   const vw = document.documentElement.clientWidth, H = innerHeight, r = land.getBoundingClientRect(), head = document.querySelector('header').getBoundingClientRect().bottom;
   // The window bottom always cuts through the cerebrum (above y≈425 of 1000), so the underside never shows.
   let top, W;
-  if (vw >= 820) {  // desktop: a smaller brain sunk to the bottom, the title centred in the space above it
+  if (vw >= 820) {  // desktop: a smaller brain sunk to the bottom, the title sitting just above it
+    const gap = Math.min(88, Math.max(48, H * 0.09));  // space between the buttons and the top of the brain
     W = Math.max(vw * 0.66, 760); top = H - 0.425 * W;
-    if (top < r.bottom + 64) { top = r.bottom + 64; W = (H - top) / 0.425; }
-    land.style.marginTop = Math.max(0, (head + top) / 2 - r.height / 2 - r.top) + 'px';
+    if (top < r.bottom + gap) { top = r.bottom + gap; W = (H - top) / 0.425; }
+    // the title block sits just above the brain, so they read as one picture
+    land.style.marginTop = Math.max(0, top - gap - r.bottom) + 'px';
   } else { top = r.bottom + 28; W = Math.max(620, (H - top) / 0.425); }  // phone: big close-up
   const avail = H - top;
   wrap.style.top = top + 'px';
