@@ -65,6 +65,10 @@ main { position:relative; z-index:1; }
 #brainWrap { position:fixed; left:0; right:0; bottom:0; top:100%; overflow:hidden; pointer-events:none; z-index:0; }
 #brainWrap canvas { position:absolute; top:0; opacity:0; transform:translateY(28px); transition:opacity 1s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
 #brainWrap.on canvas { opacity:1; transform:none; }
+#brainWrap svg { position:absolute; left:0; top:0; overflow:visible; opacity:0; transform:translateY(28px); transition:opacity 1s ease .25s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+#brainWrap.on svg { opacity:1; transform:none; }
+#brainWrap text { font-family:var(--sans); font-weight:500; fill:var(--muted); letter-spacing:.01em; }
+.landing.arc .lead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
 /* form */
 .form { padding:4px 20px; }
@@ -419,26 +423,30 @@ function foldShade(v) {  // dark in the groove, light on the crest: each gyrus r
   return c;
 }
 let FOLD_SHADE = null;
-function drawBrain() {
+// The line under the headline is written along the top of the brain when it fits; otherwise it stays a plain line.
+function drawBrain() { if (!placeBrain(true)) placeBrain(false); }
+function placeBrain(arc) {
   const wrap = $('brainWrap'), land = document.querySelector('.landing');
-  if (!$('s-landing').classList.contains('on')) return;
+  if (!$('s-landing').classList.contains('on')) return true;
   wrap.style.display = ''; land.style.marginTop = '0px';
+  land.classList.toggle('arc', arc);
+  const ARC = arc ? 8 : 0, PAD = 64;  // ARC: room for the curved line above the brain
   const vw = document.documentElement.clientWidth, H = innerHeight, r = land.getBoundingClientRect(), head = document.querySelector('header').getBoundingClientRect().bottom;
   // The window bottom always cuts through the cerebrum (above y≈425 of 1000), so the underside never shows.
   let top, W;
   if (vw >= 820) {  // desktop: a smaller brain sunk to the bottom, the title sitting just above it
-    const gap = Math.min(88, Math.max(48, H * 0.09));  // space between the buttons and the top of the brain
+    const gap = Math.min(88, Math.max(48, H * 0.09)) + ARC;  // space between the buttons and the top of the brain
     W = Math.max(vw * 0.66, 760); top = H - 0.425 * W;
     if (top < r.bottom + gap) { top = r.bottom + gap; W = (H - top) / 0.425; }
     // the title block sits just above the brain, so they read as one picture
     land.style.marginTop = Math.max(0, top - gap - r.bottom) + 'px';
-  } else { top = r.bottom + 28; W = Math.max(620, (H - top) / 0.425); }  // phone: big close-up
+  } else { top = r.bottom + 28 + ARC; W = Math.max(620, (H - top) / 0.425); }  // phone: big close-up
   const avail = H - top;
-  wrap.style.top = top + 'px';
-  if (avail < 80) { wrap.style.display = 'none'; return; }
+  wrap.style.top = (top - PAD) + 'px';
+  if (avail < 80) { wrap.style.display = 'none'; return !arc; }
   const k = W / 1000, drawH = Math.min(760 * k, avail + 4), dpr = Math.min(2, devicePixelRatio || 1);
   let cv = wrap.querySelector('canvas'); if (!cv) { cv = document.createElement('canvas'); wrap.appendChild(cv); }
-  Object.assign(cv.style, { width:W + 'px', height:drawH + 'px', left:(vw - W) / 2 + 'px' });
+  Object.assign(cv.style, { width:W + 'px', height:drawH + 'px', left:(vw - W) / 2 + 'px', top:PAD + 'px' });
   cv.width = Math.round(W * dpr); cv.height = Math.round(drawH * dpr);
   const g = cv.getContext('2d'), lw = px => px / k, ink = a => `rgba(29,10,53,${a})`;
   g.setTransform(dpr * k, 0, 0, dpr * k, 0, 0); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -460,7 +468,40 @@ function drawBrain() {
   g.filter = `blur(${Math.round(14 * k * dpr)}px)`; g.lineWidth = 60; g.strokeStyle = 'rgba(29,10,53,.10)'; g.stroke(cer); g.filter = 'none';  // inner edge shading
   g.restore();
   g.lineWidth = lw(2.4); g.strokeStyle = ink(.6); g.stroke(cer);
+  const svg = wrap.querySelector('svg');
+  if (arc && !arcLine(wrap, vw, W, k, PAD, land.querySelector('.lead').textContent)) { if (svg) svg.remove(); return false; }
+  if (!arc && svg) svg.remove();
   requestAnimationFrame(() => wrap.classList.add('on'));
+  return true;
+}
+// Text along the top of the cerebrum: the same curve smoothPath() draws, pushed out by a few pixels.
+function arcLine(wrap, vw, W, k, PAD, line) {
+  const NS = 'http://www.w3.org/2000/svg', c = BR.cerebrum, n = c.length, P = i => c[(i + n) % n], left = (vw - W) / 2, d = 13, pts = [];
+  for (let i = 1; i < 10; i++) {  // from the back of the brain, over the top, to the front
+    const a = P(i - 1), b = P(i), e = P(i + 1), f = P(i + 2);
+    const c1 = [b[0] + (e[0] - a[0]) / 6, b[1] + (e[1] - a[1]) / 6], c2 = [e[0] - (f[0] - b[0]) / 6, e[1] - (f[1] - b[1]) / 6];
+    for (let j = 0; j < 24; j++) {
+      const t = j / 24, u = 1 - t, B = q => u * u * u * b[q] + 3 * u * u * t * c1[q] + 3 * u * t * t * c2[q] + t * t * t * e[q];
+      const D = q => 3 * u * u * (c1[q] - b[q]) + 6 * u * t * (c2[q] - c1[q]) + 3 * t * t * (e[q] - c2[q]), dx = D(0), dy = D(1), L = Math.hypot(dx, dy) || 1;
+      pts.push([left + B(0) * k + dy / L * d, PAD + B(1) * k - dx / L * d]);
+    }
+  }
+  const cx = vw / 2, R = Math.min(vw / 2 - 20, W * 0.34), arcPts = pts.filter(q => Math.abs(q[0] - cx) <= R);
+  let len = 0; for (let i = 1; i < arcPts.length; i++) len += Math.hypot(arcPts[i][0] - arcPts[i - 1][0], arcPts[i][1] - arcPts[i - 1][1]);
+  let svg = wrap.querySelector('svg');
+  if (!svg) {
+    svg = document.createElementNS(NS, 'svg');
+    svg.innerHTML = '<path id="arcPath" fill="none"/><text><textPath href="#arcPath" startOffset="50%" text-anchor="middle"></textPath></text>';
+    wrap.appendChild(svg);
+  }
+  Object.assign(svg.style, { width:vw + 'px', height:PAD + 'px' });
+  svg.querySelector('path').setAttribute('d', 'M' + arcPts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'));
+  const text = svg.querySelector('text'); text.querySelector('textPath').textContent = line;
+  for (const size of [18, 17, 16, 15]) {
+    text.style.fontSize = size + 'px';
+    if (text.getComputedTextLength() <= len * 0.9) return true;
+  }
+  return false;
 }
 let brainTimer;
 addEventListener('resize', () => { clearTimeout(brainTimer); brainTimer = setTimeout(drawBrain, 150); });
