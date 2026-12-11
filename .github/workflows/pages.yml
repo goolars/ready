@@ -5,7 +5,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: [static/**, norms.json, build_site.sh, .github/workflows/pages.yml]
+    paths: [static/**, norms.json, docs/ready_demo.mp4, docs/demo_poster.jpg, build_site.sh, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:

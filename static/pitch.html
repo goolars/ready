@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9fb">
+<title>Ready in 55 seconds</title>
+<meta name="description" content="The 55-second pitch for Ready: three short browser tests and an optional EEG recording become a study plan built on your own results.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f472b6'/><stop offset='1' stop-color='%23fb923c'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/></svg>">
+<style>
+:root {
+  --bg:#faf9fb; --ink:#1d1029; --muted:#62596f; --line:#ece8f1; --line2:#dcd5e5; --soft:#f4f1f8; --deep:#1d0a35;
+  --brand:linear-gradient(135deg,#f472b6,#fb923c);
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+header { border-bottom:1px solid var(--line); }
+.hwrap { max-width:960px; margin:0 auto; height:56px; padding:0 20px; display:flex; align-items:center; justify-content:space-between; }
+.logo { display:flex; align-items:center; gap:9px; font-weight:700; font-size:17px; color:inherit; text-decoration:none; }
+.logo i { width:20px; height:20px; border-radius:6px; background:var(--brand); }
+main { max-width:960px; margin:0 auto; padding:48px 20px 72px; display:flex; flex-direction:column; gap:22px; }
+h1 { margin:0; font-size:clamp(32px,5vw,46px); line-height:1.05; letter-spacing:-.03em; }
+.sub { margin:0; color:var(--muted); font-size:17px; max-width:600px; }
+video { display:block; width:100%; aspect-ratio:16/9; border-radius:16px; background:var(--deep); border:1px solid var(--line);
+  box-shadow:0 30px 70px -30px rgba(40,20,80,.45); }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.btn { height:44px; padding:0 18px; border-radius:10px; border:1px solid var(--line2); background:#fff; color:var(--ink);
+  font:600 15px/1 var(--sans); display:inline-flex; align-items:center; text-decoration:none; transition:background .15s; }
+.btn:hover { background:var(--soft); }
+.btn.primary { background:var(--deep); border-color:var(--deep); color:#fff; }
+.btn.primary:hover { background:#2d1450; }
+.btn.small { height:36px; padding:0 14px; font-size:14px; }
+small { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header><div class="hwrap"><a class="logo" href="../"><i></i>Ready</a><a class="btn primary small" href="../">Try it</a></div></header>
+<main>
+  <h1>Ready in 55 seconds</h1>
+  <p class="sub">Three short browser tests and an optional EEG recording become a study plan built on your own results.</p>
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="ready_demo.mp4" aria-label="Ready pitch video, 55 seconds"></video>
+  <div class="row"><a class="btn primary" href="../">Try Ready</a><a class="btn" href="https://github.com/goolars/ready">Code on GitHub</a></div>
+  <small>Sound on. A solo project, built at NY HACKS 2026. Music: Sascha Ende, ende.app (CC BY 4.0).</small>
+</main>
+</body>
+</html>
