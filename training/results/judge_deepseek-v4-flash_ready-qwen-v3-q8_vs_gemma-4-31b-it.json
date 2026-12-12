@@ -1,0 +1,655 @@
+{
+ "summary": {
+  "judge": "deepseek-v4-flash",
+  "a": "ready-qwen-v3-q8",
+  "b": "gemma-4-31b-it",
+  "cards": 64,
+  "a_wins": 0,
+  "ties": 0,
+  "b_wins": 64,
+  "a_win_rate": 0.0,
+  "no_verdict": 0
+ },
+ "cards": [
+  {
+   "id": "test-000",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Set 2 is cleaner: every tip follows its decision and stays concrete, while set 1 adds reasons that are off-target or overstated.\nWINNER: 2",
+   "reason_B_first": "Set 1 follows all three decisions concretely; Set 2\u2019s WHERE reason misstates the 7-point sound drop, and its CHUNKS reason is unsupported.\nWINNER: 1"
+  },
+  {
+   "id": "test-001",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is cleaner and fully concrete; tip set 1\u2019s WHERE reason understates the sound effect.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 is fully compliant; tip set 2's WHERE reason misstates the sound effect (7 points lower with sound).\nWINNER: 1"
+  },
+  {
+   "id": "test-002",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1\u2019s CHUNKS tip is timed practice rather than whole problems, while tip set 2 follows every decision concretely and accurately.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions exactly and concretely; tip set 2's CHUNKS tip does not say to take on whole problems.\nWINNER: 1"
+  },
+  {
+   "id": "test-003",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision exactly and concretely, while set 1\u2019s CHUNKS tip drifts from whole problems and uses an unsupported comparison.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely; tip set 2's CHUNKS tip is not clearly whole problems and its \"longer than most\" claim is unsupported.\nWINNER: 1"
+  },
+  {
+   "id": "test-004",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 violates the no-numbers rule with \"six hours\" and adds an unsupported memory-span claim; tip set 2 is clean and concrete.\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s CHUNKS tip gives an unsupported reason about memory span, while tip set 1 follows every decision concretely and accurately.\n\nWINNER: 1"
+  },
+  {
+   "id": "test-005",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 violates the no-numbers rule with \u201cone index card,\u201d and its CHUNKS reason is unsupported; Tip set 2 is concrete and follows every decision.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision concretely and obeys all rules; tip set 2 uses a spelled-out number and an unsupported \u201caverage\u201d memory claim.\nWINNER: 1"
+  },
+  {
+   "id": "test-006",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is more concrete and follows the decisions without questionable claims.  \nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely and without rule violations; tip set 2 uses a spelled-out number and gives weaker reasons for CHUNKS and MIXING.\nWINNER: 1"
+  },
+  {
+   "id": "test-007",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is cleaner and more concrete; tip set 1\u2019s \u201caverage\u201d memory claim is not supported and its chunk tip drifts toward mixing.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 matches every decision exactly and stays grounded; tip set 2\u2019s chunk reason is unsupported and its mixing tip is less precise.\nWINNER: 1"
+  },
+  {
+   "id": "test-008",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 uses a digit and its mixing reason overstates switching ease; tip set 2 is concrete, accurate, and follows all rules.\nWINNER: 2",
+   "reason_B_first": "Set 1 is more concrete and each tip matches the decision without questionable claims; Set 2\u2019s reasons are shaky and less precise.\nWINNER: 1"
+  },
+  {
+   "id": "test-009",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows all three decisions concretely; tip set 1 misstates the chunking decision and does not clearly instruct adding background sound.\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s CHUNKS tip does not follow the decision and misuses the memory result, while tip set 1 follows all decisions concretely.\nWINNER: 1"
+  },
+  {
+   "id": "test-010",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is fully compliant and concrete, while tip set 1 includes an unsupported claim about memory span being longer than most.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision with concrete, accurate tips; tip set 2 gives false reasons about memory and switching.\nWINNER: 1"
+  },
+  {
+   "id": "test-011",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Set 1\u2019s CHUNKS tip is not really chunking and cites an unsupported \u201caverage\u201d memory claim; set 2 follows every decision concretely.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all decisions concretely and gives accurate reasons; tip set 2 misreads the switching result and its chunking tip is less faithful.\nWINNER: 1"
+  },
+  {
+   "id": "test-012",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is stronger: every tip directly matches its decision and is concrete, while set 1\u2019s CHUNKS tip drifts from whole problems and adds an unsupported comparison.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely; tip set 2\u2019s CHUNKS tip drifts from whole problems to timed practice.\nWINNER: 1"
+  },
+  {
+   "id": "test-013",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Set 2 follows every decision exactly and concretely; set 1\u2019s CHUNKS and MIXING tips drift from the assigned decisions and add an unsupported memory claim.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 fails because its CHUNKS tip is not about whole problems and its MIXING tip is task-batching, not one subject per block; tip set 1 follows all decisions concretely.\nWINNER: 1"
+  },
+  {
+   "id": "test-014",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and obeys all rules, while tip set 1 has a wrong CHUNKS tip and a spelled-out number.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 2 fails because its CHUNKS tip is not whole problems and its SLEEP tip uses a spelled-out number; tip set 1 follows all decisions and rules.\nWINNER: 1"
+  },
+  {
+   "id": "test-015",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and accurately; tip set 1 misreads the switching result and has an overlong chunk tip.\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s MIXING tip contradicts the student\u2019s slower switching result and drifts from shuffling problem types, while tip set 1 follows all decisions concretely.\nWINNER: 1"
+  },
+  {
+   "id": "test-016",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is fully concrete, follows each decision, and avoids the spelled-out number violation in tip set 1.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 1 is fully compliant and concrete; tip set 2 uses a spelled-out number and a less supported chunking reason.\nWINNER: 1"
+  },
+  {
+   "id": "test-017",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is fully concrete and follows every decision without unsupported claims; tip set 1\u2019s chunk tip gives a reason not shown in the results.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision concretely and accurately; tip set 2\u2019s chunk reason misstates the memory result.\nWINNER: 1"
+  },
+  {
+   "id": "test-018",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is cleaner: every tip is concrete and directly matches the decision, while set 1\u2019s mixing reason overstates the switching result.\nWINNER: 2",
+   "reason_B_first": "Set 1 follows every decision exactly and concretely; set 2\u2019s CHUNKS tip drifts from whole-problem practice and gives an off-target reason.\nWINNER: 1"
+  },
+  {
+   "id": "test-019",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and obeys all rules, while tip set 1 uses forbidden numbers and a shaky reason.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 violates the no-numbers rule with \u201cthree or four\u201d; set 1 is concrete and follows all decisions.\nWINNER: 1"
+  },
+  {
+   "id": "test-020",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 misreads the switching result and uses a spelled-out number; tip set 2 is concrete, accurate, and rule-compliant.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows both decisions concretely and avoids rule violations; tip set 2 misreads the switching result and uses a spelled-out number.\nWINNER: 1"
+  },
+  {
+   "id": "test-021",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision exactly and stays concrete, while tip set 1 adds unsupported or inaccurate reasons.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision with concrete, accurate tips; tip set 2 has a false claim about sound and an unsupported reason for whole problems.\nWINNER: 1"
+  },
+  {
+   "id": "test-022",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is fully concrete, follows each decision exactly, and obeys all rules; tip set 1 uses a digit and is less precise on whole problems.  \nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision exactly and stays concrete; tip set 2\u2019s CHUNKS tip drifts from whole problems and adds an unsupported claim.\nWINNER: 1"
+  },
+  {
+   "id": "test-023",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and obeys all rules; tip set 1 uses spelled-out numbers and a shaky reason.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 uses spelled-out numbers (\u201cthree or four\u201d, \u201csix\u201d), violating the rules; set 1 is concrete, decision-aligned, and rule-compliant.\nWINNER: 1"
+  },
+  {
+   "id": "test-024",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision exactly and stays concrete, while tip set 1 misstates the memory result and drifts from the one-subject rule.\nWINNER: 2",
+   "reason_B_first": "Set 1 follows all three decisions concretely; set 2's chunk reason reverses the result and its mixing tip is not one subject per block.\nWINNER: 1"
+  },
+  {
+   "id": "test-025",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 has a false reason for CHUNKS and its MIXING tip does not follow \u201cone subject per block\u201d; tip set 2 follows all decisions concretely.\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s chunk tip gives a false reason and its mixing tip drifts from one-subject-per-block; set 1 stays concrete and aligned.\nWINNER: 1"
+  },
+  {
+   "id": "test-026",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is consistently concrete and follows each decision; tip set 1 adds an unsupported \u201caverage\u201d claim.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision exactly and stays concrete, while tip set 2 adds a questionable \u201caverage\u201d reason and drifts from chunking.\nWINNER: 1"
+  },
+  {
+   "id": "test-027",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "First set's CHUNKS tip gives an unsupported reason about silence memory span; second set is concrete and follows all decisions.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 is fully aligned and concrete; tip set 2's CHUNKS reason misuses the memory result.\nWINNER: 1"
+  },
+  {
+   "id": "test-028",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and obeys all rules; tip set 1 uses digits and its CHUNKS tip misses whole problems.\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s CHUNKS tip misses whole problems and its MIXING reason contradicts the switching-cost result; tip set 1 follows all decisions concretely.\nWINNER: 1"
+  },
+  {
+   "id": "test-029",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 has a false reason for CHUNKS, a wrong claim about switching, and a spelled-out number; tip set 2 is concrete and follows every decision.\nWINNER: 2",
+   "reason_B_first": "Set 1 follows every decision concretely and obeys all rules; set 2 misapplies CHUNKS and MIXING and uses spelled-out numbers.\nWINNER: 1"
+  },
+  {
+   "id": "test-030",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 violates the no-numbers rule with \"six\" and its CHUNKS reason is unsupported; tip set 2 is concrete, accurate, and rule-compliant.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 uses a spelled-out number and its CHUNKS tip drifts from chunking.\nWINNER: 1"
+  },
+  {
+   "id": "test-031",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 gives a false reason (the student is slower when switching), while tip set 2 follows the mixing decision concretely and accurately.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows the MIXING decision with a concrete practice routine; tip set 2 gives a reason contradicted by the student\u2019s slower switching result.\nWINNER: 1"
+  },
+  {
+   "id": "test-032",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows all three decisions exactly, while tip set 1\u2019s MIXING tip suggests batching by task type rather than one subject per block.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely; tip set 2\u2019s CHUNKS and MIXING tips drift from the assigned plan.\nWINNER: 1"
+  },
+  {
+   "id": "test-033",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 violates the no-numbers rule with \u201cone\u201d and \u201csix,\u201d while tip set 2 follows every decision and rule.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 uses spelled-out numbers and its MIXING tip doesn't follow the one-subject-per-block decision.\nWINNER: 1"
+  },
+  {
+   "id": "test-034",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows all three decisions exactly and stays concrete, while tip set 1\u2019s MIXING tip drifts from one-subject-per-block and its WHERE reason overstates the sound result.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions exactly and stays concrete; tip set 2\u2019s MIXING tip drifts from \u201cone subject per block\u201d and its WHERE reason overstates the sound result.\n\nWINNER: 1"
+  },
+  {
+   "id": "test-035",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 uses a number word and its MIXING tip does not follow the one-subject-per-block decision; tip set 2 follows all decisions concretely and correctly.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 uses a spelled-out number and an unsupported claim; tip set 1 is concrete, compliant, and fits the student.\nWINNER: 1"
+  },
+  {
+   "id": "test-036",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision exactly, is concrete, and avoids the numeric and reasoning errors in set 1.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision concretely and obeys all rules; tip set 2 has false or unsupported reasons and uses spelled-out numbers.\nWINNER: 1"
+  },
+  {
+   "id": "test-037",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 has false reasons (memory in silence was better, and switching was slower), while tip set 2 follows all decisions concretely and accurately.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 gives a false reason for CHUNKS, saying memory span in silence was shorter when it was actually higher; tip set 1 is accurate and concrete throughout.\nWINNER: 1"
+  },
+  {
+   "id": "test-038",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision exactly and stays concrete, while tip set 1 adds an unsupported \u201caverage\u201d memory claim.\nWINNER: 2",
+   "reason_B_first": "Set 1 is more faithful: each tip directly matches the decision, is concrete, and avoids unsupported claims about the student\u2019s memory span.\nWINNER: 1"
+  },
+  {
+   "id": "test-039",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1\u2019s CHUNKS tip gives a false reason (memory was equal in silence and sound), while tip set 2 follows every decision accurately and concretely.\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s CHUNKS tip gives a false reason, saying memory span in silence was shorter when results showed no difference; tip set 1 follows all decisions accurately.\nWINNER: 1"
+  },
+  {
+   "id": "test-040",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 violates the no-numbers rule with \u201cthree or four,\u201d while tip set 2 follows every decision and rule cleanly.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 violates the no-numbers rule with \"three or four\" and adds an unsupported \"average\" claim; set 1 follows all decisions concretely.\nWINNER: 1"
+  },
+  {
+   "id": "test-041",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 directly implements the \u201cone subject per block\u201d decision with a concrete phone-away and break-only rule; tip set 1 drifts into batching similar work instead.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 directly implements the one-subject-per-block decision with a concrete phone and break routine; tip set 2 drifts into task batching instead.\nWINNER: 1"
+  },
+  {
+   "id": "test-042",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and obeys all rules; tip set 1 includes a number word and a false reason for CHUNKS.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision concretely and obeys all rules; tip set 2\u2019s CHUNKS tip misses whole problems and its SLEEP tip uses a number.\nWINNER: 1"
+  },
+  {
+   "id": "test-043",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision exactly and is concrete, while tip set 1 misstates the switching result and its CHUNKS tip drifts from whole problems.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision concretely and accurately; tip set 2\u2019s CHUNKS tip is timed practice rather than whole problems, and its reason is unsupported.\nWINNER: 1"
+  },
+  {
+   "id": "test-044",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 matches every decision exactly and stays concrete, while tip set 1 adds an unsupported \u201caverage\u201d memory claim and drifts from the mixing guidance.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely; tip set 2 misapplies CHUNKS and MIXING.\nWINNER: 1"
+  },
+  {
+   "id": "test-045",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 gives a false reason and uses a spelled-out number; tip set 2 follows the MIXING decision concretely and correctly.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows MIXING with a concrete practice-set routine; tip set 2 misstates the switching result and drifts from the decision.\nWINNER: 1"
+  },
+  {
+   "id": "test-046",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 uses spelled-out numbers, violating the rules; tip set 2 follows every decision concretely and correctly.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 violates the no-numbers rule and adds an unsupported \u201caverage\u201d claim; tip set 1 follows all decisions concretely.\nWINNER: 1"
+  },
+  {
+   "id": "test-047",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and obeys all rules, while tip set 1 includes a spelled-out number and its MIXING tip drifts from one-subject-per-block.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 2 uses a spelled-out number and adds unsupported reasons; tip set 1 follows all decisions cleanly.\nWINNER: 1"
+  },
+  {
+   "id": "test-048",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows each decision exactly with concrete routines and no unsupported reasons, while tip set 1 drifts on mixing and adds a shaky memory claim.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely; tip set 2\u2019s mixing tip misstates the switching result and is not true topic mixing.\nWINNER: 1"
+  },
+  {
+   "id": "test-049",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and accurately, while tip set 1 misapplies CHUNKS and gives a false reason for MIXING.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely; tip set 2\u2019s CHUNKS tip is about timed practice, not whole problems.\nWINNER: 1"
+  },
+  {
+   "id": "test-050",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows all three decisions; tip set 1\u2019s MIXING tip is task-batching, not one subject per block, and its CHUNKS reason is unsupported.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely; tip set 2\u2019s MIXING tip is about batching similar work, not one subject per block.\nWINNER: 1"
+  },
+  {
+   "id": "test-051",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 violates the no-digits rule and adds an unsupported \u201caverage\u201d claim; tip set 2 is concrete, accurate, and follows all rules.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions exactly, while tip set 2\u2019s MIXING tip is a website blocker rather than one subject per block.\nWINNER: 1"
+  },
+  {
+   "id": "test-052",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 violates the no-numbers rule and gives a false reason for mixing; tip set 2 follows all decisions concretely and accurately.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 violates the no-numbers rule and adds an unsupported average-memory claim; tip set 1 is valid and concrete.\nWINNER: 1"
+  },
+  {
+   "id": "test-053",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 uses a digit (\u201c3 points\u201d), violating the rules, while tip set 2 is concrete, follows each decision, and obeys all rules.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 1 is fully aligned and concrete; tip set 2's chunk tip relies on an unsupported \"average\" memory claim.\nWINNER: 1"
+  },
+  {
+   "id": "test-054",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1\u2019s CHUNKS tip gives an unsupported reason (\u201cshorter than most\u201d), while tip set 2 is concrete and follows every decision without false claims.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 1 is fully concrete and follows every decision, while tip set 2 gives an unsupported reason for the chunking tip.\n\nWINNER: 1"
+  },
+  {
+   "id": "test-055",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows the decisions more closely and is concrete, though it still uses the number word \u201cone\u201d; tip set 1 has more number violations and an unsupported memory-span claim.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all decisions concretely; tip set 2 uses a spelled-out number and an unsupported claim about memory span.\nWINNER: 1"
+  },
+  {
+   "id": "test-056",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is fully concrete and follows every decision without adding unsupported reasons; tip set 1\u2019s CHUNKS reason overstates the memory result.\nWINNER: 2",
+   "reason_B_first": "Set 1 is clean and concrete; set 2\u2019s CHUNKS tip claims a memory-span comparison the results don\u2019t support.\nWINNER: 1"
+  },
+  {
+   "id": "test-057",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and accurately, while tip set 1 gives a false reason for CHUNKS.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions with concrete actions; tip set 2's CHUNKS tip gives a false reason about memory span in silence.\nWINNER: 1"
+  },
+  {
+   "id": "test-058",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1\u2019s CHUNKS tip gives a false reason about silent memory span, while tip set 2 is concrete and follows every decision correctly.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision with concrete, accurate tips; tip set 2 gives false reasons for CHUNKS and MIXING.\nWINNER: 1"
+  },
+  {
+   "id": "test-059",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is fully concrete and follows both decisions exactly, while tip set 1\u2019s chunk tip relies on an unsupported claim about average memory span.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows both decisions exactly and stays concrete; tip set 2\u2019s chunk tip is less aligned and adds an unsupported \u201caverage\u201d claim.\nWINNER: 1"
+  },
+  {
+   "id": "test-060",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Set 2\u2019s CHUNKS tip directly follows the decision with recall-before-moving-on, while set 1\u2019s chunk tip is less aligned and uses an unsupported reason.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all decisions concretely and obeys every rule; tip set 2 uses the spelled-out number \u201cone.\u201d\nWINNER: 1"
+  },
+  {
+   "id": "test-061",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision concretely and correctly, while tip set 1 uses numbers and gives a false switching reason.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all decisions and rules; tip set 2 has a false sound claim, spelled-out numbers, and a questionable switching claim.\nWINNER: 1"
+  },
+  {
+   "id": "test-062",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is fully concrete and follows every decision, while tip set 1 includes an unsupported claim about memory span being shorter than most.\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s CHUNKS reason is unsupported by the results, while tip set 1 follows every decision concretely and accurately.\nWINNER: 1"
+  },
+  {
+   "id": "test-063",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision exactly and stays concrete, while tip set 1 drifts from WHERE, CHUNKS, and MIXING.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision concretely and obeys all rules; tip set 2 includes a false memory-span claim and a spelled-out number.\nWINNER: 1"
+  }
+ ]
+}

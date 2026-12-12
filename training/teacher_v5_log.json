@@ -1,0 +1,58 @@
+{
+ "teacher": "qwen3.5-397b",
+ "batch": 5,
+ "cards": 2495,
+ "kept": 2493,
+ "rounds": [
+  {
+   "sent": 2495,
+   "kept": 2327
+  },
+  {
+   "sent": 168,
+   "kept": 136
+  },
+  {
+   "sent": 32,
+   "kept": 30
+  }
+ ],
+ "failure_reasons": [
+  [
+   "missing",
+   373
+  ],
+  [
+   "keys missing or out of order",
+   125
+  ],
+  [
+   "0 lines for 3 decisions",
+   82
+  ],
+  [
+   "wrong reason",
+   74
+  ],
+  [
+   "0 lines for 4 decisions",
+   26
+  ],
+  [
+   "0 lines for 1 decisions",
+   11
+  ],
+  [
+   "0 lines for 2 decisions",
+   6
+  ],
+  [
+   "number words",
+   2
+  ],
+  [
+   "28 words",
+   1
+  ]
+ ]
+}

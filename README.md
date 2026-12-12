@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <b>310</b> people analysed &nbsp;·&nbsp; <b>2</b> countries &nbsp;·&nbsp; <b>3</b> browser tests &nbsp;·&nbsp; <b>1,208</b> training cards &nbsp;·&nbsp; <b>137</b> sign-ups
+  <b>310</b> people analysed &nbsp;·&nbsp; <b>2</b> countries &nbsp;·&nbsp; <b>3</b> browser tests &nbsp;·&nbsp; <b>2,495</b> training cards &nbsp;·&nbsp; <b>137</b> sign-ups
 </p>
 
 <p align="center">
@@ -88,14 +88,26 @@ flowchart TD
 
 ## Fine-tuning an open model with Adaption
 
-To get a small open model that follows these rules, I built the training data from real people and used [Adaption](https://adaptionlabs.ai) to fine-tune it.
+On the laptop version, the tips are written by **Ready v2**: [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), a 4-billion-parameter open-weights model (Apache 2.0), fine-tuned with [Adaption](https://adaptionlabs.ai) and running on the laptop itself. Judged blind, on people it never saw in training, it is level with Gemma 4 31B, a hosted model nearly eight times its size.
+
+<p align="center"><img src="docs/eval-judging.png" width="720" alt="Blind judging against Gemma 4 31B on 64 held-out cards. v2: 8 wins, 47 ties, 9 losses. v1: 6 wins, 48 ties, 10 losses. v4: 2 wins, 8 ties, 54 losses. v3: 64 losses."></p>
 
 | Step | What I did |
 |---|---|
-| **1. Training cards** | `training/make_cards_v3.py` turns **302 real people** from MPI-LEMON and SRM (the 8 sample people held out) into **1,208 cards**. It uses the app's own card builder, so the model trains on exactly what the app sends it. Percentiles come from each person's real age-adjusted scores, with small noise for the browser-test versions. |
-| **2. Adaptive Data** | The cards went to Adaption as prompts only. Adaption wrote the tips for every card following my rulebook, graded each row against it and removed duplicates: dataset `study_plan_tips_by_profile`, 1,208 rows. |
-| **3. AutoScientist** | Fine-tuning of the open-weights **[Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B)** (Apache 2.0): instruction tuning with a LoRA adapter, starting from Adaption's recommended settings (rank 16, alpha 32, learning rate 5e-5), up to 2 rounds, with a 70% target win rate. |
-| **4. Serving** | The server talks to any OpenAI-compatible endpoint, so the trained adapter plugs in with `PROFILE_BACKEND=openai`. Until then, Adaption's hosted Gemma 4 31B writes the tips, under the same rules and checks. |
+| **1. Cards from real people** | `training/make_cards_v4.py` turns **310 real people** from MPI-LEMON and SRM into cards with the app's own card builder, **split by person**: 2,495 training cards from 278 people, 64 test cards from 32 people the model never sees. |
+| **2. A teacher** | Qwen 3.5 397B on Adaption writes the tips under the app's rules; strict checks (`tip_rules.py`) keep 2,356 cards. |
+| **3. AutoScientist** | A LoRA adapter on Qwen3.5-4B (rank 32, alpha 64, learning rate 1e-4, 2 epochs), trained on the card alone so the model learns the rules instead of reading them at run time. |
+| **4. On the laptop** | The adapter is merged into the base weights and saved at 8 bits (4.2 GB) for `mlx_lm.server`. If it is down or slow, the app asks Gemma on Adaption, then falls back to the built-in tips. |
+| **5. Evaluation** | Every writer answers the 64 held-out cards. Tips are checked against the rules and judged blind, in both orders, by DeepSeek V4 Flash and GLM 5.3 Flash. |
+
+| Writer | Runs on | Passes every rule | Blind judging vs Gemma 31B | Median time |
+|---|---|---|---|---|
+| **Ready v2** · Qwen3.5-4B fine-tuned | Laptop | **64/64** | 8 wins · 47 ties · 9 losses (DeepSeek)<br>14 · 31 · 19 (GLM) | 2.7 s |
+| Ready v1 · first fine-tune | Laptop | 61/64 | 6 · 48 · 10 (DeepSeek) | 5.3 s |
+| Qwen3.5-4B + rules · not fine-tuned | Laptop | 47/64 | | 4.6 s |
+| Gemma 4 31B + rules | Adaption | 64/64 | | 1.1 s, but 8 of 64 over the 25 s limit |
+
+**What did not work.** v2's advice repeats, because its teacher copied the examples in the app's prompt. Two more models (v3, v4), trained with identical settings on more varied data that explained each tip with the student's own result, wrote far more personal tips and lost clearly in blind judging: the judges penalised reasons that overclaimed or read as beside the point. Ready already shows each result next to its tip, so the next version keeps the varied ideas and drops the reasons. The full write-up is in the [model card](training/MODEL_CARD.md), and the method in [training/README.md](training/README.md).
 
 ## Two ways to run it
 
@@ -118,7 +130,7 @@ uvicorn server:app --port 8000
 
 Open http://localhost:8000.
 
-- **Your own model:** set `PROFILE_BACKEND=openai`, `OPENAI_BASE_URL` and `OPENAI_MODEL` to use any OpenAI-compatible server (Ollama, vLLM, LM Studio).
+- **Your own model:** set `PROFILE_BACKEND=openai`, `OPENAI_BASE_URL` and `OPENAI_MODEL` to use any OpenAI-compatible server (mlx-lm, Ollama, vLLM, LM Studio). Add `OPENAI_PROMPT=card` for a model fine-tuned on the card alone, like Ready v2 ([training/README.md](training/README.md)).
 - **Browser-only copy:** `bash build_site.sh` builds `_site/`, the folder GitHub Pages serves (see `.github/workflows/pages.yml`).
 
 ## What's inside
@@ -128,7 +140,7 @@ server.py         FastAPI app: plan rules, norms, percentiles and the tip writer
 features.py       EEG features: MNE 1–45 Hz filter, Welch spectrum, FOOOF alpha peak
 norms.json        age- and sex-matched norms fitted on MPI-LEMON and SRM
 static/           the page, the in-browser engine (local.js) and the pitch page
-training/         the training-card builder and the 1,208 cards
+training/         cards, teacher, fine-tuning, evaluation and the model card
 demo_files/       two resting recordings to try
 demo_truth.json   real lab percentiles for the eight sample people
 build_site.sh     builds the GitHub Pages copy
@@ -141,15 +153,15 @@ build_site.sh     builds the GitHub Pages copy
 - **Asked the hard question first.** I downloaded and analysed 356 resting EEG recordings from two countries to test whether EEG can tell people their strengths. Once age is accounted for, it can't, so I built Ready on what the data does support.
 - **Brought research-grade EEG analysis to the browser.** I ported MNE filtering, Welch spectra and FOOOF peak fits to JavaScript and checked them number for number against the Python reference.
 - **Compared every score with real people.** Reaction time, switching cost and alpha frequency are scored against norms I fitted on two open research datasets.
-- **Trained an open model on real data.** I turned 302 real people into 1,208 training cards, refined them with Adaption's Adaptive Data and launched a LoRA fine-tune of Qwen3.5-4B with AutoScientist.
+- **Trained an open model that matches one nearly eight times its size.** I turned 310 real people into training and test cards split by person, distilled a 397B teacher into Qwen3.5-4B with Adaption's AutoScientist, and judged four versions blind against Gemma 4 31B. The shipped one ties it and runs on a laptop.
 - **Shipped it.** A live site with 137 sign-ups, a 55-second pitch film, and this repo.
 
 ## Data and credits
 
 - **[MPI-LEMON](https://fcon_1000.projects.nitrc.org/indi/retro/MPI_LEMON.html)** (Max Planck Institute, Leipzig): resting EEG and cognitive tests behind the norms and the training cards.
 - **[SRM resting-state EEG](https://openneuro.org/datasets/ds003775)** (OpenNeuro ds003775, CC0): resting EEG, the repeat recordings for the stability check, and the two recordings in `demo_files/`.
-- **[Adaption](https://adaptionlabs.ai):** Adaptive Data, AutoScientist fine-tuning and hosted inference.
-- **[Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B)** (Apache 2.0): the open model being fine-tuned.
+- **[Adaption](https://adaptionlabs.ai):** Adaptive Data, AutoScientist fine-tuning and hosted models: Qwen 3.5 397B (teacher), Gemma 4 31B (fallback), DeepSeek V4 Flash and GLM 5.3 Flash (judges).
+- **[Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B)** (Apache 2.0): the open model fine-tuned into Ready v2, served with [mlx-lm](https://github.com/ml-explore/mlx-lm).
 - **[MNE-Python](https://github.com/mne-tools/mne-python)**, **[FOOOF](https://github.com/fooof-tools/fooof)**, SciPy and FastAPI.
 - **Music in the pitch film:** Sascha Ende, ende.app (CC BY 4.0).
 

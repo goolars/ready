@@ -1,0 +1,1172 @@
+{
+ "name": "ready-qwen-v1",
+ "writer": [
+  "local",
+  "8082",
+  "blueprint"
+ ],
+ "cards": [
+  {
+   "id": "test-000",
+   "person": "lemon:sub-032327",
+   "text": "WHERE: Choose the most convenient location you can reach and focus your energy on testing yourself with full past-paper problems.\nCHUNKS: Work through complete textbook or exam questions from start to finish before checking the solution to build endurance.\nMIXING: Shuffle different problem types in your practice sets so you must select the correct method without relying on a fixed order.",
+   "tips": {
+    "WHERE": "Choose the most convenient location you can reach and focus your energy on testing yourself with full past-paper problems.",
+    "CHUNKS": "Work through complete textbook or exam questions from start to finish before checking the solution to build endurance.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must select the correct method without relying on a fixed order."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 6.39,
+   "error": null
+  },
+  {
+   "id": "test-001",
+   "person": "lemon:sub-032327",
+   "text": "WHERE: Pick the closest study spot and spend your energy testing yourself with full past-paper problems instead of reading.\nCHUNKS: Work through complete textbook or exam problems from start to finish before checking the solution.\nMIXING: Study each topic separately in blocks, then shuffle different subjects together during your review sessions.",
+   "tips": {
+    "WHERE": "Pick the closest study spot and spend your energy testing yourself with full past-paper problems instead of reading.",
+    "CHUNKS": "Work through complete textbook or exam problems from start to finish before checking the solution.",
+    "MIXING": "Study each topic separately in blocks, then shuffle different subjects together during your review sessions."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.91,
+   "error": null
+  },
+  {
+   "id": "test-002",
+   "person": "lemon:sub-032415",
+   "text": "WHERE: Choose a silent room with no background sound and write every step down to keep your focus steady.\nCHUNKS: Work through full past-paper problems from start to finish before checking the solution to build confidence.\nMIXING: Study each topic separately in blocks, then mix them during review sessions to practice selecting the right method.",
+   "tips": {
+    "WHERE": "Choose a silent room with no background sound and write every step down to keep your focus steady.",
+    "CHUNKS": "Work through full past-paper problems from start to finish before checking the solution to build confidence.",
+    "MIXING": "Study each topic separately in blocks, then mix them during review sessions to practice selecting the right method."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.07,
+   "error": null
+  },
+  {
+   "id": "test-003",
+   "person": "lemon:sub-032415",
+   "text": "WHERE: Choose a silent library corner or use earplugs to ensure you maintain your high memory performance without background sound.\nCHUNKS: Work through entire past-paper problems from start to finish before checking your answers to build confidence and speed.\nMIXING: Study each topic in separate blocks first, then shuffle different subjects together during your review sessions to practice switching.",
+   "tips": {
+    "WHERE": "Choose a silent library corner or use earplugs to ensure you maintain your high memory performance without background sound.",
+    "CHUNKS": "Work through entire past-paper problems from start to finish before checking your answers to build confidence and speed.",
+    "MIXING": "Study each topic in separate blocks first, then shuffle different subjects together during your review sessions to practice switching."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.38,
+   "error": null
+  },
+  {
+   "id": "test-004",
+   "person": "lemon:sub-032336",
+   "text": "WHERE: Choose the closest location you can reach and spend your effort testing yourself with full past-paper problems.\nCHUNKS: Focus on one idea at a time, then write it from memory before moving to the next topic.\nMIXING: Work through a single subject completely before changing topics and keep your phone in another room.\nSLEEP: Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters.",
+   "tips": {
+    "WHERE": "Choose the closest location you can reach and spend your effort testing yourself with full past-paper problems.",
+    "CHUNKS": "Focus on one idea at a time, then write it from memory before moving to the next topic.",
+    "MIXING": "Work through a single subject completely before changing topics and keep your phone in another room.",
+    "SLEEP": "Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 6.62,
+   "error": null
+  },
+  {
+   "id": "test-005",
+   "person": "lemon:sub-032336",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block out background sound while you read your notes.\nCHUNKS: Break new topics into small ideas, write each one from memory, then close the book to recall them before moving on.\nMIXING: Dedicate each study block to a single subject, keep your phone in another room, and change topics only during breaks.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block out background sound while you read your notes.",
+    "CHUNKS": "Break new topics into small ideas, write each one from memory, then close the book to recall them before moving on.",
+    "MIXING": "Dedicate each study block to a single subject, keep your phone in another room, and change topics only during breaks."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.82,
+   "error": null
+  },
+  {
+   "id": "test-006",
+   "person": "lemon:sub-032342",
+   "text": "WHERE: Choose a quiet room with earplugs and write every step down to avoid distractions while studying.\nCHUNKS: Focus on a few ideas per sitting, then close the book and recall them before moving on.\nMIXING: Study each topic separately in blocks, then shuffle different subjects together during your review sessions.",
+   "tips": {
+    "WHERE": "Choose a quiet room with earplugs and write every step down to avoid distractions while studying.",
+    "CHUNKS": "Focus on a few ideas per sitting, then close the book and recall them before moving on.",
+    "MIXING": "Study each topic separately in blocks, then shuffle different subjects together during your review sessions."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.88,
+   "error": null
+  },
+  {
+   "id": "test-007",
+   "person": "lemon:sub-032342",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block out all background noise during your study sessions.\nCHUNKS: Break new topics into small groups, write each idea down, then close the book and recall them before moving forward.\nMIXING: Shuffle different problem types in your practice sets so you must select the right method yourself for each question.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block out all background noise during your study sessions.",
+    "CHUNKS": "Break new topics into small groups, write each idea down, then close the book and recall them before moving forward.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must select the right method yourself for each question."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.83,
+   "error": null
+  },
+  {
+   "id": "test-008",
+   "person": "lemon:sub-032358",
+   "text": "WHERE: Find a silent library corner and use earplugs to block out background noise while you study.\nCHUNKS: Break new topics into small groups, write each idea down, then close the book and recall them before moving on.\nMIXING: Shuffle different problem types in your practice sets so you must choose the method yourself without switching tasks.",
+   "tips": {
+    "WHERE": "Find a silent library corner and use earplugs to block out background noise while you study.",
+    "CHUNKS": "Break new topics into small groups, write each idea down, then close the book and recall them before moving on.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must choose the method yourself without switching tasks."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "MIXING: contradicts 'Mix topics when practising'"
+   ],
+   "seconds": 5.5,
+   "error": null
+  },
+  {
+   "id": "test-009",
+   "person": "lemon:sub-032358",
+   "text": "WHERE: Put on brown noise or instrumental music in a caf\u00e9 to boost your memory while studying.\nCHUNKS: Work through full past-paper problems from start to finish without checking the solution until you are done.\nMIXING: Study each topic separately in one block, then shuffle different subjects together during your review sessions.",
+   "tips": {
+    "WHERE": "Put on brown noise or instrumental music in a caf\u00e9 to boost your memory while studying.",
+    "CHUNKS": "Work through full past-paper problems from start to finish without checking the solution until you are done.",
+    "MIXING": "Study each topic separately in one block, then shuffle different subjects together during your review sessions."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.96,
+   "error": null
+  },
+  {
+   "id": "test-010",
+   "person": "lemon:sub-032447",
+   "text": "WHERE: Choose the nearest study spot and spend your energy testing yourself with full problems instead of reading.\nCHUNKS: Work through complete past paper questions from start to finish before checking your answers.\nMIXING: Shuffle different problem types in your practice sets so you must decide which method to use.",
+   "tips": {
+    "WHERE": "Choose the nearest study spot and spend your energy testing yourself with full problems instead of reading.",
+    "CHUNKS": "Work through complete past paper questions from start to finish before checking your answers.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must decide which method to use."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.87,
+   "error": null
+  },
+  {
+   "id": "test-011",
+   "person": "lemon:sub-032447",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block background noise while you study.\nCHUNKS: Break new material into small ideas, write each one down, then close the book to recall them before moving on.\nMIXING: Shuffle different problem types in your practice sets so you must choose the method yourself without switching tasks.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block background noise while you study.",
+    "CHUNKS": "Break new material into small ideas, write each one down, then close the book to recall them before moving on.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must choose the method yourself without switching tasks."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "MIXING: contradicts 'Mix topics when practising'"
+   ],
+   "seconds": 5.4,
+   "error": null
+  },
+  {
+   "id": "test-012",
+   "person": "lemon:sub-032478",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block out noise while you work.\nCHUNKS: Solve complete textbook problems from start to finish without checking solutions until you are done.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block out noise while you work.",
+    "CHUNKS": "Solve complete textbook problems from start to finish without checking solutions until you are done.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.87,
+   "error": null
+  },
+  {
+   "id": "test-013",
+   "person": "lemon:sub-032478",
+   "text": "WHERE: Choose the nearest study spot and spend your effort testing yourself with full problems instead of reading.\nCHUNKS: Work through complete past-paper questions from start to finish before checking your answers.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room.",
+   "tips": {
+    "WHERE": "Choose the nearest study spot and spend your effort testing yourself with full problems instead of reading.",
+    "CHUNKS": "Work through complete past-paper questions from start to finish before checking your answers.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.67,
+   "error": null
+  },
+  {
+   "id": "test-014",
+   "person": "lemon:sub-032476",
+   "text": "WHERE: Choose a quiet library corner and use earplugs to block out all background noise while you study.\nCHUNKS: Solve full past paper questions from start to finish without looking at the solution until you are done.\nSLEEP: Set a fixed bedtime tonight and review your hardest material in the evening instead of staying up late.",
+   "tips": {
+    "WHERE": "Choose a quiet library corner and use earplugs to block out all background noise while you study.",
+    "CHUNKS": "Solve full past paper questions from start to finish without looking at the solution until you are done.",
+    "SLEEP": "Set a fixed bedtime tonight and review your hardest material in the evening instead of staying up late."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 5.22,
+   "error": null
+  },
+  {
+   "id": "test-015",
+   "person": "lemon:sub-032476",
+   "text": "WHERE: Study in a caf\u00e9 or library with brown noise or instrumental music to boost your memory retention.\nCHUNKS: Focus on a few new ideas per session, then close the book and recall them before moving on.\nMIXING: Shuffle different problem types in your practice sets so you must choose the method yourself during study.",
+   "tips": {
+    "WHERE": "Study in a caf\u00e9 or library with brown noise or instrumental music to boost your memory retention.",
+    "CHUNKS": "Focus on a few new ideas per session, then close the book and recall them before moving on.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must choose the method yourself during study."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.0,
+   "error": null
+  },
+  {
+   "id": "test-016",
+   "person": "lemon:sub-032468",
+   "text": "WHERE: Choose a silent library corner or quiet room and use earplugs to block out all background noise while you study.\nCHUNKS: Focus on one small idea at a time, then close your book and write it from memory before moving on.\nSLEEP: Set a fixed bedtime before exams, review your hardest material in the evening, and avoid staying up late.",
+   "tips": {
+    "WHERE": "Choose a silent library corner or quiet room and use earplugs to block out all background noise while you study.",
+    "CHUNKS": "Focus on one small idea at a time, then close your book and write it from memory before moving on.",
+    "SLEEP": "Set a fixed bedtime before exams, review your hardest material in the evening, and avoid staying up late."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 5.79,
+   "error": null
+  },
+  {
+   "id": "test-017",
+   "person": "lemon:sub-032468",
+   "text": "WHERE: Choose a quiet library corner and use earplugs to block out background sound while you study.\nCHUNKS: Focus on one small idea at a time, then write it from memory before moving to the next.\nMIXING: Shuffle different problem types in your practice sets so you must choose the method yourself without hints.",
+   "tips": {
+    "WHERE": "Choose a quiet library corner and use earplugs to block out background sound while you study.",
+    "CHUNKS": "Focus on one small idea at a time, then write it from memory before moving to the next.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must choose the method yourself without hints."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.12,
+   "error": null
+  },
+  {
+   "id": "test-018",
+   "person": "lemon:sub-032497",
+   "text": "WHERE: Study in a silent library corner with earplugs and no songs playing while you work.\nCHUNKS: Tackle full past-paper problems from start to finish before checking your answers or solutions.\nMIXING: Shuffle different problem types in your practice sets so you must choose the method yourself.",
+   "tips": {
+    "WHERE": "Study in a silent library corner with earplugs and no songs playing while you work.",
+    "CHUNKS": "Tackle full past-paper problems from start to finish before checking your answers or solutions.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must choose the method yourself."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.74,
+   "error": null
+  },
+  {
+   "id": "test-019",
+   "person": "lemon:sub-032497",
+   "text": "WHERE: Pick the location you reach most easily and spend your energy testing yourself with full problems instead of reading.\nCHUNKS: Focus on a few ideas per sitting, then close the book and write them from memory before moving to whole problems.\nMIXING: Learn each topic on its own during study blocks, then shuffle different subjects together during practice tests to mix them up.",
+   "tips": {
+    "WHERE": "Pick the location you reach most easily and spend your energy testing yourself with full problems instead of reading.",
+    "CHUNKS": "Focus on a few ideas per sitting, then close the book and write them from memory before moving to whole problems.",
+    "MIXING": "Learn each topic on its own during study blocks, then shuffle different subjects together during practice tests to mix them up."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.79,
+   "error": null
+  },
+  {
+   "id": "test-020",
+   "person": "lemon:sub-032496",
+   "text": "MIXING: Shuffle problem types in practice sets so you must choose the method yourself without switching between different subjects.\nSLEEP: Establish a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters.",
+   "tips": {
+    "MIXING": "Shuffle problem types in practice sets so you must choose the method yourself without switching between different subjects.",
+    "SLEEP": "Establish a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters."
+   },
+   "app_ok": {
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [
+    "MIXING: contradicts 'Mix topics when practising'"
+   ],
+   "seconds": 3.65,
+   "error": null
+  },
+  {
+   "id": "test-021",
+   "person": "lemon:sub-032496",
+   "text": "WHERE: Choose the nearest location for quick access and spend your energy testing yourself instead of reading.\nCHUNKS: Work through entire past paper questions from start to finish before checking any solutions.\nMIXING: Learn each topic separately in blocks, then shuffle different subjects together during your review sessions.",
+   "tips": {
+    "WHERE": "Choose the nearest location for quick access and spend your energy testing yourself instead of reading.",
+    "CHUNKS": "Work through entire past paper questions from start to finish before checking any solutions.",
+    "MIXING": "Learn each topic separately in blocks, then shuffle different subjects together during your review sessions."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.58,
+   "error": null
+  },
+  {
+   "id": "test-022",
+   "person": "lemon:sub-032493",
+   "text": "WHERE: Find a silent room and use earplugs to block out background noise while you study.\nCHUNKS: Work through complete past paper questions from start to finish before checking your answers.\nMIXING: Master each topic in separate study blocks, then mix them together during your practice tests.",
+   "tips": {
+    "WHERE": "Find a silent room and use earplugs to block out background noise while you study.",
+    "CHUNKS": "Work through complete past paper questions from start to finish before checking your answers.",
+    "MIXING": "Master each topic in separate study blocks, then mix them together during your practice tests."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.6,
+   "error": null
+  },
+  {
+   "id": "test-023",
+   "person": "lemon:sub-032493",
+   "text": "WHERE: Find a silent library corner and use earplugs to block out background noise while you study.\nCHUNKS: Divide new material into small groups, then close the book and write each idea from memory before moving on.\nMIXING: Focus on a single subject per study block, keeping your phone in another room until your break.\nSLEEP: Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters.",
+   "tips": {
+    "WHERE": "Find a silent library corner and use earplugs to block out background noise while you study.",
+    "CHUNKS": "Divide new material into small groups, then close the book and write each idea from memory before moving on.",
+    "MIXING": "Focus on a single subject per study block, keeping your phone in another room until your break.",
+    "SLEEP": "Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 7.09,
+   "error": null
+  },
+  {
+   "id": "test-024",
+   "person": "lemon:sub-032516",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block out all background noise while you study.\nCHUNKS: Break your material into small ideas, write each one from memory, then move to the next topic.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room to avoid distractions.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block out all background noise while you study.",
+    "CHUNKS": "Break your material into small ideas, write each one from memory, then move to the next topic.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room to avoid distractions."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.53,
+   "error": null
+  },
+  {
+   "id": "test-025",
+   "person": "lemon:sub-032516",
+   "text": "WHERE: Choose a silent library corner, keep your phone in another room, and write every step down to avoid distractions.\nCHUNKS: Focus on one idea at a time, then close the book and write it from memory before moving on.\nMIXING: Dedicate each study block to a single subject, changing topics only during your scheduled breaks.",
+   "tips": {
+    "WHERE": "Choose a silent library corner, keep your phone in another room, and write every step down to avoid distractions.",
+    "CHUNKS": "Focus on one idea at a time, then close the book and write it from memory before moving on.",
+    "MIXING": "Dedicate each study block to a single subject, changing topics only during your scheduled breaks."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.62,
+   "error": null
+  },
+  {
+   "id": "test-026",
+   "person": "lemon:sub-032440",
+   "text": "WHERE: Choose a silent library corner and keep your phone in another room to maintain perfect quiet while memorizing.\nCHUNKS: Divide new topics into small groups, then close your book and write everything from memory before moving on.\nMIXING: Study each subject in separate blocks, then mix different topics together during your practice tests and review sessions.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and keep your phone in another room to maintain perfect quiet while memorizing.",
+    "CHUNKS": "Divide new topics into small groups, then close your book and write everything from memory before moving on.",
+    "MIXING": "Study each subject in separate blocks, then mix different topics together during your practice tests and review sessions."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.59,
+   "error": null
+  },
+  {
+   "id": "test-027",
+   "person": "lemon:sub-032440",
+   "text": "WHERE: Choose the most accessible location for you and spend your energy testing yourself on past papers instead of reading.\nCHUNKS: Work through complete textbook or exam questions from start to finish before checking your answers.\nMIXING: Study each topic individually in separate blocks, then shuffle different subjects together during your practice tests.",
+   "tips": {
+    "WHERE": "Choose the most accessible location for you and spend your energy testing yourself on past papers instead of reading.",
+    "CHUNKS": "Work through complete textbook or exam questions from start to finish before checking your answers.",
+    "MIXING": "Study each topic individually in separate blocks, then shuffle different subjects together during your practice tests."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.21,
+   "error": null
+  },
+  {
+   "id": "test-028",
+   "person": "srm:sub-005",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block out background sound completely.\nCHUNKS: Work through full past-paper problems from start to finish before checking your answers.\nMIXING: Shuffle different problem types in your practice sets so you must select the right method yourself.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block out background sound completely.",
+    "CHUNKS": "Work through full past-paper problems from start to finish before checking your answers.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must select the right method yourself."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.81,
+   "error": null
+  },
+  {
+   "id": "test-029",
+   "person": "srm:sub-005",
+   "text": "WHERE: Pick the closest study spot and spend your energy testing yourself with full problems instead of reading.\nCHUNKS: Tackle complete past paper questions from start to finish before checking the solution.\nMIXING: Shuffle different problem types in your practice sets so you must choose the method yourself.\nSLEEP: Set a fixed bedtime, review your hardest material in the evening, and avoid all-nighters.",
+   "tips": {
+    "WHERE": "Pick the closest study spot and spend your energy testing yourself with full problems instead of reading.",
+    "CHUNKS": "Tackle complete past paper questions from start to finish before checking the solution.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must choose the method yourself.",
+    "SLEEP": "Set a fixed bedtime, review your hardest material in the evening, and avoid all-nighters."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 6.19,
+   "error": null
+  },
+  {
+   "id": "test-030",
+   "person": "srm:sub-011",
+   "text": "WHERE: Choose the easiest location to reach and spend your energy testing yourself instead of reading.\nCHUNKS: Focus on a few ideas per sitting, then close the book and recall them before trying whole problems.\nMIXING: Learn each topic on its own first, then mix different topics together during your review and practice tests.\nSLEEP: Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters.",
+   "tips": {
+    "WHERE": "Choose the easiest location to reach and spend your energy testing yourself instead of reading.",
+    "CHUNKS": "Focus on a few ideas per sitting, then close the book and recall them before trying whole problems.",
+    "MIXING": "Learn each topic on its own first, then mix different topics together during your review and practice tests.",
+    "SLEEP": "Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 6.79,
+   "error": null
+  },
+  {
+   "id": "test-031",
+   "person": "srm:sub-011",
+   "text": "MIXING: Shuffle problem types in your practice sets so you must choose the method yourself without relying on switching between subjects.",
+   "tips": {
+    "MIXING": "Shuffle problem types in your practice sets so you must choose the method yourself without relying on switching between subjects."
+   },
+   "app_ok": {
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.0,
+   "error": null
+  },
+  {
+   "id": "test-032",
+   "person": "srm:sub-012",
+   "text": "WHERE: Pick the location that is easiest to reach and spend your energy testing yourself instead of reading notes.\nCHUNKS: Work through full past-paper problems from start to finish before checking the solution to build stamina.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room during the session.",
+   "tips": {
+    "WHERE": "Pick the location that is easiest to reach and spend your energy testing yourself instead of reading notes.",
+    "CHUNKS": "Work through full past-paper problems from start to finish before checking the solution to build stamina.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room during the session."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.07,
+   "error": null
+  },
+  {
+   "id": "test-033",
+   "person": "srm:sub-012",
+   "text": "WHERE: Choose the closest location to study and spend your energy testing yourself on full problems instead of reading.\nCHUNKS: Focus on a few new ideas per session, then close the book and recall them before attempting whole problems.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room during the session.\nSLEEP: Set a fixed bedtime for rest, review the hardest material in the evening, and avoid staying up all night.",
+   "tips": {
+    "WHERE": "Choose the closest location to study and spend your energy testing yourself on full problems instead of reading.",
+    "CHUNKS": "Focus on a few new ideas per session, then close the book and recall them before attempting whole problems.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room during the session.",
+    "SLEEP": "Set a fixed bedtime for rest, review the hardest material in the evening, and avoid staying up all night."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 7.06,
+   "error": null
+  },
+  {
+   "id": "test-034",
+   "person": "srm:sub-016",
+   "text": "WHERE: Pick the place that is easiest to reach and spend your effort on testing yourself instead of reading.\nCHUNKS: Learn a few ideas per sitting, then close the book and recall them before trying whole problems.\nMIXING: Focus on one subject per study block, keep your phone in another room, and change subjects only at a break.",
+   "tips": {
+    "WHERE": "Pick the place that is easiest to reach and spend your effort on testing yourself instead of reading.",
+    "CHUNKS": "Learn a few ideas per sitting, then close the book and recall them before trying whole problems.",
+    "MIXING": "Focus on one subject per study block, keep your phone in another room, and change subjects only at a break."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.39,
+   "error": null
+  },
+  {
+   "id": "test-035",
+   "person": "srm:sub-016",
+   "text": "WHERE: Choose a quiet library corner or home room and use earplugs to block all background sound while you study.\nCHUNKS: Focus on a few ideas per session, then close the book and write them from memory before moving on.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room until the break.",
+   "tips": {
+    "WHERE": "Choose a quiet library corner or home room and use earplugs to block all background sound while you study.",
+    "CHUNKS": "Focus on a few ideas per session, then close the book and write them from memory before moving on.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room until the break."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.49,
+   "error": null
+  },
+  {
+   "id": "test-036",
+   "person": "srm:sub-018",
+   "text": "WHERE: Pick the easiest place to reach and spend your effort testing yourself instead of reading notes.\nCHUNKS: Learn a few ideas at a time, then close the book and recall them before moving on.\nMIXING: Focus on one subject per study block and change topics only during your breaks.\nSLEEP: Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters.",
+   "tips": {
+    "WHERE": "Pick the easiest place to reach and spend your effort testing yourself instead of reading notes.",
+    "CHUNKS": "Learn a few ideas at a time, then close the book and recall them before moving on.",
+    "MIXING": "Focus on one subject per study block and change topics only during your breaks.",
+    "SLEEP": "Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 6.45,
+   "error": null
+  },
+  {
+   "id": "test-037",
+   "person": "srm:sub-018",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block out background noise while you study.\nCHUNKS: Focus on one small idea at a time, then close the book and write it from memory before moving on.\nMIXING: Shuffle different problem types in your practice sets so you must choose the method yourself without relying on a set order.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block out background noise while you study.",
+    "CHUNKS": "Focus on one small idea at a time, then close the book and write it from memory before moving on.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must choose the method yourself without relying on a set order."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.45,
+   "error": null
+  },
+  {
+   "id": "test-038",
+   "person": "srm:sub-021",
+   "text": "WHERE: Choose the nearest location for quick access and spend your energy on testing yourself instead of reading.\nCHUNKS: Focus on a few ideas per session, then close the book and recall them before attempting full problems.\nMIXING: Shuffle different problem types in your practice sets so you must select the correct method yourself.",
+   "tips": {
+    "WHERE": "Choose the nearest location for quick access and spend your energy on testing yourself instead of reading.",
+    "CHUNKS": "Focus on a few ideas per session, then close the book and recall them before attempting full problems.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must select the correct method yourself."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.87,
+   "error": null
+  },
+  {
+   "id": "test-039",
+   "person": "srm:sub-021",
+   "text": "WHERE: Choose the nearest study spot and spend your effort testing yourself with full problems instead of reading.\nCHUNKS: Focus on one idea at a time, then write it from memory before moving to the next.\nMIXING: Learn each topic separately during study blocks, then shuffle different subjects together during practice tests.",
+   "tips": {
+    "WHERE": "Choose the nearest study spot and spend your effort testing yourself with full problems instead of reading.",
+    "CHUNKS": "Focus on one idea at a time, then write it from memory before moving to the next.",
+    "MIXING": "Learn each topic separately during study blocks, then shuffle different subjects together during practice tests."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.2,
+   "error": null
+  },
+  {
+   "id": "test-040",
+   "person": "srm:sub-025",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block all background noise while you study.\nCHUNKS: Focus on a few new ideas per session, then close the book and write them from memory before moving on.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room to avoid distractions.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block all background noise while you study.",
+    "CHUNKS": "Focus on a few new ideas per session, then close the book and write them from memory before moving on.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room to avoid distractions."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.65,
+   "error": null
+  },
+  {
+   "id": "test-041",
+   "person": "srm:sub-025",
+   "text": "MIXING: Focus on one subject per study block and keep your phone in another room to avoid switching between tasks.",
+   "tips": {
+    "MIXING": "Focus on one subject per study block and keep your phone in another room to avoid switching between tasks."
+   },
+   "app_ok": {
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.06,
+   "error": null
+  },
+  {
+   "id": "test-042",
+   "person": "srm:sub-034",
+   "text": "WHERE: Study in a caf\u00e9 with brown noise playing to boost your memory while you focus.\nCHUNKS: Solve full past-paper problems from start to finish before checking the solution to build confidence.\nMIXING: Learn each topic in separate blocks, then shuffle problem types during practice tests to mix them up.\nSLEEP: Set a fixed bedtime before exams and review your hardest material in the evening to protect your rest.",
+   "tips": {
+    "WHERE": "Study in a caf\u00e9 with brown noise playing to boost your memory while you focus.",
+    "CHUNKS": "Solve full past-paper problems from start to finish before checking the solution to build confidence.",
+    "MIXING": "Learn each topic in separate blocks, then shuffle problem types during practice tests to mix them up.",
+    "SLEEP": "Set a fixed bedtime before exams and review your hardest material in the evening to protect your rest."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 6.63,
+   "error": null
+  },
+  {
+   "id": "test-043",
+   "person": "srm:sub-034",
+   "text": "WHERE: Choose a silent library corner or quiet room and use earplugs to block out background noise while you study.\nCHUNKS: Work through entire textbook problems from start to finish without checking solutions until you have completed the whole task.\nMIXING: Shuffle different problem types in your practice sets so you must decide which method to use for each question.",
+   "tips": {
+    "WHERE": "Choose a silent library corner or quiet room and use earplugs to block out background noise while you study.",
+    "CHUNKS": "Work through entire textbook problems from start to finish without checking solutions until you have completed the whole task.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must decide which method to use for each question."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.52,
+   "error": null
+  },
+  {
+   "id": "test-044",
+   "person": "srm:sub-035",
+   "text": "WHERE: Pick the easiest place to reach and spend your effort on testing yourself instead of reading.\nCHUNKS: Learn a few ideas per sitting, then close the book and recall them before trying whole problems.\nMIXING: Shuffle problem types in practice sets so you must choose the method yourself without relying on memory.",
+   "tips": {
+    "WHERE": "Pick the easiest place to reach and spend your effort on testing yourself instead of reading.",
+    "CHUNKS": "Learn a few ideas per sitting, then close the book and recall them before trying whole problems.",
+    "MIXING": "Shuffle problem types in practice sets so you must choose the method yourself without relying on memory."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.07,
+   "error": null
+  },
+  {
+   "id": "test-045",
+   "person": "srm:sub-035",
+   "text": "MIXING: Shuffle problem types in your practice sets so you must choose the method yourself instead of relying on memory.",
+   "tips": {
+    "MIXING": "Shuffle problem types in your practice sets so you must choose the method yourself instead of relying on memory."
+   },
+   "app_ok": {
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.04,
+   "error": null
+  },
+  {
+   "id": "test-046",
+   "person": "srm:sub-047",
+   "text": "WHERE: Pick the easiest place to reach and spend your effort on testing yourself instead of reading.\nCHUNKS: Learn a few ideas per sitting, then close the book and recall them before trying whole problems.\nSLEEP: Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters.",
+   "tips": {
+    "WHERE": "Pick the easiest place to reach and spend your effort on testing yourself instead of reading.",
+    "CHUNKS": "Learn a few ideas per sitting, then close the book and recall them before trying whole problems.",
+    "SLEEP": "Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 5.39,
+   "error": null
+  },
+  {
+   "id": "test-047",
+   "person": "srm:sub-047",
+   "text": "WHERE: Choose the nearest study spot and spend your effort testing yourself instead of reading through the material.\nCHUNKS: Focus on a few ideas per session, then close the book and write them from memory before moving on.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room during work.\nSLEEP: Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters.",
+   "tips": {
+    "WHERE": "Choose the nearest study spot and spend your effort testing yourself instead of reading through the material.",
+    "CHUNKS": "Focus on a few ideas per session, then close the book and write them from memory before moving on.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room during work.",
+    "SLEEP": "Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 6.99,
+   "error": null
+  },
+  {
+   "id": "test-048",
+   "person": "srm:sub-049",
+   "text": "WHERE: Listen to brown noise or instrumental music while studying in a caf\u00e9 to boost your memory retention.\nCHUNKS: Focus on a few ideas per session, then close the book and recall them before moving to whole problems.\nMIXING: Shuffle different problem types in your practice sets so you must choose the correct method yourself.",
+   "tips": {
+    "WHERE": "Listen to brown noise or instrumental music while studying in a caf\u00e9 to boost your memory retention.",
+    "CHUNKS": "Focus on a few ideas per session, then close the book and recall them before moving to whole problems.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must choose the correct method yourself."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.12,
+   "error": null
+  },
+  {
+   "id": "test-049",
+   "person": "srm:sub-049",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block out background noise while you study.\nCHUNKS: Tackle full past paper questions from start to finish before checking your answers or solutions.\nMIXING: Shuffle different problem types in your practice sets so you must select the correct method yourself.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block out background noise while you study.",
+    "CHUNKS": "Tackle full past paper questions from start to finish before checking your answers or solutions.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must select the correct method yourself."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.92,
+   "error": null
+  },
+  {
+   "id": "test-050",
+   "person": "srm:sub-055",
+   "text": "WHERE: Study in a caf\u00e9 or library with brown noise or instrumental music playing to support your memory retention.\nCHUNKS: Focus on a few ideas at a time, then close the book and recall them before moving to the next set.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room to avoid distractions.",
+   "tips": {
+    "WHERE": "Study in a caf\u00e9 or library with brown noise or instrumental music playing to support your memory retention.",
+    "CHUNKS": "Focus on a few ideas at a time, then close the book and recall them before moving to the next set.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room to avoid distractions."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.63,
+   "error": null
+  },
+  {
+   "id": "test-051",
+   "person": "srm:sub-055",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block out background sound while you study.\nCHUNKS: Focus on a few ideas per session, then close the book and write them from memory before moving on.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room until your break.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block out background sound while you study.",
+    "CHUNKS": "Focus on a few ideas per session, then close the book and write them from memory before moving on.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room until your break."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.42,
+   "error": null
+  },
+  {
+   "id": "test-052",
+   "person": "srm:sub-060",
+   "text": "WHERE: Put on brown noise or instrumental music at a caf\u00e9 while studying to boost your memory retention.\nCHUNKS: Focus on a few new ideas per session, then close the book and recall them before moving on.\nMIXING: Shuffle different problem types in your practice sets so you must choose the correct method yourself.",
+   "tips": {
+    "WHERE": "Put on brown noise or instrumental music at a caf\u00e9 while studying to boost your memory retention.",
+    "CHUNKS": "Focus on a few new ideas per session, then close the book and recall them before moving on.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must choose the correct method yourself."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.1,
+   "error": null
+  },
+  {
+   "id": "test-053",
+   "person": "srm:sub-060",
+   "text": "WHERE: Choose the easiest place to reach and spend your effort on testing yourself instead of reading the material.\nCHUNKS: Focus on a few ideas per sitting, then close the book and recall them before trying whole problems.\nMIXING: Shuffle problem types in your practice sets so you must choose the method yourself during each question.",
+   "tips": {
+    "WHERE": "Choose the easiest place to reach and spend your effort on testing yourself instead of reading the material.",
+    "CHUNKS": "Focus on a few ideas per sitting, then close the book and recall them before trying whole problems.",
+    "MIXING": "Shuffle problem types in your practice sets so you must choose the method yourself during each question."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.26,
+   "error": null
+  },
+  {
+   "id": "test-054",
+   "person": "srm:sub-078",
+   "text": "WHERE: Choose a silent library corner or quiet room and use earplugs to ensure complete silence while you study.\nCHUNKS: Break your material into small ideas, write each one from memory, then move to the next topic.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room during the session.",
+   "tips": {
+    "WHERE": "Choose a silent library corner or quiet room and use earplugs to ensure complete silence while you study.",
+    "CHUNKS": "Break your material into small ideas, write each one from memory, then move to the next topic.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room during the session."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.58,
+   "error": null
+  },
+  {
+   "id": "test-055",
+   "person": "srm:sub-078",
+   "text": "WHERE: Choose a silent library corner and use earplugs to block out background noise while you study.\nCHUNKS: Focus on one concept at a time and write every step down before moving to the next idea.\nMIXING: Dedicate each study block to a single subject and keep your phone in another room during the session.\nSLEEP: Set a fixed bedtime for tonight and review your hardest material in the evening to avoid all-nighters.",
+   "tips": {
+    "WHERE": "Choose a silent library corner and use earplugs to block out background noise while you study.",
+    "CHUNKS": "Focus on one concept at a time and write every step down before moving to the next idea.",
+    "MIXING": "Dedicate each study block to a single subject and keep your phone in another room during the session.",
+    "SLEEP": "Set a fixed bedtime for tonight and review your hardest material in the evening to avoid all-nighters."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 7.46,
+   "error": null
+  },
+  {
+   "id": "test-056",
+   "person": "srm:sub-087",
+   "text": "WHERE: Choose a silent library corner or quiet room and use noise cancelling headphones to block out background sound while studying.\nCHUNKS: Work through entire textbook problems from start to finish without checking the solution until you have completed all steps.\nMIXING: Master each topic in separate study blocks, then shuffle different subjects together during practice tests to strengthen your recall.",
+   "tips": {
+    "WHERE": "Choose a silent library corner or quiet room and use noise cancelling headphones to block out background sound while studying.",
+    "CHUNKS": "Work through entire textbook problems from start to finish without checking the solution until you have completed all steps.",
+    "MIXING": "Master each topic in separate study blocks, then shuffle different subjects together during practice tests to strengthen your recall."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.75,
+   "error": null
+  },
+  {
+   "id": "test-057",
+   "person": "srm:sub-087",
+   "text": "WHERE: Study in a caf\u00e9 with brown noise or instrumental music to boost your memory while learning.\nCHUNKS: Work through entire past-paper problems from start to finish before checking the solution.\nMIXING: Learn each topic in separate blocks, then mix them together during your review sessions.",
+   "tips": {
+    "WHERE": "Study in a caf\u00e9 with brown noise or instrumental music to boost your memory while learning.",
+    "CHUNKS": "Work through entire past-paper problems from start to finish before checking the solution.",
+    "MIXING": "Learn each topic in separate blocks, then mix them together during your review sessions."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.5,
+   "error": null
+  },
+  {
+   "id": "test-058",
+   "person": "srm:sub-090",
+   "text": "WHERE: Pick the nearest location and spend your effort testing yourself with flashcards instead of reading.\nCHUNKS: Focus on one idea at a time, then write it from memory before moving to the next.\nMIXING: Shuffle problem types in your practice sets so you must choose the method yourself during study.",
+   "tips": {
+    "WHERE": "Pick the nearest location and spend your effort testing yourself with flashcards instead of reading.",
+    "CHUNKS": "Focus on one idea at a time, then write it from memory before moving to the next.",
+    "MIXING": "Shuffle problem types in your practice sets so you must choose the method yourself during study."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.75,
+   "error": null
+  },
+  {
+   "id": "test-059",
+   "person": "srm:sub-090",
+   "text": "WHERE: Choose a silent library corner or quiet room with earplugs to avoid background sound while you study.\nCHUNKS: Focus on a few new ideas per session, then close the book and write them from memory before moving on.",
+   "tips": {
+    "WHERE": "Choose a silent library corner or quiet room with earplugs to avoid background sound while you study.",
+    "CHUNKS": "Focus on a few new ideas per session, then close the book and write them from memory before moving on."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true
+   },
+   "strict_problems": [],
+   "seconds": 3.68,
+   "error": null
+  },
+  {
+   "id": "test-060",
+   "person": "srm:sub-092",
+   "text": "WHERE: Choose a silent library corner or quiet room, use earplugs to block noise, and write every step down while studying.\nCHUNKS: Focus on a few ideas per sitting, then close the book and recall them before trying whole problems.\nMIXING: Learn each topic on its own during study blocks, then mix topics together during review and practice tests.",
+   "tips": {
+    "WHERE": "Choose a silent library corner or quiet room, use earplugs to block noise, and write every step down while studying.",
+    "CHUNKS": "Focus on a few ideas per sitting, then close the book and recall them before trying whole problems.",
+    "MIXING": "Learn each topic on its own during study blocks, then mix topics together during review and practice tests."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.67,
+   "error": null
+  },
+  {
+   "id": "test-061",
+   "person": "srm:sub-092",
+   "text": "WHERE: Choose the nearest location to study and spend your energy testing yourself with past paper questions instead of reading.\nCHUNKS: Focus on a few ideas per session, then close the book and recall them before attempting full problems.\nMIXING: Shuffle different problem types in your practice sets so you must select the correct method yourself.",
+   "tips": {
+    "WHERE": "Choose the nearest location to study and spend your energy testing yourself with past paper questions instead of reading.",
+    "CHUNKS": "Focus on a few ideas per session, then close the book and recall them before attempting full problems.",
+    "MIXING": "Shuffle different problem types in your practice sets so you must select the correct method yourself."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.14,
+   "error": null
+  },
+  {
+   "id": "test-062",
+   "person": "srm:sub-095",
+   "text": "WHERE: Study in a caf\u00e9 or library with brown noise or instrumental music, never using songs with lyrics.\nCHUNKS: Focus on one idea at a time, then write it from memory before moving to the next.\nMIXING: Learn each topic separately in blocks, then shuffle different subjects together during your review and practice tests.",
+   "tips": {
+    "WHERE": "Study in a caf\u00e9 or library with brown noise or instrumental music, never using songs with lyrics.",
+    "CHUNKS": "Focus on one idea at a time, then write it from memory before moving to the next.",
+    "MIXING": "Learn each topic separately in blocks, then shuffle different subjects together during your review and practice tests."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 5.07,
+   "error": null
+  },
+  {
+   "id": "test-063",
+   "person": "srm:sub-095",
+   "text": "WHERE: Pick the easiest place to reach and spend your effort on testing yourself instead of reading.\nCHUNKS: Learn one idea at a time, then write it from memory before moving on to the next.\nMIXING: Focus on one subject per study block, keeping your phone in another room until the break.\nSLEEP: Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters.",
+   "tips": {
+    "WHERE": "Pick the easiest place to reach and spend your effort on testing yourself instead of reading.",
+    "CHUNKS": "Learn one idea at a time, then write it from memory before moving on to the next.",
+    "MIXING": "Focus on one subject per study block, keeping your phone in another room until the break.",
+    "SLEEP": "Set a fixed bedtime before exams, review the hardest material in the evening, and avoid all-nighters."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 6.66,
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "teacher": "qwen3.5-397b",
+ "cards": 2495,
+ "kept": 2356,
+ "candidates": 3162,
+ "candidates_passing": 2356,
+ "failure_reasons": [
+  [
+   "contradicts 'Chunk new material'",
+   506
+  ],
+  [
+   "contradicts 'Study anywhere'",
+   297
+  ],
+  [
+   "missing",
+   190
+  ],
+  [
+   "keys missing or out of order",
+   62
+  ],
+  [
+   "0 lines for 3 decisions",
+   30
+  ],
+  [
+   "0 lines for 4 decisions",
+   16
+  ],
+  [
+   "contradicts 'Mix topics when practising'",
+   15
+  ],
+  [
+   "0 lines for 2 decisions",
+   6
+  ]
+ ]
+}

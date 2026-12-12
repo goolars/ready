@@ -1,0 +1,66 @@
+{
+ "teacher": "qwen3.5-397b",
+ "batch": 5,
+ "cards": 2495,
+ "kept": 2253,
+ "rounds": [
+  {
+   "sent": 2495,
+   "kept": 1998
+  },
+  {
+   "sent": 497,
+   "kept": 223
+  },
+  {
+   "sent": 274,
+   "kept": 32
+  }
+ ],
+ "failure_reasons": [
+  [
+   "missing",
+   947
+  ],
+  [
+   "number words",
+   352
+  ],
+  [
+   "misses its decision",
+   342
+  ],
+  [
+   "keys missing or out of order",
+   337
+  ],
+  [
+   "0 lines for 3 decisions",
+   205
+  ],
+  [
+   "0 lines for 4 decisions",
+   52
+  ],
+  [
+   "0 lines for 2 decisions",
+   44
+  ],
+  [
+   "0 lines for 1 decisions",
+   36
+  ],
+  [
+   "wrong reason",
+   21
+  ],
+  [
+   "contradicts 'Add background sound'",
+   1
+  ],
+  [
+   "30 words",
+   1
+  ]
+ ]
+}

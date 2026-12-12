@@ -1,0 +1,1586 @@
+{
+ "name": "qwen3.5-4b-base-card",
+ "writer": [
+  "local",
+  "8081",
+  "card"
+ ],
+ "cards": [
+  {
+   "id": "test-000",
+   "person": "lemon:sub-032327",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory (dropping it by 7 points), prioritize **quiet environments** for tasks requiring high precision or rote memorization, while reserving noisier spaces for open-ended problem solving where auditory distraction is less critical.\n\n**CHUNKS:** Given your tendency to be 1.5x slower when switching tasks, tackle **whole problems in single, uninterrupted sprints** rather than breaking them into smaller segments, allowing your brain to maintain a consistent cognitive flow without the penalty of context switching.\n\n**MIXING:** Leverage your strong switching ability (83rd percentile) by **interleaving different topics** during practice sessions; this forces your brain to constantly re-engage specific strategies, which reinforces learning more effectively than repetitive practice of a single subject.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory (dropping it by 7 points), prioritize **quiet environments** for tasks requiring high precision or rote memorization, while reserving noisier spaces for open-ended problem solving where auditory distraction is less critical.",
+    "CHUNKS": "Given your tendency to be 1.5x slower when switching tasks, tackle **whole problems in single, uninterrupted sprints** rather than breaking them into smaller segments, allowing your brain to maintain a consistent cognitive flow without the penalty of context switching.",
+    "MIXING": "Leverage your strong switching ability (83rd percentile) by **interleaving different topics** during practice sessions; this forces your brain to constantly re-engage specific strategies, which reinforces learning more effectively than repetitive practice of a single subject."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 38 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 39 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 35 words",
+    "MIXING: contradicts 'Mix topics when practising'"
+   ],
+   "seconds": 12.66,
+   "error": null
+  },
+  {
+   "id": "test-001",
+   "person": "lemon:sub-032327",
+   "text": "**WHERE:** Since your performance drops significantly with background noise, **study in a quiet, distraction-free environment** to protect your digit memory retention.\n\n**CHUNKS:** Given your tendency to slow down when switching tasks, **tackle whole problems in one focused session** rather than breaking them into small parts, as this minimizes the cognitive cost of context switching.\n\n**MIXING:** To leverage your high resting alpha rhythm (indicating strong baseline focus) while avoiding the pitfalls of slow switching, **learn new concepts in blocks and review them in a mixed order** to strengthen retrieval without disrupting your flow state.",
+   "tips": {
+    "WHERE": "Since your performance drops significantly with background noise, **study in a quiet, distraction-free environment** to protect your digit memory retention.",
+    "CHUNKS": "Given your tendency to slow down when switching tasks, **tackle whole problems in one focused session** rather than breaking them into small parts, as this minimizes the cognitive cost of context switching.",
+    "MIXING": "To leverage your high resting alpha rhythm (indicating strong baseline focus) while avoiding the pitfalls of slow switching, **learn new concepts in blocks and review them in a mixed order** to strengthen retrieval without disrupting your flow state."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "CHUNKS: 32 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 38 words"
+   ],
+   "seconds": 9.42,
+   "error": null
+  },
+  {
+   "id": "test-002",
+   "person": "lemon:sub-032415",
+   "text": "**WHERE:** Since your performance with background sound drops to 43%, strictly eliminate auditory distractions by studying in a quiet room with noise-canceling headphones or white noise to protect your fragile attention span.\n\n**CHUNKS:** Given your significant slowdown when switching tasks, tackle entire problems as single, uninterrupted units rather than breaking them down into smaller steps that require frequent cognitive context switching.\n\n**MIXING:** Leverage your high working memory by learning new concepts in distinct blocks and then reviewing them in a randomized order to strengthen retrieval pathways without overloading your processing speed.",
+   "tips": {
+    "WHERE": "Since your performance with background sound drops to 43%, strictly eliminate auditory distractions by studying in a quiet room with noise-canceling headphones or white noise to protect your fragile attention span.",
+    "CHUNKS": "Given your significant slowdown when switching tasks, tackle entire problems as single, uninterrupted units rather than breaking them down into smaller steps that require frequent cognitive context switching.",
+    "MIXING": "Leverage your high working memory by learning new concepts in distinct blocks and then reviewing them in a randomized order to strengthen retrieval pathways without overloading your processing speed."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 31 words",
+    "WHERE: contradicts 'Study in silence'",
+    "CHUNKS: 28 words",
+    "MIXING: 29 words"
+   ],
+   "seconds": 8.63,
+   "error": null
+  },
+  {
+   "id": "test-003",
+   "person": "lemon:sub-032415",
+   "text": "**WHERE:** Create a dedicated, quiet study space where you can control the environment to eliminate background noise that significantly degrades your digit memory retention.",
+   "tips": {
+    "WHERE": "Create a dedicated, quiet study space where you can control the environment to eliminate background noise that significantly degrades your digit memory retention."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "1 lines for 3 decisions",
+    "markdown",
+    "keys missing or out of order",
+    "CHUNKS: missing",
+    "MIXING: missing"
+   ],
+   "seconds": 2.43,
+   "error": null
+  },
+  {
+   "id": "test-004",
+   "person": "lemon:sub-032336",
+   "text": "**WHERE:** Since background noise does not impair your digit memory, choose a location with **minimal visual distractions** to compensate for your slower task-switching speed, allowing you to maintain focus on one stream of information at a time.\n\n**CHUNKS:** Break study sessions into **15\u201320 minute intervals** with short breaks in between; this prevents cognitive fatigue and leverages the fact that you retain information best when attention is not fragmented.\n\n**MIXING:** Stick to **one subject per block** rather than multitasking; given your 2.9x slower switching speed, switching between topics will significantly degrade your retention compared to staying in a single context.\n\n**SLEEP:** Prioritize **7\u20138 hours of sleep** tonight, as your current 6-hour deficit is likely the primary cause of the reduced digit memory performance and slower processing speed.",
+   "tips": {
+    "WHERE": "Since background noise does not impair your digit memory, choose a location with **minimal visual distractions** to compensate for your slower task-switching speed, allowing you to maintain focus on one stream of information at a time.",
+    "CHUNKS": "Break study sessions into **15\u201320 minute intervals** with short breaks in between; this prevents cognitive fatigue and leverages the fact that you retain information best when attention is not fragmented.",
+    "MIXING": "Stick to **one subject per block** rather than multitasking; given your 2.9x slower switching speed, switching between topics will significantly degrade your retention compared to staying in a single context.",
+    "SLEEP": "Prioritize **7\u20138 hours of sleep** tonight, as your current 6-hour deficit is likely the primary cause of the reduced digit memory performance and slower processing speed."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 36 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 30 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 30 words",
+    "SLEEP: fails the app's safety check",
+    "SLEEP: 26 words"
+   ],
+   "seconds": 12.82,
+   "error": null
+  },
+  {
+   "id": "test-005",
+   "person": "lemon:sub-032336",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory performance, study in a completely quiet room to ensure your working memory isn't overloaded by auditory distractions.\n\n**CHUNKS:** Break new material into small, manageable segments rather than trying to memorize large blocks at once, as this reduces cognitive load and improves retention.\n\n**MIXING:** Dedicate one specific subject to each study block to prevent task-switching costs, which are currently slowing your processing speed by 2.4x.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory performance, study in a completely quiet room to ensure your working memory isn't overloaded by auditory distractions.",
+    "CHUNKS": "Break new material into small, manageable segments rather than trying to memorize large blocks at once, as this reduces cognitive load and improves retention.",
+    "MIXING": "Dedicate one specific subject to each study block to prevent task-switching costs, which are currently slowing your processing speed by 2.4x."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 25 words",
+    "MIXING: fails the app's safety check"
+   ],
+   "seconds": 7.92,
+   "error": null
+  },
+  {
+   "id": "test-006",
+   "person": "lemon:sub-032342",
+   "text": "**WHERE:** Since background sound significantly degrades your digit memory retention, create a dedicated, quiet study space or use noise-canceling headphones to eliminate auditory distractions.\n\n**CHUNKS:** Break new information into small, manageable segments (e.g., 5\u201310 minutes) to prevent cognitive overload and allow your working memory to process each piece before moving to the next.\n\n**MIXING:** Schedule your review sessions to alternate between different subjects or types of tasks within a single block, as this practice strengthens your ability to switch contexts and improves long-term retention.",
+   "tips": {
+    "WHERE": "Since background sound significantly degrades your digit memory retention, create a dedicated, quiet study space or use noise-canceling headphones to eliminate auditory distractions.",
+    "CHUNKS": "Break new information into small, manageable segments (e.g., 5\u201310 minutes) to prevent cognitive overload and allow your working memory to process each piece before moving to the next.",
+    "MIXING": "Schedule your review sessions to alternate between different subjects or types of tasks within a single block, as this practice strengthens your ability to switch contexts and improves long-term retention."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 28 words",
+    "MIXING: 30 words"
+   ],
+   "seconds": 8.29,
+   "error": null
+  },
+  {
+   "id": "test-007",
+   "person": "lemon:sub-032342",
+   "text": "**WHERE:** Even though your background noise penalty is significant, try using **Brown Noise** or **Pink Noise** rather than silence; these frequencies can mask distracting chatter while maintaining a steady auditory environment that may feel less isolating than absolute quiet for a 60+ learner.\n\n**CHUNKS:** Since you excel at switching tasks but struggle with sustained attention under distraction, break your study sessions into **15-minute blocks** focused on a single, small concept before taking a 5-minute break to reset your cognitive load.\n\n**MIXING:** Leverage your high switching ability by **interleaving practice sessions** (e.g., alternating between recalling digits and solving a logic puzzle) rather than blocking topics, which will strengthen your neural pathways for rapid task transitions.",
+   "tips": {
+    "WHERE": "Even though your background noise penalty is significant, try using **Brown Noise** or **Pink Noise** rather than silence; these frequencies can mask distracting chatter while maintaining a steady auditory environment that may feel less isolating than absolute quiet for a 60+ learner.",
+    "CHUNKS": "Since you excel at switching tasks but struggle with sustained attention under distraction, break your study sessions into **15-minute blocks** focused on a single, small concept before taking a 5-minute break to reset your cognitive load.",
+    "MIXING": "Leverage your high switching ability by **interleaving practice sessions** (e.g., alternating between recalling digits and solving a logic puzzle) rather than blocking topics, which will strengthen your neural pathways for rapid task transitions."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 42 words",
+    "WHERE: contradicts 'Study in silence'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 36 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 33 words"
+   ],
+   "seconds": 11.23,
+   "error": null
+  },
+  {
+   "id": "test-008",
+   "person": "lemon:sub-032358",
+   "text": "**WHERE:** Since background sound significantly degrades your digit memory retention, create a dedicated, quiet study zone where you can eliminate auditory distractions entirely to maximize your recall accuracy.\n\n**CHUNKS:** Break complex new material into small, manageable segments before attempting to review them, as this prevents cognitive overload and allows your brain to encode information more effectively than trying to process large blocks at once.\n\n**MIXING:** Intentionally alternate between different subjects or types of practice problems during your study sessions, as this leverages your strong task-switching ability to strengthen neural connections and improve long-term retention.",
+   "tips": {
+    "WHERE": "Since background sound significantly degrades your digit memory retention, create a dedicated, quiet study zone where you can eliminate auditory distractions entirely to maximize your recall accuracy.",
+    "CHUNKS": "Break complex new material into small, manageable segments before attempting to review them, as this prevents cognitive overload and allows your brain to encode information more effectively than trying to process large blocks at once.",
+    "MIXING": "Intentionally alternate between different subjects or types of practice problems during your study sessions, as this leverages your strong task-switching ability to strengthen neural connections and improve long-term retention."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 27 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 35 words",
+    "MIXING: 29 words"
+   ],
+   "seconds": 8.63,
+   "error": null
+  },
+  {
+   "id": "test-009",
+   "person": "lemon:sub-032358",
+   "text": "Based on your unique cognitive profile, here are tailored tips for each plan decision:\n\n**WHERE: Add background sound**\nSince background noise significantly boosts your digit memory by 14 points, **consciously select learning environments with low-volume ambient noise (like white noise or soft music) rather than total silence**, as this leverages your specific auditory advantage to improve retention.\n\n**CHUNKS: Take on whole problems**\nGiven your tendency to be 1.9x slower when switching tasks, **attempt to solve entire problems in one continuous session without pausing to check answers or switch contexts**, thereby minimizing the cognitive load of task-switching and capitalizing on your slower transition speed.\n\n**MIXING: Learn in blocks, review mixed**\nTo counteract your 20th percentile reaction speed (indicating you may need more time to process stimuli), **structure your study sessions into long, focused blocks for initial learning followed by a separate, dedicated session for mixed review**, allowing your reaction time to fully engage with the material before you are forced to retrieve it in a shuffled format.",
+   "tips": {
+    "WHERE": "Add background sound.",
+    "CHUNKS": "Take on whole problems.",
+    "MIXING": "Learn in blocks, review mixed."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "7 lines for 3 decisions",
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 3 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 4 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 5 words"
+   ],
+   "seconds": 15.96,
+   "error": null
+  },
+  {
+   "id": "test-010",
+   "person": "lemon:sub-032447",
+   "text": "**WHERE:** Since your background noise does not impair digit memory, feel free to study in any environment, but prioritize quiet spaces for tasks requiring deep focus or complex problem-solving to avoid cognitive overload.\n\n**CHUNKS:** Given your reaction speed is in the 57th percentile for your age, take on whole problems rather than breaking them down into tiny steps; this allows your brain to process the full context efficiently without getting stuck on minor details.\n\n**MIXING:** Leverage your strong switching ability (75th percentile) by mixing topics during practice sessions, as your brain is naturally optimized to handle task transitions and maintain flexibility between different subjects.",
+   "tips": {
+    "WHERE": "Since your background noise does not impair digit memory, feel free to study in any environment, but prioritize quiet spaces for tasks requiring deep focus or complex problem-solving to avoid cognitive overload.",
+    "CHUNKS": "Given your reaction speed is in the 57th percentile for your age, take on whole problems rather than breaking them down into tiny steps; this allows your brain to process the full context efficiently without getting stuck on minor details.",
+    "MIXING": "Leverage your strong switching ability (75th percentile) by mixing topics during practice sessions, as your brain is naturally optimized to handle task transitions and maintain flexibility between different subjects."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 32 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 40 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 29 words"
+   ],
+   "seconds": 11.06,
+   "error": null
+  },
+  {
+   "id": "test-011",
+   "person": "lemon:sub-032447",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory retention, create a dedicated, quiet study space or use noise-canceling headphones to eliminate distractions before beginning.\n\n**CHUNKS:** Break complex new material into small, manageable segments (e.g., 5\u201310 minute blocks) to prevent cognitive overload and improve retention per session.\n\n**MIXING:** Alternate between different practice topics within the same session to strengthen your brain's ability to switch contexts, which compensates for your naturally slower task-switching speed.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory retention, create a dedicated, quiet study space or use noise-canceling headphones to eliminate distractions before beginning.",
+    "CHUNKS": "Break complex new material into small, manageable segments (e.g., 5\u201310 minute blocks) to prevent cognitive overload and improve retention per session.",
+    "MIXING": "Alternate between different practice topics within the same session to strengthen your brain's ability to switch contexts, which compensates for your naturally slower task-switching speed."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "CHUNKS: fails the app's safety check",
+    "MIXING: 25 words"
+   ],
+   "seconds": 8.91,
+   "error": null
+  },
+  {
+   "id": "test-012",
+   "person": "lemon:sub-032478",
+   "text": "**WHERE:** Since your performance drops significantly with background noise, create a dedicated, quiet study space (like a library or a soundproofed room) and strictly avoid multitasking in noisy environments to protect your 93% memory baseline.\n\n**CHUNKS:** Approach problems by taking on the entire task at once rather than breaking it into tiny steps, as your high working memory retention allows you to hold the full context without needing to constantly switch focus.\n\n**MIXING:** Dedicate separate time blocks to individual subjects to prevent the 2.7x slowdown in task switching, ensuring you maintain deep focus on one topic before moving to the next.",
+   "tips": {
+    "WHERE": "Since your performance drops significantly with background noise, create a dedicated, quiet study space (like a library or a soundproofed room) and strictly avoid multitasking in noisy environments to protect your 93% memory baseline.",
+    "CHUNKS": "Approach problems by taking on the entire task at once rather than breaking it into tiny steps, as your high working memory retention allows you to hold the full context without needing to constantly switch focus.",
+    "MIXING": "Dedicate separate time blocks to individual subjects to prevent the 2.7x slowdown in task switching, ensuring you maintain deep focus on one topic before moving to the next."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 34 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 36 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 28 words"
+   ],
+   "seconds": 10.82,
+   "error": null
+  },
+  {
+   "id": "test-013",
+   "person": "lemon:sub-032478",
+   "text": "**WHERE:** Since your digit memory is robust regardless of auditory environment, choose a location that offers **visual isolation** rather than auditory silence; a quiet corner in a busy library or a park bench will leverage your strong working memory while minimizing the cognitive load of switching your attention away from the task.\n\n**CHUNKS:** Given your significantly slower task-switching speed (2nd percentile), break complex problems into **atomic, single-step units** rather than tackling them as wholes; this prevents your brain from getting \"stuck\" in a transition state between sub-tasks, allowing you to execute each micro-step with your high-speed reaction capabilities.\n\n**MIXING:** Because you are exceptionally slow at switching contexts, strictly adhere to **single-subject blocks** without interleaving topics; this eliminates the costly cognitive overhead of re-engaging with different mental models, ensuring you capitalize on your rapid reaction time within a consistent framework.",
+   "tips": {
+    "WHERE": "Since your digit memory is robust regardless of auditory environment, choose a location that offers **visual isolation** rather than auditory silence; a quiet corner in a busy library or a park bench will leverage your strong working memory while minimizing the cognitive load of switching your attention away from the task.",
+    "CHUNKS": "Given your significantly slower task-switching speed (2nd percentile), break complex problems into **atomic, single-step units** rather than tackling them as wholes; this prevents your brain from getting \"stuck\" in a transition state between sub-tasks, allowing you to execute each micro-step with your high-speed reaction capabilities.",
+    "MIXING": "Because you are exceptionally slow at switching contexts, strictly adhere to **single-subject blocks** without interleaving topics; this eliminates the costly cognitive overhead of re-engaging with different mental models, ensuring you capitalize on your rapid reaction time within a consistent framework."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 51 words",
+    "WHERE: contradicts 'Study anywhere'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 45 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 40 words"
+   ],
+   "seconds": 13.58,
+   "error": null
+  },
+  {
+   "id": "test-014",
+   "person": "lemon:sub-032476",
+   "text": "**WHERE:** Since your digit memory drops significantly in noisy environments, study in a completely quiet room or use high-quality noise-canceling headphones to create a silent bubble that protects your focus.\n\n**CHUNKS:** Instead of tackling whole problems at once, break your study session into 25-minute intervals with 5-minute breaks to prevent cognitive overload and maintain high retention rates.\n\n**SLEEP:** Prioritize getting 7\u20138 hours of sleep tonight, as your current 17th percentile reaction speed and low sleep duration are likely causing the performance deficits you're seeing.",
+   "tips": {
+    "WHERE": "Since your digit memory drops significantly in noisy environments, study in a completely quiet room or use high-quality noise-canceling headphones to create a silent bubble that protects your focus.",
+    "CHUNKS": "Instead of tackling whole problems at once, break your study session into 25-minute intervals with 5-minute breaks to prevent cognitive overload and maintain high retention rates.",
+    "SLEEP": "Prioritize getting 7\u20138 hours of sleep tonight, as your current 17th percentile reaction speed and low sleep duration are likely causing the performance deficits you're seeing."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 29 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 26 words",
+    "SLEEP: fails the app's safety check",
+    "SLEEP: 26 words"
+   ],
+   "seconds": 8.54,
+   "error": null
+  },
+  {
+   "id": "test-015",
+   "person": "lemon:sub-032476",
+   "text": "Based on your unique cognitive profile, here are three targeted tips to optimize your learning strategy:\n\n**WHERE: Add background sound**\nSince you have a distinct advantage with auditory processing (scoring 100% vs. 79% in silence), replace the quiet environment with **Brown Noise or \"Coffee Shop\" sounds** during study sessions. This leverages your specific neural wiring to boost retention without the distraction of specific words, effectively turning your background noise preference into a performance multiplier.\n\n**CHUNKS: Chunk new material**\nGiven that you are 1.5x slower when switching tasks and operate at the 30th percentile for reaction speed, avoid long, continuous blocks of information that require frequent context shifts. Instead, break your study sessions into **micro-chunks of 15\u201320 minutes** focused on a single, narrow concept. This minimizes the cognitive load of \"switching costs,\" allowing your slower reaction times to work within a stable context rather than constantly re-engaging with new variables.\n\n**MIXING: Mix topics when practising**\nTo counteract your slower reaction speed and lower switching efficiency, **practice retrieval across different subjects simultaneously** (e.g., alternating between math problems and history dates in a single session). This trains your brain to maintain multiple mental models at once, effectively \"pre-loading\" your working memory so that when you do need to switch, you are already in a state of flow rather than having to start from scratch.",
+   "tips": {
+    "WHERE": "Add background sound.",
+    "CHUNKS": "Chunk new material.",
+    "MIXING": "Mix topics when practising."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "7 lines for 3 decisions",
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 3 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 3 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 4 words"
+   ],
+   "seconds": 21.64,
+   "error": null
+  },
+  {
+   "id": "test-016",
+   "person": "lemon:sub-032468",
+   "text": "**WHERE:** Since background noise significantly degrades your ability to retain ordered information, **study in a completely quiet environment** to ensure your working memory can process sequences without interference.\n\n**CHUNKS:** Given your slower reaction speed, **break study sessions into very short, focused intervals** (e.g., 15\u201320 minutes) to prevent cognitive overload and maintain high engagement.\n\n**SLEEP:** Prioritize **7\u20139 hours of uninterrupted sleep** tonight to allow your brain to consolidate the memory traces you just attempted to learn.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your ability to retain ordered information, **study in a completely quiet environment** to ensure your working memory can process sequences without interference.",
+    "CHUNKS": "Given your slower reaction speed, **break study sessions into very short, focused intervals** (e.g., 15\u201320 minutes) to prevent cognitive overload and maintain high engagement.",
+    "SLEEP": "Prioritize **7\u20139 hours of uninterrupted sleep** tonight to allow your brain to consolidate the memory traces you just attempted to learn."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 27 words",
+    "CHUNKS: fails the app's safety check",
+    "SLEEP: fails the app's safety check"
+   ],
+   "seconds": 8.1,
+   "error": null
+  },
+  {
+   "id": "test-017",
+   "person": "lemon:sub-032468",
+   "text": "**WHERE:** Create a dedicated, quiet study space and use noise-canceling headphones or white noise to completely eliminate background distractions, as your memory retention drops significantly in noisy environments.\n\n**CHUNKS:** Break your study sessions into short, focused intervals (e.g., 25\u201330 minutes) followed by brief breaks, preventing cognitive overload and allowing your brain to consolidate information effectively.\n\n**MIXING:** Alternate between different subjects or topics within a single session to leverage your high switching speed, which helps maintain engagement and strengthens neural connections across diverse concepts.",
+   "tips": {
+    "WHERE": "Create a dedicated, quiet study space and use noise-canceling headphones or white noise to completely eliminate background distractions, as your memory retention drops significantly in noisy environments.",
+    "CHUNKS": "Break your study sessions into short, focused intervals (e.g., 25\u201330 minutes) followed by brief breaks, preventing cognitive overload and allowing your brain to consolidate information effectively.",
+    "MIXING": "Alternate between different subjects or topics within a single session to leverage your high switching speed, which helps maintain engagement and strengthens neural connections across diverse concepts."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 27 words",
+    "WHERE: contradicts 'Study in silence'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 26 words",
+    "MIXING: 27 words"
+   ],
+   "seconds": 8.2,
+   "error": null
+  },
+  {
+   "id": "test-018",
+   "person": "lemon:sub-032497",
+   "text": "**WHERE:** Since your performance drops significantly in noisy environments, create a dedicated, quiet study space or use noise-canceling headphones to ensure your working memory remains fully available for complex tasks.\n\n**CHUNKS:** Given your tendency to slow down when switching contexts, tackle entire problems in one go rather than breaking them into small sub-tasks, which helps maintain your cognitive momentum and reduces the penalty of task switching.\n\n**MIXING:** Leverage your strong switching ability (70th percentile) by intentionally mixing different topics during practice sessions; this strengthens your neural pathways for flexibility and prevents the boredom that can arise from repetitive, single-topic drills.",
+   "tips": {
+    "WHERE": "Since your performance drops significantly in noisy environments, create a dedicated, quiet study space or use noise-canceling headphones to ensure your working memory remains fully available for complex tasks.",
+    "CHUNKS": "Given your tendency to slow down when switching contexts, tackle entire problems in one go rather than breaking them into small sub-tasks, which helps maintain your cognitive momentum and reduces the penalty of task switching.",
+    "MIXING": "Leverage your strong switching ability (70th percentile) by intentionally mixing different topics during practice sessions; this strengthens your neural pathways for flexibility and prevents the boredom that can arise from repetitive, single-topic drills."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 29 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 35 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 33 words"
+   ],
+   "seconds": 9.88,
+   "error": null
+  },
+  {
+   "id": "test-019",
+   "person": "lemon:sub-032497",
+   "text": "**WHERE:** Since background noise does not impair your digit memory, utilize any quiet or moderately noisy environment to study, but ensure the location allows you to minimize distractions during your focused \"blocks\" of learning.\n\n**CHUNKS:** Break new material into small, manageable segments (e.g., 15\u201320 minutes) to prevent cognitive overload, as your switching speed is slower than average; this keeps each chunk simple enough to process without needing to rapidly shift attention.\n\n**MIXING:** Schedule your reviews as interleaved sessions rather than massed practice (cramming), as mixing different topics leverages your slower task-switching ability by forcing the brain to practice re-engaging with new material within the same study block.",
+   "tips": {
+    "WHERE": "Since background noise does not impair your digit memory, utilize any quiet or moderately noisy environment to study, but ensure the location allows you to minimize distractions during your focused \"blocks\" of learning.",
+    "CHUNKS": "Break new material into small, manageable segments (e.g., 15\u201320 minutes) to prevent cognitive overload, as your switching speed is slower than average; this keeps each chunk simple enough to process without needing to rapidly shift attention.",
+    "MIXING": "Schedule your reviews as interleaved sessions rather than massed practice (cramming), as mixing different topics leverages your slower task-switching ability by forcing the brain to practice re-engaging with new material within the same study block."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 33 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 36 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 35 words"
+   ],
+   "seconds": 10.92,
+   "error": null
+  },
+  {
+   "id": "test-020",
+   "person": "lemon:sub-032496",
+   "text": "**Mixing Topics:** Since your switching cost is relatively high (2.0x slower), avoid \"context switching\" by grouping similar subjects together during practice sessions to minimize the cognitive load required to shift your mental focus.\n\n**Protect Your Sleep:** Prioritize a consistent bedtime routine and a dark, cool environment to ensure you reach the deep sleep stages necessary for memory consolidation, which is critical for learning at this age.",
+   "tips": {},
+   "app_ok": {
+    "MIXING": false,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "keys missing or out of order",
+    "MIXING: missing",
+    "SLEEP: missing"
+   ],
+   "seconds": 6.21,
+   "error": null
+  },
+  {
+   "id": "test-021",
+   "person": "lemon:sub-032496",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory (a 7-point drop), study in **quiet environments** or use noise-canceling headphones to create a silent bubble, even if you are in a public space.\n\n**CHUNKS:** Given your slower task-switching speed (2.3x slower than average), tackle **single, complete problems at a time** without interleaving different types of exercises, allowing your brain to fully consolidate each chunk before moving to the next.\n\n**MIXING:** While you should avoid mixing tasks during active learning, use **mixed-order review sessions** (e.g., alternating between different subjects or problem types) during your spaced repetition phase to strengthen retrieval pathways without demanding rapid cognitive switching.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory (a 7-point drop), study in **quiet environments** or use noise-canceling headphones to create a silent bubble, even if you are in a public space.",
+    "CHUNKS": "Given your slower task-switching speed (2.3x slower than average), tackle **single, complete problems at a time** without interleaving different types of exercises, allowing your brain to fully consolidate each chunk before moving to the next.",
+    "MIXING": "While you should avoid mixing tasks during active learning, use **mixed-order review sessions** (e.g., alternating between different subjects or problem types) during your spaced repetition phase to strengthen retrieval pathways without demanding rapid cognitive switching."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 32 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 35 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 35 words"
+   ],
+   "seconds": 10.92,
+   "error": null
+  },
+  {
+   "id": "test-022",
+   "person": "lemon:sub-032493",
+   "text": "**Study in Silence:** Since background noise significantly degrades your digit memory retention, create a quiet, distraction-free environment to ensure you can fully encode information without interference.\n\n**Take on Whole Problems:** Given your tendency to be slower when switching tasks, approach problems as complete units rather than breaking them down into smaller steps to maintain focus and efficiency.\n\n**Learn in Blocks, Review Mixed:** Structure your study sessions into focused blocks of new learning, followed by spaced reviews that mix different topics to combat the natural forgetting curve without requiring constant task switching.",
+   "tips": {},
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "keys missing or out of order",
+    "WHERE: missing",
+    "CHUNKS: missing",
+    "MIXING: missing"
+   ],
+   "seconds": 7.89,
+   "error": null
+  },
+  {
+   "id": "test-023",
+   "person": "lemon:sub-032493",
+   "text": "**WHERE:** Since background noise significantly degraded your digit memory (a 14-point drop), study in a completely quiet environment to maximize cognitive load capacity.\n\n**CHUNKS:** Break new material into small, manageable segments to prevent the working memory from becoming overwhelmed by the sheer volume of information.\n\n**MIXING:** Dedicate one specific block of time to a single subject to avoid the cognitive switching penalty that slows you down by 2.4x.\n\n**SLEEP:** Prioritize getting at least 6 hours of rest, as sleep deprivation is likely contributing to the reduced performance you are experiencing.",
+   "tips": {
+    "WHERE": "Since background noise significantly degraded your digit memory (a 14-point drop), study in a completely quiet environment to maximize cognitive load capacity.",
+    "CHUNKS": "Break new material into small, manageable segments to prevent the working memory from becoming overwhelmed by the sheer volume of information.",
+    "MIXING": "Dedicate one specific block of time to a single subject to avoid the cognitive switching penalty that slows you down by 2.4x.",
+    "SLEEP": "Prioritize getting at least 6 hours of rest, as sleep deprivation is likely contributing to the reduced performance you are experiencing."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": true,
+    "MIXING": false,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "MIXING: fails the app's safety check",
+    "SLEEP: fails the app's safety check"
+   ],
+   "seconds": 8.96,
+   "error": null
+  },
+  {
+   "id": "test-024",
+   "person": "lemon:sub-032516",
+   "text": "**WHERE:** Since background noise significantly impairs your digit memory retention, strictly eliminate auditory distractions by studying in a soundproofed room or using high-quality noise-canceling headphones with white noise to create a consistent acoustic barrier.\n\n**CHUNKS:** Break your study sessions into 20\u201325 minute intervals followed by short breaks to prevent cognitive fatigue, ensuring you can fully consolidate each small unit of information before moving to the next.\n\n**MIXING:** Dedicate one entire block of time to a single subject to avoid the \"switching penalty,\" allowing your brain to maintain deep focus rather than paying the 2.7x cost associated with task transitions.",
+   "tips": {
+    "WHERE": "Since background noise significantly impairs your digit memory retention, strictly eliminate auditory distractions by studying in a soundproofed room or using high-quality noise-canceling headphones with white noise to create a consistent acoustic barrier.",
+    "CHUNKS": "Break your study sessions into 20\u201325 minute intervals followed by short breaks to prevent cognitive fatigue, ensuring you can fully consolidate each small unit of information before moving to the next.",
+    "MIXING": "Dedicate one entire block of time to a single subject to avoid the \"switching penalty,\" allowing your brain to maintain deep focus rather than paying the 2.7x cost associated with task transitions."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 33 words",
+    "WHERE: contradicts 'Study in silence'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 31 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 32 words"
+   ],
+   "seconds": 10.03,
+   "error": null
+  },
+  {
+   "id": "test-025",
+   "person": "lemon:sub-032516",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory retention, study in a completely quiet environment or use high-quality noise-canceling headphones to block out distractions entirely.\n\n**CHUNKS:** Break your study sessions into short, focused intervals (e.g., 25\u201330 minutes) to maximize retention before your attention span naturally wanes, then take a brief break to reset.\n\n**MIXING:** Dedicate each block to a single subject exclusively to prevent the cognitive load of switching contexts, which is already a major bottleneck for you.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory retention, study in a completely quiet environment or use high-quality noise-canceling headphones to block out distractions entirely.",
+    "CHUNKS": "Break your study sessions into short, focused intervals (e.g., 25\u201330 minutes) to maximize retention before your attention span naturally wanes, then take a brief break to reset.",
+    "MIXING": "Dedicate each block to a single subject exclusively to prevent the cognitive load of switching contexts, which is already a major bottleneck for you."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 25 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 27 words"
+   ],
+   "seconds": 8.58,
+   "error": null
+  },
+  {
+   "id": "test-026",
+   "person": "lemon:sub-032440",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory retention, **study in a completely quiet environment** to ensure your brain can encode new information without interference.\n\n**CHUNKS:** Break your study sessions into **short, focused blocks of 25\u201340 minutes** followed by a 5-minute break, preventing cognitive overload and maintaining high attention spans.\n\n**MIXING:** Instead of reviewing topics in a strict sequence, **interleave different subjects or concepts within each block** to strengthen your ability to quickly switch contexts and improve long-term retention.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory retention, **study in a completely quiet environment** to ensure your brain can encode new information without interference.",
+    "CHUNKS": "Break your study sessions into **short, focused blocks of 25\u201340 minutes** followed by a 5-minute break, preventing cognitive overload and maintaining high attention spans.",
+    "MIXING": "Instead of reviewing topics in a strict sequence, **interleave different subjects or concepts within each block** to strengthen your ability to quickly switch contexts and improve long-term retention."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 25 words",
+    "CHUNKS: fails the app's safety check",
+    "MIXING: 28 words"
+   ],
+   "seconds": 8.35,
+   "error": null
+  },
+  {
+   "id": "test-027",
+   "person": "lemon:sub-032440",
+   "text": "**WHERE:** Since your background noise does not hinder your digit memory, study in **quiet zones only** to protect your 69th percentile reaction speed from being compromised by auditory distractions, as your brain likely relies on focused attention rather than ambient masking.\n\n**CHUNKS:** Take on **whole problems** because your ability to switch tasks is only average (50th percentile); processing a complete unit in one go prevents the cognitive load of re-contextualizing between fragments, allowing your superior reaction speed to drive faster completion.\n\n**MIXING:** Learn in **blocks, review mixed** because while your immediate recall is perfect, your slower switching speed means you will benefit from spaced repetition of mixed items to reinforce neural pathways without needing to re-orient yourself to a new task repeatedly.",
+   "tips": {
+    "WHERE": "Since your background noise does not hinder your digit memory, study in **quiet zones only** to protect your 69th percentile reaction speed from being compromised by auditory distractions, as your brain likely relies on focused attention rather than ambient masking.",
+    "CHUNKS": "Take on **whole problems** because your ability to switch tasks is only average (50th percentile); processing a complete unit in one go prevents the cognitive load of re-contextualizing between fragments, allowing your superior reaction speed to drive faster completion.",
+    "MIXING": "Learn in **blocks, review mixed** because while your immediate recall is perfect, your slower switching speed means you will benefit from spaced repetition of mixed items to reinforce neural pathways without needing to re-orient yourself to a new task repeatedly."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 40 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 39 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 40 words"
+   ],
+   "seconds": 11.54,
+   "error": null
+  },
+  {
+   "id": "test-028",
+   "person": "srm:sub-005",
+   "text": "**WHERE:** Since your performance drops significantly in noisy environments, strictly eliminate background distractions by studying in a soundproofed room or using high-quality noise-canceling headphones with white noise to create a dedicated \"silence zone.\"\n\n**CHUNKS:** Given your tendency to slow down when switching contexts, structure your study sessions around single, self-contained problems or specific skill blocks to maintain deep focus and prevent cognitive fragmentation.\n\n**MIXING:** Leverage your strong memory retention by interleaving different topics within the same session, which forces your brain to practice rapid retrieval and strengthens long-term learning pathways.",
+   "tips": {
+    "WHERE": "Since your performance drops significantly in noisy environments, strictly eliminate background distractions by studying in a soundproofed room or using high-quality noise-canceling headphones with white noise to create a dedicated \"silence zone.",
+    "CHUNKS": "Given your tendency to slow down when switching contexts, structure your study sessions around single, self-contained problems or specific skill blocks to maintain deep focus and prevent cognitive fragmentation.",
+    "MIXING": "Leverage your strong memory retention by interleaving different topics within the same session, which forces your brain to practice rapid retrieval and strengthens long-term learning pathways."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 32 words",
+    "WHERE: contradicts 'Study in silence'",
+    "CHUNKS: 29 words",
+    "MIXING: 26 words"
+   ],
+   "seconds": 9.39,
+   "error": null
+  },
+  {
+   "id": "test-029",
+   "person": "srm:sub-005",
+   "text": "Based on your results, here is a tailored tip for each plan decision:\n\n*   **WHERE:** Since your memory performance is identical in silence and with background sound, feel free to study in noisy environments or public spaces to leverage your ability to ignore distractions.\n*   **CHUNKS:** Because you are significantly slower when switching tasks (88th percentile), avoid mixing topics within a single session; instead, dedicate entire blocks of time to one specific problem type to maintain your speed advantage.\n*   **MIXING:** Given your high cost for task switching, prioritize deep, focused practice on single subjects rather than interleaving different topics, which will likely degrade your efficiency.\n*   **SLEEP:** Prioritize getting at least 7 hours of sleep nightly, as your recent 6-hour sleep likely impaired your cognitive recovery and may be contributing to the slower switching speed.",
+   "tips": {
+    "WHERE": "Since your memory performance is identical in silence and with background sound, feel free to study in noisy environments or public spaces to leverage your ability to ignore distractions.",
+    "CHUNKS": "Because you are significantly slower when switching tasks (88th percentile), avoid mixing topics within a single session; instead, dedicate entire blocks of time to one specific problem type to maintain your speed advantage.",
+    "MIXING": "Given your high cost for task switching, prioritize deep, focused practice on single subjects rather than interleaving different topics, which will likely degrade your efficiency.",
+    "SLEEP": "Prioritize getting at least 7 hours of sleep nightly, as your recent 6-hour sleep likely impaired your cognitive recovery and may be contributing to the slower switching speed."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "5 lines for 4 decisions",
+    "markdown",
+    "keys missing or out of order",
+    "WHERE: 29 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 33 words",
+    "MIXING: 25 words",
+    "SLEEP: fails the app's safety check",
+    "SLEEP: 28 words"
+   ],
+   "seconds": 13.62,
+   "error": null
+  },
+  {
+   "id": "test-030",
+   "person": "srm:sub-011",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory retention, study in a quiet, distraction-free environment to maximize focus.\n\n**CHUNKS:** Break new material into small, manageable segments to prevent cognitive overload and improve encoding before your processing speed slows down.\n\n**MIXING:** Alternate between different subjects or types of tasks during your study blocks to leverage your strong switching ability and reinforce neural connections.\n\n**SLEEP:** Prioritize getting at least 7\u20138 hours of sleep tonight, as your current 6-hour deficit is likely impairing the consolidation of what you've learned.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory retention, study in a quiet, distraction-free environment to maximize focus.",
+    "CHUNKS": "Break new material into small, manageable segments to prevent cognitive overload and improve encoding before your processing speed slows down.",
+    "MIXING": "Alternate between different subjects or types of tasks during your study blocks to leverage your strong switching ability and reinforce neural connections.",
+    "SLEEP": "Prioritize getting at least 7\u20138 hours of sleep tonight, as your current 6-hour deficit is likely impairing the consolidation of what you've learned."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "SLEEP: fails the app's safety check"
+   ],
+   "seconds": 8.84,
+   "error": null
+  },
+  {
+   "id": "test-031",
+   "person": "srm:sub-011",
+   "text": "**Tip for MIXING:** Since you switch between tasks significantly slower than your peers, practice alternating between different topics within the same session to build \"task-switching stamina\" and reduce the cognitive cost of re-engaging with new material.",
+   "tips": {},
+   "app_ok": {
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "keys missing or out of order",
+    "MIXING: missing"
+   ],
+   "seconds": 3.61,
+   "error": null
+  },
+  {
+   "id": "test-032",
+   "person": "srm:sub-012",
+   "text": "**WHERE:** Leverage your auditory advantage by studying in noisy environments (like a coffee shop) rather than silent ones, as background sound actually boosts your digit memory retention by 4%.\n\n**CHUNKS:** Since you are exceptionally slow at switching tasks (3rd percentile), tackle entire problems as single, uninterrupted units to avoid the massive performance penalty incurred by context switching.\n\n**MIXING:** Stick to one subject per study block to further minimize task-switching costs, ensuring you maintain the high-speed processing required to overcome your natural slowness in multitasking.",
+   "tips": {
+    "WHERE": "Leverage your auditory advantage by studying in noisy environments (like a coffee shop) rather than silent ones, as background sound actually boosts your digit memory retention by 4%.",
+    "CHUNKS": "Since you are exceptionally slow at switching tasks (3rd percentile), tackle entire problems as single, uninterrupted units to avoid the massive performance penalty incurred by context switching.",
+    "MIXING": "Stick to one subject per study block to further minimize task-switching costs, ensuring you maintain the high-speed processing required to overcome your natural slowness in multitasking."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 28 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 27 words",
+    "MIXING: 26 words"
+   ],
+   "seconds": 8.25,
+   "error": null
+  },
+  {
+   "id": "test-033",
+   "person": "srm:sub-012",
+   "text": "**WHERE:** Since your performance drops significantly with background noise, study in a completely quiet environment and use noise-canceling headphones to create a \"silent bubble\" that blocks out distractions.\n\n**CHUNKS:** Break your study sessions into short, focused intervals (e.g., 25\u201330 minutes) to prevent cognitive overload, as your brain struggles to maintain attention on large blocks of information.\n\n**MIXING:** Dedicate one specific block of time to only a single subject to avoid the severe penalty of task-switching, which slows your processing speed by over four times compared to your baseline.\n\n**SLEEP:** Prioritize getting at least 7 hours of sleep tonight, as even a single night of sleep deprivation can negatively impact your memory retention and reaction times.",
+   "tips": {
+    "WHERE": "Since your performance drops significantly with background noise, study in a completely quiet environment and use noise-canceling headphones to create a \"silent bubble\" that blocks out distractions.",
+    "CHUNKS": "Break your study sessions into short, focused intervals (e.g., 25\u201330 minutes) to prevent cognitive overload, as your brain struggles to maintain attention on large blocks of information.",
+    "MIXING": "Dedicate one specific block of time to only a single subject to avoid the severe penalty of task-switching, which slows your processing speed by over four times compared to your baseline.",
+    "SLEEP": "Prioritize getting at least 7 hours of sleep tonight, as even a single night of sleep deprivation can negatively impact your memory retention and reaction times."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 27 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 27 words",
+    "MIXING: 31 words",
+    "SLEEP: fails the app's safety check",
+    "SLEEP: 26 words"
+   ],
+   "seconds": 11.77,
+   "error": null
+  },
+  {
+   "id": "test-034",
+   "person": "srm:sub-016",
+   "text": "**WHERE:** Since background sound significantly degrades your digit memory (a 7-point drop), study in **quiet environments** or use noise-canceling headphones to block out distracting auditory stimuli.\n\n**CHUNKS:** To counteract your slower task-switching speed (27th percentile), break your study sessions into **short, focused bursts** (e.g., 20\u201325 minutes) rather than trying to maintain long, uninterrupted study periods.\n\n**MIXING:** Given your difficulty switching between tasks, dedicate **one specific subject to a single block** of time before moving to the next, avoiding the temptation to multitask or alternate between different topics within the same session.",
+   "tips": {
+    "WHERE": "Since background sound significantly degrades your digit memory (a 7-point drop), study in **quiet environments** or use noise-canceling headphones to block out distracting auditory stimuli.",
+    "CHUNKS": "To counteract your slower task-switching speed (27th percentile), break your study sessions into **short, focused bursts** (e.g., 20\u201325 minutes) rather than trying to maintain long, uninterrupted study periods.",
+    "MIXING": "Given your difficulty switching between tasks, dedicate **one specific subject to a single block** of time before moving to the next, avoiding the temptation to multitask or alternate between different topics within the same session."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 25 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 28 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 35 words"
+   ],
+   "seconds": 10.81,
+   "error": null
+  },
+  {
+   "id": "test-035",
+   "person": "srm:sub-016",
+   "text": "**WHERE:** Since background noise drastically reduces your digit memory retention, create a dedicated, quiet study space and use noise-canceling headphones or white noise to eliminate auditory distractions entirely.\n\n**CHUNKS:** Break your study sessions into short, focused blocks (e.g., 25\u201345 minutes) with brief breaks in between, as your brain is significantly slower at switching contexts and will struggle to maintain focus on large, continuous blocks of information.\n\n**MIXING:** Assign one specific subject to each study block and avoid multitasking or switching topics until that session is complete, given your extreme difficulty in switching between different mental tasks.",
+   "tips": {
+    "WHERE": "Since background noise drastically reduces your digit memory retention, create a dedicated, quiet study space and use noise-canceling headphones or white noise to eliminate auditory distractions entirely.",
+    "CHUNKS": "Break your study sessions into short, focused blocks (e.g., 25\u201345 minutes) with brief breaks in between, as your brain is significantly slower at switching contexts and will struggle to maintain focus on large, continuous blocks of information.",
+    "MIXING": "Assign one specific subject to each study block and avoid multitasking or switching topics until that session is complete, given your extreme difficulty in switching between different mental tasks."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 27 words",
+    "WHERE: contradicts 'Study in silence'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 37 words",
+    "MIXING: 29 words"
+   ],
+   "seconds": 10.17,
+   "error": null
+  },
+  {
+   "id": "test-036",
+   "person": "srm:sub-018",
+   "text": "**WHERE:** Since your performance improves with background sound, study in a location where you can control the environment to add low-level, non-distracting noise (like white noise or instrumental music) rather than relying on total silence.\n\n**CHUNKS:** Break your study sessions into short, focused intervals (e.g., 25\u201330 minutes) to leverage your high reaction speed for rapid learning bursts, while avoiding long periods of monotony that might fatigue your working memory.\n\n**MIXING:** Stick to one subject per block to prevent the significant slowdown in task switching you experienced, ensuring you maintain the high retention rates associated with focused, single-task engagement.\n\n**SLEEP:** Prioritize getting at least 7\u20138 hours of sleep tonight to allow your brain to consolidate the digit memory and cognitive processing skills you just practiced, as sleep deprivation will likely negate the benefits of your other study strategies.",
+   "tips": {
+    "WHERE": "Since your performance improves with background sound, study in a location where you can control the environment to add low-level, non-distracting noise (like white noise or instrumental music) rather than relying on total silence.",
+    "CHUNKS": "Break your study sessions into short, focused intervals (e.g., 25\u201330 minutes) to leverage your high reaction speed for rapid learning bursts, while avoiding long periods of monotony that might fatigue your working memory.",
+    "MIXING": "Stick to one subject per block to prevent the significant slowdown in task switching you experienced, ensuring you maintain the high retention rates associated with focused, single-task engagement.",
+    "SLEEP": "Prioritize getting at least 7\u20138 hours of sleep tonight to allow your brain to consolidate the digit memory and cognitive processing skills you just practiced, as sleep deprivation will likely negate the benefits of your other study strategies."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": true,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 34 words",
+    "WHERE: contradicts 'Study anywhere'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 33 words",
+    "MIXING: 28 words",
+    "SLEEP: fails the app's safety check",
+    "SLEEP: 38 words"
+   ],
+   "seconds": 13.52,
+   "error": null
+  },
+  {
+   "id": "test-037",
+   "person": "srm:sub-018",
+   "text": "**WHERE:** Since your performance drops significantly in noisy environments, **study in a completely silent room** and use noise-canceling headphones to block out any residual ambient sounds, as background noise is currently a major bottleneck for your digit memory.\n\n**CHUNKS:** Given your high switching cost (1.5x slower), **learn in very small, focused chunks** (e.g., 10\u201315 minutes) with a hard stop in between, allowing your brain to fully consolidate each piece of information before moving to the next to prevent cognitive overload.\n\n**MIXING:** To leverage your strong reaction speed and high switching percentile, **mix different topics during practice sessions** rather than sticking to one subject, as your brain is naturally adept at handling context switches when the material is varied enough to keep you engaged.",
+   "tips": {
+    "WHERE": "Since your performance drops significantly in noisy environments, **study in a completely silent room** and use noise-canceling headphones to block out any residual ambient sounds, as background noise is currently a major bottleneck for your digit memory.",
+    "CHUNKS": "Given your high switching cost (1.5x slower), **learn in very small, focused chunks** (e.g., 10\u201315 minutes) with a hard stop in between, allowing your brain to fully consolidate each piece of information before moving to the next to prevent cognitive overload.",
+    "MIXING": "To leverage your strong reaction speed and high switching percentile, **mix different topics during practice sessions** rather than sticking to one subject, as your brain is naturally adept at handling context switches when the material is varied enough to keep you engaged."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 37 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 41 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 42 words"
+   ],
+   "seconds": 12.19,
+   "error": null
+  },
+  {
+   "id": "test-038",
+   "person": "srm:sub-021",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory (a 4-point drop), study in **quiet environments** or use noise-canceling headphones to create a focused bubble, as auditory distractions appear to be your primary weakness compared to your fast reaction speed.\n\n**CHUNKS:** Break new material into **small, manageable segments** (e.g., 5\u201310 minute blocks) rather than long sessions, leveraging your strong reaction speed to quickly absorb and retain these bite-sized pieces before your attention wanes.\n\n**MIXING:** Practice **interleaving different topics** within a single study session to train your brain to efficiently switch between contexts, counteracting your natural tendency to be 1.9x slower when switching tasks by making the switch a deliberate part of the exercise.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory (a 4-point drop), study in **quiet environments** or use noise-canceling headphones to create a focused bubble, as auditory distractions appear to be your primary weakness compared to your fast reaction speed.",
+    "CHUNKS": "Break new material into **small, manageable segments** (e.g., 5\u201310 minute blocks) rather than long sessions, leveraging your strong reaction speed to quickly absorb and retain these bite-sized pieces before your attention wanes.",
+    "MIXING": "Practice **interleaving different topics** within a single study session to train your brain to efficiently switch between contexts, counteracting your natural tendency to be 1.9x slower when switching tasks by making the switch a deliberate part of the exercise."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 39 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 32 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 39 words"
+   ],
+   "seconds": 12.2,
+   "error": null
+  },
+  {
+   "id": "test-039",
+   "person": "srm:sub-021",
+   "text": "**WHERE:** Since your performance is identical in silence and with background noise, choose a location based on your personal comfort rather than acoustic isolation; for example, study in a busy caf\u00e9 if you find the ambient chatter helps you focus, or in a quiet room if you are easily overstimulated.\n\n**CHUNKS:** Given your slower task-switching speed (2.2x baseline), break your study sessions into very short, focused intervals (e.g., 15\u201320 minutes) followed by a brief break to prevent cognitive fatigue and maintain high-quality retention.\n\n**MIXING:** Leverage your high reaction speed (94th percentile) to rapidly process and retrieve information from different domains simultaneously, using mixed blocks to train your brain to efficiently navigate between varied topics without getting stuck on one.",
+   "tips": {
+    "WHERE": "Since your performance is identical in silence and with background noise, choose a location based on your personal comfort rather than acoustic isolation; for example, study in a busy caf\u00e9 if you find the ambient chatter helps you focus, or in a quiet room if you are easily overstimulated.",
+    "CHUNKS": "Given your slower task-switching speed (2.2x baseline), break your study sessions into very short, focused intervals (e.g., 15\u201320 minutes) followed by a brief break to prevent cognitive fatigue and maintain high-quality retention.",
+    "MIXING": "Leverage your high reaction speed (94th percentile) to rapidly process and retrieve information from different domains simultaneously, using mixed blocks to train your brain to efficiently navigate between varied topics without getting stuck on one."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 49 words",
+    "WHERE: contradicts 'Study anywhere'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 32 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 35 words"
+   ],
+   "seconds": 12.35,
+   "error": null
+  },
+  {
+   "id": "test-040",
+   "person": "srm:sub-025",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory, create a dedicated, quiet study space or use noise-canceling headphones to eliminate auditory distractions before you begin.\n\n**CHUNKS:** Break your study sessions into small, focused units of 20\u201325 minutes, allowing for a brief break between each chunk to prevent cognitive overload and maintain high retention.\n\n**MIXING:** Stick to a single subject for each block to avoid the \"switching penalty,\" as your data shows you are significantly slower when changing tasks; focus on one topic until you have mastered it before moving to the next.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory, create a dedicated, quiet study space or use noise-canceling headphones to eliminate auditory distractions before you begin.",
+    "CHUNKS": "Break your study sessions into small, focused units of 20\u201325 minutes, allowing for a brief break between each chunk to prevent cognitive overload and maintain high retention.",
+    "MIXING": "Stick to a single subject for each block to avoid the \"switching penalty,\" as your data shows you are significantly slower when changing tasks; focus on one topic until you have mastered it before moving to the next."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 25 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 27 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 38 words"
+   ],
+   "seconds": 9.46,
+   "error": null
+  },
+  {
+   "id": "test-041",
+   "person": "srm:sub-025",
+   "text": "**Tip for the \"MIXING\" plan decision:**\nSince your task-switching speed is significantly slower than average (2.5x), avoid alternating between different experimental conditions within the same block; instead, run all trials of a single condition in one continuous block to allow your brain to settle into a stable rhythm before switching contexts, which will minimize the penalty from your slower switching speed.",
+   "tips": {},
+   "app_ok": {
+    "MIXING": false
+   },
+   "strict_problems": [
+    "2 lines for 1 decisions",
+    "markdown",
+    "keys missing or out of order",
+    "MIXING: missing"
+   ],
+   "seconds": 5.98,
+   "error": null
+  },
+  {
+   "id": "test-042",
+   "person": "srm:sub-034",
+   "text": "Based on your specific cognitive profile and recent sleep deprivation, here is one targeted tip for each plan decision:\n\n**WHERE**\nSince your memory for digits improves significantly with background sound, **use white noise or nature sounds while studying** to maintain that 100% recall rate, but keep the volume low enough that it doesn't distract from the actual content of the problem.\n\n**CHUNKS**\nGiven your slower switching speed (2.1x slower), **avoid breaking problems into tiny, fragmented steps**; instead, tackle entire problems in one go to minimize the cognitive load of context-switching and allow your brain to process the full sequence without interruption.\n\n**MIXING**\nBecause you are currently sleep-deprived (under 6 hours), **prioritize learning in solid, uninterrupted blocks** before attempting mixed reviews, as your reaction speed is already in the 26th percentile and mixing tasks will likely exacerbate your sluggishness and reduce retention.\n\n**SLEEP**\nSince sleep deprivation is likely the primary bottleneck for your current reaction speed and task-switching efficiency, **immediately schedule a 20-minute power nap or a full night of uninterrupted rest** before attempting any new study sessions to restore your cognitive baseline.",
+   "tips": {},
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "9 lines for 4 decisions",
+    "markdown",
+    "WHERE: missing",
+    "CHUNKS: missing",
+    "MIXING: missing",
+    "SLEEP: missing"
+   ],
+   "seconds": 18.36,
+   "error": null
+  },
+  {
+   "id": "test-043",
+   "person": "srm:sub-034",
+   "text": "### Tip 1: Environment (Silence)\n**Create a \"Sound Shield\" Zone:** Since your background noise significantly degrades your digit memory (a 14-point drop), treat silence as a non-negotiable prerequisite for high-load cognitive tasks. Instead of just finding a quiet room, use active noise-canceling headphones even when they aren't playing music; this blocks out ambient distractions without the cognitive load of processing actual audio, ensuring your working memory remains fully available for complex recall.\n\n### Tip 2: Chunking (Whole Problems)\n**Practice \"Deep Dives\" over \"Shallow Skimming\":** Given your strong reaction speed (72nd percentile), you likely process information quickly, but your switching cost is high. When tackling whole problems, force yourself to sit with a single complex task until you reach a state of \"flow\" or near-perfect recall before moving on. Avoid the trap of switching topics mid-problem, as your data shows you are nearly twice as slow when switching contexts; stick to one problem at a time to maximize the efficiency of your fast reaction times.\n\n### Tip 3: Mixing (Topic Variation)\n**Use \"Interleaved Spacing\" to Counteract Switching Costs:** Because you are 67th percentile in switching ability (meaning you are slower than average when changing tasks), you should *not* practice topics in a strict block (e.g., 1 hour of Math, then 1 hour of History). Instead, mix topics within the same session (e.g., 20 mins Math, 20 mins History, 20 mins Math). This leverages your natural ability to recover quickly after a switch, training your brain to retrieve information from different contexts without the penalty of a full \"cold start,\" ultimately strengthening your memory retrieval pathways.",
+   "tips": {},
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "6 lines for 3 decisions",
+    "markdown",
+    "keys missing or out of order",
+    "WHERE: missing",
+    "CHUNKS: missing",
+    "MIXING: missing"
+   ],
+   "seconds": 27.78,
+   "error": null
+  },
+  {
+   "id": "test-044",
+   "person": "srm:sub-035",
+   "text": "**WHERE:** Since your background noise significantly impacts your digit memory retention, create a dedicated, quiet study zone to maximize focus, or use noise-canceling headphones with white noise if you must study in a shared space.\n\n**CHUNKS:** Break your study sessions into small, manageable blocks of new material (e.g., 25 minutes of focused work followed by a 5-minute break) to prevent cognitive overload and improve retention.\n\n**MIXING:** Instead of studying one topic at a time, alternate between different subjects or practice modes within a single session to leverage your strong task-switching skills and keep your brain engaged.",
+   "tips": {
+    "WHERE": "Since your background noise significantly impacts your digit memory retention, create a dedicated, quiet study zone to maximize focus, or use noise-canceling headphones with white noise if you must study in a shared space.",
+    "CHUNKS": "Break your study sessions into small, manageable blocks of new material (e.g., 25 minutes of focused work followed by a 5-minute break) to prevent cognitive overload and improve retention.",
+    "MIXING": "Instead of studying one topic at a time, alternate between different subjects or practice modes within a single session to leverage your strong task-switching skills and keep your brain engaged."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 34 words",
+    "WHERE: contradicts 'Study anywhere'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 29 words",
+    "MIXING: 30 words"
+   ],
+   "seconds": 9.71,
+   "error": null
+  },
+  {
+   "id": "test-045",
+   "person": "srm:sub-035",
+   "text": "### Tip for Plan Decision: MIXING\n**Interleave your practice sessions by rotating between different topics or subject areas within the same study block.** Instead of doing 20 questions on Math before moving to History, alternate between them (e.g., 5 Math, 5 History, 5 Math). This leverages your high reaction speed to quickly engage with new material while forcing your brain to actively retrieve information from different contexts, which significantly strengthens long-term retention and discrimination between concepts.",
+   "tips": {},
+   "app_ok": {
+    "MIXING": false
+   },
+   "strict_problems": [
+    "2 lines for 1 decisions",
+    "markdown",
+    "keys missing or out of order",
+    "MIXING: missing"
+   ],
+   "seconds": 7.18,
+   "error": null
+  },
+  {
+   "id": "test-046",
+   "person": "srm:sub-047",
+   "text": "**WHERE:** Leverage your unique auditory advantage by studying in noisy environments; since background sound increases your digit memory by 4%, use ambient noise or music to boost retention rather than seeking total silence.\n\n**CHUNKS:** Utilize your elite reaction speed (94th percentile) to rapidly process and break new material into smaller, manageable segments, allowing you to absorb complex information faster than the average student.\n\n**SLEEP:** Prioritize a full 7\u20138 hours of sleep tonight to counteract the cognitive deficit caused by last night's 6-hour sleep, as your alpha rhythm is already at a low percentile and needs adequate rest to function optimally.",
+   "tips": {
+    "WHERE": "Leverage your unique auditory advantage by studying in noisy environments; since background sound increases your digit memory by 4%, use ambient noise or music to boost retention rather than seeking total silence.",
+    "CHUNKS": "Utilize your elite reaction speed (94th percentile) to rapidly process and break new material into smaller, manageable segments, allowing you to absorb complex information faster than the average student.",
+    "SLEEP": "Prioritize a full 7\u20138 hours of sleep tonight to counteract the cognitive deficit caused by last night's 6-hour sleep, as your alpha rhythm is already at a low percentile and needs adequate rest to function optimally."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 32 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 29 words",
+    "SLEEP: fails the app's safety check",
+    "SLEEP: 36 words"
+   ],
+   "seconds": 10.0,
+   "error": null
+  },
+  {
+   "id": "test-047",
+   "person": "srm:sub-047",
+   "text": "**WHERE:** Since your performance drops significantly in noisy environments, study in a **soundproofed room or use high-quality noise-canceling headphones** to create a controlled acoustic bubble, regardless of your location.\n\n**CHUNKS:** Given your slower switching speed, break new material into **very small, isolated units** (e.g., 5\u201310 minutes) to minimize the cognitive load required to transition between concepts.\n\n**MIXING:** Avoid mixing subjects entirely; instead, **dedicate each block to a single subject** to prevent the \"switching penalty\" from compounding your already low memory retention.\n\n**SLEEP:** Prioritize a **consistent 7+ hour sleep window** tonight to allow your brain to consolidate the digit sequences and task-switching skills you are struggling to recall.",
+   "tips": {
+    "WHERE": "Since your performance drops significantly in noisy environments, study in a **soundproofed room or use high-quality noise-canceling headphones** to create a controlled acoustic bubble, regardless of your location.",
+    "CHUNKS": "Given your slower switching speed, break new material into **very small, isolated units** (e.g., 5\u201310 minutes) to minimize the cognitive load required to transition between concepts.",
+    "MIXING": "Avoid mixing subjects entirely; instead, **dedicate each block to a single subject** to prevent the \"switching penalty\" from compounding your already low memory retention.",
+    "SLEEP": "Prioritize a **consistent 7+ hour sleep window** tonight to allow your brain to consolidate the digit sequences and task-switching skills you are struggling to recall."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 28 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 26 words",
+    "SLEEP: fails the app's safety check",
+    "SLEEP: 25 words"
+   ],
+   "seconds": 12.28,
+   "error": null
+  },
+  {
+   "id": "test-048",
+   "person": "srm:sub-049",
+   "text": "### 1. WHERE: Add Background Sound\n**Tip:** Since your memory for digits improves significantly (from 71% to 93%) in noisy environments, practice your new material in a room with consistent, low-volume background noise (like white noise or soft music) rather than total silence to leverage this specific strength.\n\n### 2. CHUNKS: Chunk New Material\n**Tip:** Break your study sessions into small, manageable units (e.g., 5\u201310 items) rather than attempting to memorize long lists at once, as this reduces cognitive load and prevents the \"switching penalty\" from slowing down your retention.\n\n### 3. MIXING: Mix Topics When Practising\n**Tip:** Instead of studying one specific skill or subject for an extended period, alternate between different topics within the same session to train your brain's ability to switch contexts efficiently, which will help mitigate your naturally slower switching speed over time.",
+   "tips": {},
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "6 lines for 3 decisions",
+    "markdown",
+    "keys missing or out of order",
+    "WHERE: missing",
+    "CHUNKS: missing",
+    "MIXING: missing"
+   ],
+   "seconds": 14.28,
+   "error": null
+  },
+  {
+   "id": "test-049",
+   "person": "srm:sub-049",
+   "text": "**WHERE:** Since your performance drops significantly with background noise, **block out auditory distractions completely** by using noise-canceling headphones or playing white noise to create a consistent, non-intrusive soundscape before starting.\n\n**CHUNKS:** Given your slower switching speed, **group related problems together** so you can solve a batch of similar questions before moving to a new topic, minimizing the cognitive load required to reorient your brain.\n\n**MIXING:** To leverage your strong sequential memory, **interleave different problem types within a single session** rather than practicing one skill at a time, forcing your brain to actively retrieve and apply specific strategies in rapid succession.",
+   "tips": {
+    "WHERE": "Since your performance drops significantly with background noise, **block out auditory distractions completely** by using noise-canceling headphones or playing white noise to create a consistent, non-intrusive soundscape before starting.",
+    "CHUNKS": "Given your slower switching speed, **group related problems together** so you can solve a batch of similar questions before moving to a new topic, minimizing the cognitive load required to reorient your brain.",
+    "MIXING": "To leverage your strong sequential memory, **interleave different problem types within a single session** rather than practicing one skill at a time, forcing your brain to actively retrieve and apply specific strategies in rapid succession."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 29 words",
+    "WHERE: contradicts 'Study in silence'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 33 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 35 words"
+   ],
+   "seconds": 10.14,
+   "error": null
+  },
+  {
+   "id": "test-050",
+   "person": "srm:sub-055",
+   "text": "**WHERE:** Since background sound significantly boosts your digit memory, create a dedicated study space with consistent ambient noise (like white noise, coffee shop chatter, or lo-fi beats) to leverage this advantage without distraction.\n\n**CHUNKS:** Given your slower switching speed, break your study sessions into short, focused blocks of 20\u201325 minutes with no breaks in between, ensuring you complete one complete chunk before moving to the next.\n\n**MIXING:** Stick to a strict single-subject schedule for each block to avoid the cognitive penalty of task switching, allowing your high reaction speed to work efficiently on one topic at a time.",
+   "tips": {
+    "WHERE": "Since background sound significantly boosts your digit memory, create a dedicated study space with consistent ambient noise (like white noise, coffee shop chatter, or lo-fi beats) to leverage this advantage without distraction.",
+    "CHUNKS": "Given your slower switching speed, break your study sessions into short, focused blocks of 20\u201325 minutes with no breaks in between, ensuring you complete one complete chunk before moving to the next.",
+    "MIXING": "Stick to a strict single-subject schedule for each block to avoid the cognitive penalty of task switching, allowing your high reaction speed to work efficiently on one topic at a time."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 32 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 32 words",
+    "MIXING: 31 words"
+   ],
+   "seconds": 9.78,
+   "error": null
+  },
+  {
+   "id": "test-051",
+   "person": "srm:sub-055",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory retention, create a dedicated, quiet study space and use noise-canceling headphones or white noise to eliminate auditory distractions entirely.\n\n**CHUNKS:** Break new material into small, manageable segments (e.g., 15\u201320 minutes) to prevent cognitive overload and ensure you can actively recall the information before moving to the next piece.\n\n**MIXING:** Dedicate specific time blocks to a single subject to minimize the \"switching penalty\" that slows you down by 2.6x, allowing your brain to maintain deep focus on one topic at a time.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory retention, create a dedicated, quiet study space and use noise-canceling headphones or white noise to eliminate auditory distractions entirely.",
+    "CHUNKS": "Break new material into small, manageable segments (e.g., 15\u201320 minutes) to prevent cognitive overload and ensure you can actively recall the information before moving to the next piece.",
+    "MIXING": "Dedicate specific time blocks to a single subject to minimize the \"switching penalty\" that slows you down by 2.6x, allowing your brain to maintain deep focus on one topic at a time."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 27 words",
+    "WHERE: contradicts 'Study in silence'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 28 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 32 words"
+   ],
+   "seconds": 9.56,
+   "error": null
+  },
+  {
+   "id": "test-052",
+   "person": "srm:sub-060",
+   "text": "**WHERE:** Play background music at a low volume that matches your current study session, as the data shows it significantly boosts your ability to recall digits in order.\n\n**CHUNKS:** Break new material into small, manageable segments rather than trying to learn large blocks of information at once.\n\n**MIXING:** Alternate between different subjects or topics during your practice sessions to train your brain to switch contexts efficiently.",
+   "tips": {
+    "WHERE": "Play background music at a low volume that matches your current study session, as the data shows it significantly boosts your ability to recall digits in order.",
+    "CHUNKS": "Break new material into small, manageable segments rather than trying to learn large blocks of information at once.",
+    "MIXING": "Alternate between different subjects or topics during your practice sessions to train your brain to switch contexts efficiently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 27 words"
+   ],
+   "seconds": 6.37,
+   "error": null
+  },
+  {
+   "id": "test-053",
+   "person": "srm:sub-060",
+   "text": "Here are the tailored study tips based on your specific cognitive profile:\n\n**WHERE: Study anywhere**\nSince your reaction speed is in the 5th percentile, minimizing the time your brain spends \"warming up\" or processing complex instructions is crucial. Choose a location with **minimal auditory complexity** (like a quiet library or a dedicated room) rather than a chaotic caf\u00e9, as your slower reaction time means you have less cognitive buffer to handle sudden distractions or background noise spikes.\n\n**CHUNKS: Chunk new material**\nGiven that you are 1.8x slower when switching tasks, avoid \"spray and pray\" learning methods. Instead, **group related concepts into tight, self-contained units** before attempting to move to the next one. This reduces the cognitive load of context-switching, allowing your slower processing speed to work efficiently within a single, focused block of time.\n\n**MIXING: Mix topics when practising**\nYour results show a distinct advantage in background sound (3 points higher digit memory), suggesting your brain may benefit from a non-linear, \"stream-of-consciousness\" flow. Rather than studying one topic to exhaustion, **interleave different subjects** (e.g., alternating between math and history) to keep your brain engaged and prevent the boredom that often slows down your reaction time, leveraging your ability to maintain focus amidst varied inputs.",
+   "tips": {
+    "WHERE": "Study anywhere.",
+    "CHUNKS": "Chunk new material.",
+    "MIXING": "Mix topics when practising."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "7 lines for 3 decisions",
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 2 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 3 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 4 words"
+   ],
+   "seconds": 19.34,
+   "error": null
+  },
+  {
+   "id": "test-054",
+   "person": "srm:sub-078",
+   "text": "**WHERE:** Create a dedicated, quiet study zone and use noise-canceling headphones or white noise to completely block out background distractions, as even subtle sounds significantly degrade your ability to retain sequential information.\n\n**CHUNKS:** Break your study sessions into short, focused intervals (e.g., 20\u201325 minutes) followed by brief breaks, since your brain struggles to process large volumes of information at once and needs time to consolidate each small piece.\n\n**MIXING:** Assign one specific subject to each study block and strictly avoid multitasking or switching topics, as your switching speed is exceptionally slow compared to your peers, meaning changing subjects will drastically reduce your overall efficiency.",
+   "tips": {
+    "WHERE": "Create a dedicated, quiet study zone and use noise-canceling headphones or white noise to completely block out background distractions, as even subtle sounds significantly degrade your ability to retain sequential information.",
+    "CHUNKS": "Break your study sessions into short, focused intervals (e.g., 20\u201325 minutes) followed by brief breaks, since your brain struggles to process large volumes of information at once and needs time to consolidate each small piece.",
+    "MIXING": "Assign one specific subject to each study block and strictly avoid multitasking or switching topics, as your switching speed is exceptionally slow compared to your peers, meaning changing subjects will drastically reduce your overall efficiency."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 31 words",
+    "WHERE: contradicts 'Study in silence'",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 35 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 35 words"
+   ],
+   "seconds": 9.67,
+   "error": null
+  },
+  {
+   "id": "test-055",
+   "person": "srm:sub-078",
+   "text": "**WHERE:** Since background noise significantly impaired your digit memory (dropping scores by 22 points), **eliminate all auditory distractions** and study in a completely quiet room to maximize your retention.\n\n**CHUNKS:** Given that you are in the 13th percentile for task switching and take nearly three times longer to switch contexts, **limit each study block to 20\u201325 minutes** to prevent cognitive overload before you lose your place.\n\n**MIXING:** Because your brain struggles to switch between different mental contexts, **dedicate one single subject per block** to avoid the \"switching cost\" that slows you down.\n\n**SLEEP:** With your reaction speed already at the 92nd percentile, **prioritize 7\u20138 hours of sleep tonight** to ensure your high-speed processing remains sharp and to aid memory consolidation.",
+   "tips": {
+    "WHERE": "Since background noise significantly impaired your digit memory (dropping scores by 22 points), **eliminate all auditory distractions** and study in a completely quiet room to maximize your retention.",
+    "CHUNKS": "Given that you are in the 13th percentile for task switching and take nearly three times longer to switch contexts, **limit each study block to 20\u201325 minutes** to prevent cognitive overload before you lose your place.",
+    "MIXING": "Because your brain struggles to switch between different mental contexts, **dedicate one single subject per block** to avoid the \"switching cost\" that slows you down.",
+    "SLEEP": "With your reaction speed already at the 92nd percentile, **prioritize 7\u20138 hours of sleep tonight** to ensure your high-speed processing remains sharp and to aid memory consolidation."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": true,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 28 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 36 words",
+    "MIXING: 25 words",
+    "SLEEP: fails the app's safety check",
+    "SLEEP: 27 words"
+   ],
+   "seconds": 12.37,
+   "error": null
+  },
+  {
+   "id": "test-056",
+   "person": "srm:sub-087",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory retention, create a dedicated, quiet study space and strictly avoid multitasking in noisy environments to protect your working memory.\n\n**CHUNKS:** Break complex problems into smaller, manageable sub-tasks rather than attempting to process the entire problem at once, which compensates for your slower task-switching speed by reducing cognitive load.\n\n**MIXING:** Schedule your learning sessions in distinct blocks followed by mixed review periods to leverage your strong reaction speed while reinforcing neural pathways through varied practice.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory retention, create a dedicated, quiet study space and strictly avoid multitasking in noisy environments to protect your working memory.",
+    "CHUNKS": "Break complex problems into smaller, manageable sub-tasks rather than attempting to process the entire problem at once, which compensates for your slower task-switching speed by reducing cognitive load.",
+    "MIXING": "Schedule your learning sessions in distinct blocks followed by mixed review periods to leverage your strong reaction speed while reinforcing neural pathways through varied practice."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 27 words",
+    "CHUNKS: 28 words",
+    "MIXING: 25 words"
+   ],
+   "seconds": 7.75,
+   "error": null
+  },
+  {
+   "id": "test-057",
+   "person": "srm:sub-087",
+   "text": "**WHERE:** Since your performance improves significantly with background sound, create a dedicated study environment with consistent ambient noise (like white noise or soft music) rather than studying in total silence.\n\n**CHUNKS:** Given your tendency to be slower when switching tasks, structure your study sessions into single, focused problems rather than juggling multiple questions at once.\n\n**MIXING:** Organize your review schedule by learning new material in distinct blocks, then mixing those specific blocks together for review to reinforce retention without triggering task-switching penalties.",
+   "tips": {
+    "WHERE": "Since your performance improves significantly with background sound, create a dedicated study environment with consistent ambient noise (like white noise or soft music) rather than studying in total silence.",
+    "CHUNKS": "Given your tendency to be slower when switching tasks, structure your study sessions into single, focused problems rather than juggling multiple questions at once.",
+    "MIXING": "Organize your review schedule by learning new material in distinct blocks, then mixing those specific blocks together for review to reinforce retention without triggering task-switching penalties."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 29 words",
+    "MIXING: 26 words"
+   ],
+   "seconds": 7.64,
+   "error": null
+  },
+  {
+   "id": "test-058",
+   "person": "srm:sub-090",
+   "text": "Based on your profile, here is a tailored tip for each of your plan decisions:\n\n**WHERE: Study anywhere**\nSince background sound does not negatively impact your digit memory, leverage this by studying in your most comfortable environment (e.g., a noisy caf\u00e9 or a quiet room) and use **noise-canceling headphones** only when you need to focus on complex, new information, rather than trying to eliminate all ambient noise.\n\n**CHUNKS: Learn in small chunks**\nGiven your strong task-switching ability (94th percentile), break your study sessions into short, high-intensity bursts (e.g., 20\u201325 minutes) followed by brief breaks. This prevents cognitive fatigue while allowing you to fully utilize your ability to rapidly shift your focus between different learning segments.\n\n**MIXING: Mix topics when practising**\nBecause you are naturally 1.3x slower when switching tasks but perform exceptionally well at it, use **interleaved practice** (mixing topics) rather than blocked practice. This strategy forces your brain to engage your high-level switching ability, which will strengthen your retrieval speed and make the \"slower\" switching cost less noticeable over time.",
+   "tips": {
+    "WHERE": "Study anywhere.",
+    "CHUNKS": "Learn in small chunks.",
+    "MIXING": "Mix topics when practising."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "7 lines for 3 decisions",
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 2 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 4 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 4 words"
+   ],
+   "seconds": 17.75,
+   "error": null
+  },
+  {
+   "id": "test-059",
+   "person": "srm:sub-090",
+   "text": "**WHERE:** Since background noise significantly degrades your digit memory (dropping it by 28 points), strictly eliminate auditory distractions by studying in a soundproofed room or using high-quality noise-canceling headphones to create a silent bubble.\n\n**CHUNKS:** Given your reaction speed is in the 31st percentile, break complex study sessions into small, focused 15\u201320 minute blocks to prevent cognitive overload and allow your brain to reset between tasks.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your digit memory (dropping it by 28 points), strictly eliminate auditory distractions by studying in a soundproofed room or using high-quality noise-canceling headphones to create a silent bubble.",
+    "CHUNKS": "Given your reaction speed is in the 31st percentile, break complex study sessions into small, focused 15\u201320 minute blocks to prevent cognitive overload and allow your brain to reset between tasks."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 33 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 31 words"
+   ],
+   "seconds": 7.24,
+   "error": null
+  },
+  {
+   "id": "test-060",
+   "person": "srm:sub-092",
+   "text": "**WHERE:** Since background noise significantly degrades your ability to retain sequential data, create a dedicated, quiet study space or use noise-canceling headphones to block out distractions before you begin.\n\n**CHUNKS:** Break your study sessions into short, focused intervals (e.g., 25 minutes of work followed by a 5-minute break) to prevent cognitive overload and maintain high retention rates.\n\n**MIXING:** Instead of reviewing topics in a rigid sequence, randomly shuffle your practice questions between different subjects to strengthen your brain's ability to switch contexts quickly and improve long-term retention.",
+   "tips": {
+    "WHERE": "Since background noise significantly degrades your ability to retain sequential data, create a dedicated, quiet study space or use noise-canceling headphones to block out distractions before you begin.",
+    "CHUNKS": "Break your study sessions into short, focused intervals (e.g., 25 minutes of work followed by a 5-minute break) to prevent cognitive overload and maintain high retention rates.",
+    "MIXING": "Instead of reviewing topics in a rigid sequence, randomly shuffle your practice questions between different subjects to strengthen your brain's ability to switch contexts quickly and improve long-term retention."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": true
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 28 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 27 words",
+    "MIXING: 29 words"
+   ],
+   "seconds": 8.7,
+   "error": null
+  },
+  {
+   "id": "test-061",
+   "person": "srm:sub-092",
+   "text": "**WHERE:** Since background sound significantly degrades your digit memory retention, study in **quiet environments** or use noise-canceling headphones to block out auditory distractions, as your brain is currently more vulnerable to interference from ambient noise.\n\n**CHUNKS:** Given your slower switching speed (1.7x), break new material into **small, focused segments** (e.g., 15\u201320 minutes) to minimize the cognitive load required to transition between different concepts, allowing your brain to fully consolidate each chunk before moving on.\n\n**MIXING:** Leverage your strong switching ability (73rd percentile) by **interleaving different topics** during practice sessions rather than practicing one subject in isolation, which will strengthen your neural pathways for rapid task switching and improve long-term retention.",
+   "tips": {
+    "WHERE": "Since background sound significantly degrades your digit memory retention, study in **quiet environments** or use noise-canceling headphones to block out auditory distractions, as your brain is currently more vulnerable to interference from ambient noise.",
+    "CHUNKS": "Given your slower switching speed (1.7x), break new material into **small, focused segments** (e.g., 15\u201320 minutes) to minimize the cognitive load required to transition between different concepts, allowing your brain to fully consolidate each chunk before moving on.",
+    "MIXING": "Leverage your strong switching ability (73rd percentile) by **interleaving different topics** during practice sessions rather than practicing one subject in isolation, which will strengthen your neural pathways for rapid task switching and improve long-term retention."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 34 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 38 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 35 words"
+   ],
+   "seconds": 11.74,
+   "error": null
+  },
+  {
+   "id": "test-062",
+   "person": "srm:sub-095",
+   "text": "**WHERE:** Since your performance improves significantly with auditory distraction, study in a room with low-level background noise (like white noise, coffee shop ambience, or soft music) rather than in complete silence to leverage your natural cognitive advantage.\n\n**CHUNKS:** Break your study sessions into short, focused intervals (e.g., 20\u201325 minutes) followed by brief breaks, as your data suggests you process information more effectively in small, manageable units rather than long, continuous blocks.\n\n**MIXING:** Instead of reviewing material in a fixed sequence, alternate between different topics or types of exercises within a single session to combat your slower task-switching speed by keeping your brain engaged with varied patterns rather than repetitive drills.",
+   "tips": {
+    "WHERE": "Since your performance improves significantly with auditory distraction, study in a room with low-level background noise (like white noise, coffee shop ambience, or soft music) rather than in complete silence to leverage your natural cognitive advantage.",
+    "CHUNKS": "Break your study sessions into short, focused intervals (e.g., 20\u201325 minutes) followed by brief breaks, as your data suggests you process information more effectively in small, manageable units rather than long, continuous blocks.",
+    "MIXING": "Instead of reviewing material in a fixed sequence, alternate between different topics or types of exercises within a single session to combat your slower task-switching speed by keeping your brain engaged with varied patterns rather than repetitive drills."
+   },
+   "app_ok": {
+    "WHERE": false,
+    "CHUNKS": false,
+    "MIXING": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: fails the app's safety check",
+    "WHERE: 36 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 33 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 38 words"
+   ],
+   "seconds": 10.75,
+   "error": null
+  },
+  {
+   "id": "test-063",
+   "person": "srm:sub-095",
+   "text": "**WHERE:** Since background noise does not affect your digit memory, choose a quiet, distraction-free corner of your home or a library to maximize focus without needing to isolate yourself.\n\n**CHUNKS:** Break your study sessions into 20\u201325 minute intervals followed by a 5-minute break to prevent cognitive fatigue, as your slower task-switching speed means constant context changes will drain your mental energy faster.\n\n**MIXING:** Stick to one subject per block to avoid the \"switching penalty\" (being 2.8x slower when changing tasks), allowing your brain to fully consolidate the specific neural pathways for that single topic before moving on.\n\n**SLEEP:** Prioritize getting 7\u20138 hours of sleep tonight, as your current deficit is likely impairing your reaction speed (23rd percentile) and memory consolidation, making today's study less effective.",
+   "tips": {
+    "WHERE": "Since background noise does not affect your digit memory, choose a quiet, distraction-free corner of your home or a library to maximize focus without needing to isolate yourself.",
+    "CHUNKS": "Break your study sessions into 20\u201325 minute intervals followed by a 5-minute break to prevent cognitive fatigue, as your slower task-switching speed means constant context changes will drain your mental energy faster.",
+    "MIXING": "Stick to one subject per block to avoid the \"switching penalty\" (being 2.8x slower when changing tasks), allowing your brain to fully consolidate the specific neural pathways for that single topic before moving on.",
+    "SLEEP": "Prioritize getting 7\u20138 hours of sleep tonight, as your current deficit is likely impairing your reaction speed (23rd percentile) and memory consolidation, making today's study less effective."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": false,
+    "MIXING": false,
+    "SLEEP": false
+   },
+   "strict_problems": [
+    "markdown",
+    "WHERE: 28 words",
+    "CHUNKS: fails the app's safety check",
+    "CHUNKS: 32 words",
+    "MIXING: fails the app's safety check",
+    "MIXING: 34 words",
+    "SLEEP: fails the app's safety check",
+    "SLEEP: 27 words"
+   ],
+   "seconds": 13.09,
+   "error": null
+  }
+ ]
+}

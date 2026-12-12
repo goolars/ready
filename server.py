@@ -4,7 +4,9 @@ Run:  uvicorn server:app --port 8000
 The plan's decisions come from fixed rules on the test results (auditable). The tips are written by a model:
   adaption  -> Adaption Responses API (needs ADAPTION_API_KEY; model from ADAPTION_MODEL)
   openai    -> any OpenAI-compatible server, e.g. our fine-tuned Qwen3.5-4B served by
-               Ollama / LM Studio / vLLM / mlx (OPENAI_BASE_URL, OPENAI_MODEL)
+               Ollama / LM Studio / vLLM / mlx (OPENAI_BASE_URL, OPENAI_MODEL, OPENAI_LABEL,
+               OPENAI_PROMPT=card for a model trained on the card alone);
+               if it is down or slow and ADAPTION_API_KEY is set, the Adaption model writes the tips instead
   template  -> built-in tips (always works, used per line as fallback)
 """
 import json, math, os, re, tempfile
@@ -222,18 +224,28 @@ def parse_tips(text, keys):
 
 def llm_tips(card):
     backend = os.getenv("PROFILE_BACKEND", "adaption" if os.getenv("ADAPTION_API_KEY") else "template")
+    if backend == "openai":
+        import httpx
+        model = os.getenv("OPENAI_MODEL", "ready-qwen3.5-4b")
+        # OPENAI_PROMPT=card sends the card alone, for a model fine-tuned to know the rules (v2 and later)
+        rules = [] if os.getenv("OPENAI_PROMPT") == "card" else [{"role": "system", "content": BLUEPRINT}]
+        try:
+            # a short timeout leaves time for the hosted fallback below before the plan gives up on models
+            r = httpx.post(os.getenv("OPENAI_BASE_URL", "http://localhost:11434/v1") + "/chat/completions",
+                           timeout=float(os.getenv("OPENAI_TIMEOUT_S", "18")),
+                           json={"model": model, "temperature": 0.3, "max_tokens": 400,
+                                 "messages": rules + [{"role": "user", "content": card}]})
+            r.raise_for_status()
+            return r.json()["choices"][0]["message"]["content"], os.getenv("OPENAI_LABEL", model)
+        except Exception:
+            if not os.getenv("ADAPTION_API_KEY"):
+                raise
+            backend = "adaption"  # local model down or busy: the hosted model writes this plan's tips
     if backend == "adaption":
         from adaption import Adaption
         model = os.getenv("ADAPTION_MODEL", "gemma-4-31b-it")
         r = Adaption().responses.create(model=model, instructions=BLUEPRINT, input=card, max_output_tokens=1500, temperature=0.3)
         return r.output_text, f"{model} via Adaption"
-    if backend == "openai":
-        import httpx
-        model = os.getenv("OPENAI_MODEL", "ready-qwen3.5-4b")
-        r = httpx.post(os.getenv("OPENAI_BASE_URL", "http://localhost:11434/v1") + "/chat/completions", timeout=120,
-                       json={"model": model, "temperature": 0.3,
-                             "messages": [{"role": "system", "content": BLUEPRINT}, {"role": "user", "content": card}]})
-        return r.json()["choices"][0]["message"]["content"], model
     return None, None
 
 

@@ -1,0 +1,966 @@
+[
+ {
+  "person": "lemon:sub-032327",
+  "card": "Student, age 25-30.\n\nResults:\n- Memory for digits in order: 86% in silence, 79% with background sound (7 points lower with sound)\n- Switching between tasks: 83rd percentile for age (1.5x slower when switching)\n- Reaction speed: 67th percentile for age\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Take on whole problems\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-000"
+ },
+ {
+  "person": "lemon:sub-032327",
+  "card": "Student, age 25-30.\n\nResults:\n- Memory for digits in order: 86% in silence, 79% with background sound (7 points lower with sound)\n- Switching between tasks: 55th percentile for age (2.0x slower when switching)\n- Reaction speed: 53rd percentile for age\n- Resting EEG alpha rhythm: 10.9 Hz, 79th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-001"
+ },
+ {
+  "person": "lemon:sub-032415",
+  "card": "Student, age 60-65.\n\nResults:\n- Memory for digits in order: 96% in silence, 43% with background sound (53 points lower with sound)\n- Switching between tasks: 46th percentile for age (2.3x slower when switching)\n- Reaction speed: 57th percentile for age\n- Resting EEG alpha rhythm: 9.2 Hz, 31st percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-002"
+ },
+ {
+  "person": "lemon:sub-032415",
+  "card": "Student, age 60-65.\n\nResults:\n- Memory for digits in order: 96% in silence, 71% with background sound (25 points lower with sound)\n- Switching between tasks: 59th percentile for age (2.1x slower when switching)\n- Reaction speed: 66th percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-003"
+ },
+ {
+  "person": "lemon:sub-032336",
+  "card": "Student, age 65-70.\n\nResults:\n- Memory for digits in order: 57% in silence, 57% with background sound (no difference)\n- Switching between tasks: 19th percentile for age (2.9x slower when switching)\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Learn in small chunks\n- MIXING: One subject per block\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "One subject per block",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-004"
+ },
+ {
+  "person": "lemon:sub-032336",
+  "card": "Student, age 65-70.\n\nResults:\n- Memory for digits in order: 68% in silence, 54% with background sound (14 points lower with sound)\n- Switching between tasks: 38th percentile for age (2.4x slower when switching)\n- Resting EEG alpha rhythm: 10.0 Hz, 64th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-005"
+ },
+ {
+  "person": "lemon:sub-032342",
+  "card": "Student, age 60-65.\n\nResults:\n- Memory for digits in order: 68% in silence, 43% with background sound (25 points lower with sound)\n- Switching between tasks: 48th percentile for age (2.2x slower when switching)\n- Reaction speed: 63rd percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-006"
+ },
+ {
+  "person": "lemon:sub-032342",
+  "card": "Student, age 60-65.\n\nResults:\n- Memory for digits in order: 71% in silence, 61% with background sound (10 points lower with sound)\n- Switching between tasks: 94th percentile for age (1.4x slower when switching)\n- Reaction speed: 70th percentile for age\n- Resting EEG alpha rhythm: 9.4 Hz, 34th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-007"
+ },
+ {
+  "person": "lemon:sub-032358",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 71% in silence, 50% with background sound (21 points lower with sound)\n- Switching between tasks: 71st percentile for age (1.7x slower when switching)\n- Reaction speed: 51st percentile for age\n- Resting EEG alpha rhythm: 11.1 Hz, 86th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-008"
+ },
+ {
+  "person": "lemon:sub-032358",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 86% in silence, 100% with background sound (14 points higher with sound)\n- Switching between tasks: 57th percentile for age (1.9x slower when switching)\n- Reaction speed: 20th percentile for age\n\nPlan decisions:\n- WHERE: Add background sound\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Add background sound",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-009"
+ },
+ {
+  "person": "lemon:sub-032447",
+  "card": "Student, age 60-65.\n\nResults:\n- Memory for digits in order: 86% in silence, 86% with background sound (no difference)\n- Switching between tasks: 75th percentile for age (1.8x slower when switching)\n- Reaction speed: 57th percentile for age\n- Resting EEG alpha rhythm: 8.7 Hz, 16th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Take on whole problems\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-010"
+ },
+ {
+  "person": "lemon:sub-032447",
+  "card": "Student, age 60-65.\n\nResults:\n- Memory for digits in order: 79% in silence, 57% with background sound (22 points lower with sound)\n- Switching between tasks: 67th percentile for age (1.9x slower when switching)\n- Reaction speed: 33rd percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-011"
+ },
+ {
+  "person": "lemon:sub-032478",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 93% in silence, 82% with background sound (11 points lower with sound)\n- Switching between tasks: 15th percentile for age (2.7x slower when switching)\n- Reaction speed: 35th percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-012"
+ },
+ {
+  "person": "lemon:sub-032478",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 93% in silence, 93% with background sound (no difference)\n- Switching between tasks: 2nd percentile for age (3.7x slower when switching)\n- Reaction speed: 87th percentile for age\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Take on whole problems\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-013"
+ },
+ {
+  "person": "lemon:sub-032476",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 93% in silence, 75% with background sound (18 points lower with sound)\n- Reaction speed: 17th percentile for age\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-014"
+ },
+ {
+  "person": "lemon:sub-032476",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 79% in silence, 100% with background sound (21 points higher with sound)\n- Switching between tasks: 83rd percentile for age (1.5x slower when switching)\n- Reaction speed: 30th percentile for age\n\nPlan decisions:\n- WHERE: Add background sound\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Add background sound",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-015"
+ },
+ {
+  "person": "lemon:sub-032468",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 46% in silence, 36% with background sound (10 points lower with sound)\n- Reaction speed: 7th percentile for age\n- Resting EEG alpha rhythm: 10.3 Hz, 60th percentile for age (tracks age, not ability)\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Learn in small chunks\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Learn in small chunks",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-016"
+ },
+ {
+  "person": "lemon:sub-032468",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 46% in silence, 21% with background sound (25 points lower with sound)\n- Switching between tasks: 95th percentile for age (1.2x slower when switching)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Learn in small chunks\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-017"
+ },
+ {
+  "person": "lemon:sub-032497",
+  "card": "Student, age 60-65.\n\nResults:\n- Memory for digits in order: 89% in silence, 54% with background sound (35 points lower with sound)\n- Switching between tasks: 70th percentile for age (1.9x slower when switching)\n- Reaction speed: 35th percentile for age\n- Resting EEG alpha rhythm: 10.2 Hz, 74th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-018"
+ },
+ {
+  "person": "lemon:sub-032497",
+  "card": "Student, age 60-65.\n\nResults:\n- Memory for digits in order: 82% in silence, 82% with background sound (no difference)\n- Switching between tasks: 56th percentile for age (2.1x slower when switching)\n- Reaction speed: 60th percentile for age\n- Resting EEG alpha rhythm: 10.2 Hz, 74th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-019"
+ },
+ {
+  "person": "lemon:sub-032496",
+  "card": "Student, age 60-65.\n\nResults:\n- Switching between tasks: 65th percentile for age (2.0x slower when switching)\n- Reaction speed: 67th percentile for age\n- Slept under 6 hours last night\n\nPlan decisions:\n- MIXING: Mix topics when practising\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "MIXING": "Mix topics when practising",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-020"
+ },
+ {
+  "person": "lemon:sub-032496",
+  "card": "Student, age 60-65.\n\nResults:\n- Memory for digits in order: 86% in silence, 79% with background sound (7 points lower with sound)\n- Switching between tasks: 47th percentile for age (2.3x slower when switching)\n- Reaction speed: 50th percentile for age\n- Resting EEG alpha rhythm: 8.4 Hz, 9th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-021"
+ },
+ {
+  "person": "lemon:sub-032493",
+  "card": "Student, age 65-70.\n\nResults:\n- Memory for digits in order: 96% in silence, 82% with background sound (14 points lower with sound)\n- Switching between tasks: 53rd percentile for age (2.2x slower when switching)\n- Reaction speed: 48th percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-022"
+ },
+ {
+  "person": "lemon:sub-032493",
+  "card": "Student, age 65-70.\n\nResults:\n- Memory for digits in order: 82% in silence, 68% with background sound (14 points lower with sound)\n- Switching between tasks: 39th percentile for age (2.4x slower when switching)\n- Resting EEG alpha rhythm: 9.4 Hz, 46th percentile for age (tracks age, not ability)\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-023"
+ },
+ {
+  "person": "lemon:sub-032516",
+  "card": "Student, age 25-30.\n\nResults:\n- Memory for digits in order: 46% in silence, 36% with background sound (10 points lower with sound)\n- Switching between tasks: 17th percentile for age (2.7x slower when switching)\n- Reaction speed: 78th percentile for age\n- Resting EEG alpha rhythm: 9.8 Hz, 38th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Learn in small chunks\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-024"
+ },
+ {
+  "person": "lemon:sub-032516",
+  "card": "Student, age 25-30.\n\nResults:\n- Memory for digits in order: 57% in silence, 29% with background sound (28 points lower with sound)\n- Switching between tasks: 20th percentile for age (2.6x slower when switching)\n- Reaction speed: 77th percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Learn in small chunks\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-025"
+ },
+ {
+  "person": "lemon:sub-032440",
+  "card": "Student, age 25-30.\n\nResults:\n- Memory for digits in order: 82% in silence, 61% with background sound (21 points lower with sound)\n- Switching between tasks: 47th percentile for age (2.1x slower when switching)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-026"
+ },
+ {
+  "person": "lemon:sub-032440",
+  "card": "Student, age 25-30.\n\nResults:\n- Memory for digits in order: 100% in silence, 100% with background sound (no difference)\n- Switching between tasks: 50th percentile for age (2.0x slower when switching)\n- Reaction speed: 69th percentile for age\n- Resting EEG alpha rhythm: 10.1 Hz, 51st percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-027"
+ },
+ {
+  "person": "srm:sub-005",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 93% in silence, 57% with background sound (36 points lower with sound)\n- Switching between tasks: 66th percentile for age (1.8x slower when switching)\n- Reaction speed: 48th percentile for age\n- Resting EEG alpha rhythm: 10.9 Hz, 81st percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-028"
+ },
+ {
+  "person": "srm:sub-005",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 100% in silence, 100% with background sound (no difference)\n- Switching between tasks: 88th percentile for age (1.5x slower when switching)\n- Resting EEG alpha rhythm: 10.9 Hz, 81st percentile for age (tracks age, not ability)\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Take on whole problems\n- MIXING: Mix topics when practising\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Mix topics when practising",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-029"
+ },
+ {
+  "person": "srm:sub-011",
+  "card": "Student, age 45-50.\n\nResults:\n- Memory for digits in order: 75% in silence, 71% with background sound (4 points lower with sound)\n- Switching between tasks: 59th percentile for age (2.0x slower when switching)\n- Reaction speed: 82nd percentile for age\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: Learn in blocks, review mixed\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Learn in blocks, review mixed",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-030"
+ },
+ {
+  "person": "srm:sub-011",
+  "card": "Student, age 45-50.\n\nResults:\n- Switching between tasks: 67th percentile for age (1.9x slower when switching)\n- Reaction speed: 83rd percentile for age\n\nPlan decisions:\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "MIXING"
+  ],
+  "decisions": {
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-031"
+ },
+ {
+  "person": "srm:sub-012",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 89% in silence, 93% with background sound (4 points higher with sound)\n- Switching between tasks: 3rd percentile for age (3.5x slower when switching)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Take on whole problems\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-032"
+ },
+ {
+  "person": "srm:sub-012",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 75% in silence, 71% with background sound (4 points lower with sound)\n- Switching between tasks: 1st percentile for age (4.1x slower when switching)\n- Reaction speed: 91st percentile for age\n- Resting EEG alpha rhythm: 10.2 Hz, 58th percentile for age (tracks age, not ability)\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-033"
+ },
+ {
+  "person": "srm:sub-016",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 71% in silence, 64% with background sound (7 points lower with sound)\n- Switching between tasks: 27th percentile for age (2.5x slower when switching)\n- Reaction speed: 65th percentile for age\n- Resting EEG alpha rhythm: 8.3 Hz, 3rd percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-034"
+ },
+ {
+  "person": "srm:sub-016",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 71% in silence, 46% with background sound (25 points lower with sound)\n- Switching between tasks: 5th percentile for age (3.4x slower when switching)\n- Reaction speed: 90th percentile for age\n- Resting EEG alpha rhythm: 8.3 Hz, 3rd percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-035"
+ },
+ {
+  "person": "srm:sub-018",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 75% in silence, 82% with background sound (7 points higher with sound)\n- Switching between tasks: 24th percentile for age (2.5x slower when switching)\n- Reaction speed: 81st percentile for age\n- Resting EEG alpha rhythm: 9.9 Hz, 33rd percentile for age (tracks age, not ability)\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-036"
+ },
+ {
+  "person": "srm:sub-018",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 64% in silence, 54% with background sound (10 points lower with sound)\n- Switching between tasks: 83rd percentile for age (1.5x slower when switching)\n- Reaction speed: 81st percentile for age\n- Resting EEG alpha rhythm: 9.9 Hz, 33rd percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Learn in small chunks\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-037"
+ },
+ {
+  "person": "srm:sub-021",
+  "card": "Student, age 55-60.\n\nResults:\n- Memory for digits in order: 68% in silence, 64% with background sound (4 points lower with sound)\n- Switching between tasks: 69th percentile for age (1.9x slower when switching)\n- Reaction speed: 94th percentile for age\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-038"
+ },
+ {
+  "person": "srm:sub-021",
+  "card": "Student, age 55-60.\n\nResults:\n- Memory for digits in order: 61% in silence, 61% with background sound (no difference)\n- Switching between tasks: 46th percentile for age (2.2x slower when switching)\n- Reaction speed: 94th percentile for age\n- Resting EEG alpha rhythm: 9.8 Hz, 48th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Learn in small chunks\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-039"
+ },
+ {
+  "person": "srm:sub-025",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 79% in silence, 46% with background sound (33 points lower with sound)\n- Switching between tasks: 19th percentile for age (2.6x slower when switching)\n- Reaction speed: 42nd percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-040"
+ },
+ {
+  "person": "srm:sub-025",
+  "card": "Student, age 20-25.\n\nResults:\n- Switching between tasks: 26th percentile for age (2.5x slower when switching)\n- Reaction speed: 59th percentile for age\n- Resting EEG alpha rhythm: 9.7 Hz, 34th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "MIXING"
+  ],
+  "decisions": {
+   "MIXING": "One subject per block"
+  },
+  "id": "test-041"
+ },
+ {
+  "person": "srm:sub-034",
+  "card": "Student, age 25-30.\n\nResults:\n- Memory for digits in order: 86% in silence, 100% with background sound (14 points higher with sound)\n- Switching between tasks: 47th percentile for age (2.1x slower when switching)\n- Reaction speed: 26th percentile for age\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Add background sound\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Add background sound",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-042"
+ },
+ {
+  "person": "srm:sub-034",
+  "card": "Student, age 25-30.\n\nResults:\n- Memory for digits in order: 89% in silence, 75% with background sound (14 points lower with sound)\n- Switching between tasks: 67th percentile for age (1.8x slower when switching)\n- Reaction speed: 72nd percentile for age\n- Resting EEG alpha rhythm: 9.4 Hz, 19th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-043"
+ },
+ {
+  "person": "srm:sub-035",
+  "card": "Student, age 15-20.\n\nResults:\n- Memory for digits in order: 75% in silence, 71% with background sound (4 points lower with sound)\n- Switching between tasks: 80th percentile for age (1.5x slower when switching)\n- Reaction speed: 77th percentile for age\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-044"
+ },
+ {
+  "person": "srm:sub-035",
+  "card": "Student, age 15-20.\n\nResults:\n- Switching between tasks: 64th percentile for age (1.8x slower when switching)\n- Reaction speed: 80th percentile for age\n\nPlan decisions:\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "MIXING"
+  ],
+  "decisions": {
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-045"
+ },
+ {
+  "person": "srm:sub-047",
+  "card": "Student, age 35-40.\n\nResults:\n- Memory for digits in order: 75% in silence, 79% with background sound (4 points higher with sound)\n- Reaction speed: 94th percentile for age\n- Resting EEG alpha rhythm: 8.4 Hz, 5th percentile for age (tracks age, not ability)\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-046"
+ },
+ {
+  "person": "srm:sub-047",
+  "card": "Student, age 35-40.\n\nResults:\n- Memory for digits in order: 75% in silence, 68% with background sound (7 points lower with sound)\n- Switching between tasks: 16th percentile for age (2.8x slower when switching)\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-047"
+ },
+ {
+  "person": "srm:sub-049",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 71% in silence, 93% with background sound (22 points higher with sound)\n- Switching between tasks: 60th percentile for age (1.9x slower when switching)\n- Reaction speed: 64th percentile for age\n- Resting EEG alpha rhythm: 9.3 Hz, 21st percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Add background sound\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Add background sound",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-048"
+ },
+ {
+  "person": "srm:sub-049",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 89% in silence, 68% with background sound (21 points lower with sound)\n- Switching between tasks: 62nd percentile for age (1.9x slower when switching)\n- Resting EEG alpha rhythm: 9.3 Hz, 21st percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-049"
+ },
+ {
+  "person": "srm:sub-055",
+  "card": "Student, age 35-40.\n\nResults:\n- Memory for digits in order: 71% in silence, 93% with background sound (22 points higher with sound)\n- Switching between tasks: 25th percentile for age (2.5x slower when switching)\n- Reaction speed: 80th percentile for age\n\nPlan decisions:\n- WHERE: Add background sound\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Add background sound",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-050"
+ },
+ {
+  "person": "srm:sub-055",
+  "card": "Student, age 35-40.\n\nResults:\n- Memory for digits in order: 79% in silence, 68% with background sound (11 points lower with sound)\n- Switching between tasks: 24th percentile for age (2.6x slower when switching)\n- Reaction speed: 63rd percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-051"
+ },
+ {
+  "person": "srm:sub-060",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 71% in silence, 82% with background sound (11 points higher with sound)\n- Switching between tasks: 61st percentile for age (1.8x slower when switching)\n\nPlan decisions:\n- WHERE: Add background sound\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Add background sound",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-052"
+ },
+ {
+  "person": "srm:sub-060",
+  "card": "Student, age 20-25.\n\nResults:\n- Memory for digits in order: 68% in silence, 71% with background sound (3 points higher with sound)\n- Switching between tasks: 67th percentile for age (1.8x slower when switching)\n- Reaction speed: 5th percentile for age\n- Resting EEG alpha rhythm: 10.1 Hz, 42nd percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-053"
+ },
+ {
+  "person": "srm:sub-078",
+  "card": "Student, age 15-20.\n\nResults:\n- Memory for digits in order: 64% in silence, 39% with background sound (25 points lower with sound)\n- Switching between tasks: 6th percentile for age (3.2x slower when switching)\n- Reaction speed: 89th percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Learn in small chunks\n- MIXING: One subject per block\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "One subject per block"
+  },
+  "id": "test-054"
+ },
+ {
+  "person": "srm:sub-078",
+  "card": "Student, age 15-20.\n\nResults:\n- Memory for digits in order: 61% in silence, 39% with background sound (22 points lower with sound)\n- Switching between tasks: 13th percentile for age (2.8x slower when switching)\n- Reaction speed: 92nd percentile for age\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Learn in small chunks\n- MIXING: One subject per block\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "One subject per block",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-055"
+ },
+ {
+  "person": "srm:sub-087",
+  "card": "Student, age 50-55.\n\nResults:\n- Memory for digits in order: 86% in silence, 71% with background sound (15 points lower with sound)\n- Switching between tasks: 41st percentile for age (2.3x slower when switching)\n- Reaction speed: 73rd percentile for age\n- Resting EEG alpha rhythm: 10.0 Hz, 64th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-056"
+ },
+ {
+  "person": "srm:sub-087",
+  "card": "Student, age 50-55.\n\nResults:\n- Memory for digits in order: 86% in silence, 100% with background sound (14 points higher with sound)\n- Switching between tasks: 48th percentile for age (2.2x slower when switching)\n- Reaction speed: 70th percentile for age\n\nPlan decisions:\n- WHERE: Add background sound\n- CHUNKS: Take on whole problems\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Add background sound",
+   "CHUNKS": "Take on whole problems",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-057"
+ },
+ {
+  "person": "srm:sub-090",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 64% in silence, 64% with background sound (no difference)\n- Switching between tasks: 94th percentile for age (1.3x slower when switching)\n- Reaction speed: 50th percentile for age\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Learn in small chunks\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-058"
+ },
+ {
+  "person": "srm:sub-090",
+  "card": "Student, age 30-35.\n\nResults:\n- Memory for digits in order: 71% in silence, 43% with background sound (28 points lower with sound)\n- Reaction speed: 31st percentile for age\n- Resting EEG alpha rhythm: 10.0 Hz, 41st percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material"
+  },
+  "id": "test-059"
+ },
+ {
+  "person": "srm:sub-092",
+  "card": "Student, age 15-20.\n\nResults:\n- Memory for digits in order: 75% in silence, 61% with background sound (14 points lower with sound)\n- Switching between tasks: 59th percentile for age (1.9x slower when switching)\n- Reaction speed: 33rd percentile for age\n\nPlan decisions:\n- WHERE: Study in silence\n- CHUNKS: Chunk new material\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study in silence",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-060"
+ },
+ {
+  "person": "srm:sub-092",
+  "card": "Student, age 15-20.\n\nResults:\n- Memory for digits in order: 79% in silence, 71% with background sound (8 points lower with sound)\n- Switching between tasks: 73rd percentile for age (1.7x slower when switching)\n- Reaction speed: 53rd percentile for age\n- Resting EEG alpha rhythm: 10.4 Hz, 59th percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Chunk new material\n- MIXING: Mix topics when practising\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Chunk new material",
+   "MIXING": "Mix topics when practising"
+  },
+  "id": "test-061"
+ },
+ {
+  "person": "srm:sub-095",
+  "card": "Student, age 50-55.\n\nResults:\n- Memory for digits in order: 61% in silence, 71% with background sound (10 points higher with sound)\n- Switching between tasks: 58th percentile for age (2.0x slower when switching)\n- Reaction speed: 38th percentile for age\n- Resting EEG alpha rhythm: 10.4 Hz, 72nd percentile for age (tracks age, not ability)\n\nPlan decisions:\n- WHERE: Add background sound\n- CHUNKS: Learn in small chunks\n- MIXING: Learn in blocks, review mixed\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING"
+  ],
+  "decisions": {
+   "WHERE": "Add background sound",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "Learn in blocks, review mixed"
+  },
+  "id": "test-062"
+ },
+ {
+  "person": "srm:sub-095",
+  "card": "Student, age 50-55.\n\nResults:\n- Memory for digits in order: 57% in silence, 57% with background sound (no difference)\n- Switching between tasks: 16th percentile for age (2.8x slower when switching)\n- Reaction speed: 23rd percentile for age\n- Slept under 6 hours last night\n\nPlan decisions:\n- WHERE: Study anywhere\n- CHUNKS: Learn in small chunks\n- MIXING: One subject per block\n- SLEEP: Protect your sleep\n\nWrite one tip for each plan decision.",
+  "keys": [
+   "WHERE",
+   "CHUNKS",
+   "MIXING",
+   "SLEEP"
+  ],
+  "decisions": {
+   "WHERE": "Study anywhere",
+   "CHUNKS": "Learn in small chunks",
+   "MIXING": "One subject per block",
+   "SLEEP": "Protect your sleep"
+  },
+  "id": "test-063"
+ }
+]

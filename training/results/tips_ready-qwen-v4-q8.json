@@ -1,0 +1,1166 @@
+{
+ "name": "ready-qwen-v4-q8",
+ "writer": [
+  "local",
+  "8085",
+  "card"
+ ],
+ "cards": [
+  {
+   "id": "test-000",
+   "person": "lemon:sub-032327",
+   "text": "WHERE: Skip hunting for the perfect spot and test yourself since your recall changed only slightly with sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.\nMIXING: Alternate between subjects within a practice session since you switch between tasks more easily than most peers.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and test yourself since your recall changed only slightly with sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.",
+    "MIXING": "Alternate between subjects within a practice session since you switch between tasks more easily than most peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 4.2,
+   "error": null
+  },
+  {
+   "id": "test-001",
+   "person": "lemon:sub-032327",
+   "text": "WHERE: Skip hunting for the perfect spot and spend that effort testing yourself since your recall changed only slightly with sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.\nMIXING: Learn each topic on its own then mix them in review since your switching speed was typical for your age.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and spend that effort testing yourself since your recall changed only slightly with sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.",
+    "MIXING": "Learn each topic on its own then mix them in review since your switching speed was typical for your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.96,
+   "error": null
+  },
+  {
+   "id": "test-002",
+   "person": "lemon:sub-032415",
+   "text": "WHERE: Turn notification sounds off and set your phone to silent because your recall dropped with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples since you recalled most digits in silence.\nMIXING: Learn each topic on its own then mix them in review because your switching speed was typical for your age.",
+   "tips": {
+    "WHERE": "Turn notification sounds off and set your phone to silent because your recall dropped with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples since you recalled most digits in silence.",
+    "MIXING": "Learn each topic on its own then mix them in review because your switching speed was typical for your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.84,
+   "error": null
+  },
+  {
+   "id": "test-003",
+   "person": "lemon:sub-032415",
+   "text": "WHERE: Keep songs and podcasts for breaks only since your recall dropped with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.\nMIXING: Learn each topic on its own then mix them in review since your switching speed was typical for your age.",
+   "tips": {
+    "WHERE": "Keep songs and podcasts for breaks only since your recall dropped with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.",
+    "MIXING": "Learn each topic on its own then mix them in review since your switching speed was typical for your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.73,
+   "error": null
+  },
+  {
+   "id": "test-004",
+   "person": "lemon:sub-032336",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since your recall changed only slightly with sound.\nCHUNKS: Split each chapter into short sections and quiz yourself after each because many digits slipped even in silence.\nMIXING: Write where you stopped before each break so restarting is quick since switching between tasks slowed you down.\nSLEEP: Review the hardest material in the evening then sleep on it because you had a short night recently.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since your recall changed only slightly with sound.",
+    "CHUNKS": "Split each chapter into short sections and quiz yourself after each because many digits slipped even in silence.",
+    "MIXING": "Write where you stopped before each break so restarting is quick since switching between tasks slowed you down.",
+    "SLEEP": "Review the hardest material in the evening then sleep on it because you had a short night recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.71,
+   "error": null
+  },
+  {
+   "id": "test-005",
+   "person": "lemon:sub-032336",
+   "text": "WHERE: Study early in the morning before home gets noisy because your recall dropped with background sound.\nCHUNKS: Read a worked example then solve a similar problem on your own since some digits slipped.\nMIXING: Use a website blocker during each study block because switching between tasks slowed you down.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy because your recall dropped with background sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem on your own since some digits slipped.",
+    "MIXING": "Use a website blocker during each study block because switching between tasks slowed you down."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.58,
+   "error": null
+  },
+  {
+   "id": "test-006",
+   "person": "lemon:sub-032342",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem since some digits slipped.\nMIXING: Take a mixed quiz across the week's topics at the end of each week because your switching speed was typical.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem since some digits slipped.",
+    "MIXING": "Take a mixed quiz across the week's topics at the end of each week because your switching speed was typical."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.93,
+   "error": null
+  },
+  {
+   "id": "test-007",
+   "person": "lemon:sub-032342",
+   "text": "WHERE: Study early in the morning before home gets noisy since your recall dropped with background sound.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem because some digits slipped.\nMIXING: Start each session with a few questions from an older topic since you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy since your recall dropped with background sound.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem because some digits slipped.",
+    "MIXING": "Start each session with a few questions from an older topic since you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.94,
+   "error": null
+  },
+  {
+   "id": "test-008",
+   "person": "lemon:sub-032358",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because your recall was lower with background sound than in silence.\nCHUNKS: Read a worked example then solve a similar problem alone since some digits slipped even in silence.\nMIXING: Use one flashcard deck that mixes several subjects because you switch between tasks more easily than most peers.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because your recall was lower with background sound than in silence.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone since some digits slipped even in silence.",
+    "MIXING": "Use one flashcard deck that mixes several subjects because you switch between tasks more easily than most peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.89,
+   "error": null
+  },
+  {
+   "id": "test-009",
+   "person": "lemon:sub-032358",
+   "text": "WHERE: Play the same instrumental playlist every session because your recall was higher with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples since you recalled most digits in silence.\nMIXING: Keep separate notes per topic but use shuffled flashcards when reviewing because your switching speed was typical.",
+   "tips": {
+    "WHERE": "Play the same instrumental playlist every session because your recall was higher with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples since you recalled most digits in silence.",
+    "MIXING": "Keep separate notes per topic but use shuffled flashcards when reviewing because your switching speed was typical."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.74,
+   "error": null
+  },
+  {
+   "id": "test-010",
+   "person": "lemon:sub-032447",
+   "text": "WHERE: Skip hunting for the perfect spot and test yourself since your recall stayed steady with background sound.\nCHUNKS: Attempt full past-paper problems without looking at worked examples because you recalled most digits in silence.\nMIXING: Shuffle problem types in practice sets so you must choose the method yourself since you switch tasks easily.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and test yourself since your recall stayed steady with background sound.",
+    "CHUNKS": "Attempt full past-paper problems without looking at worked examples because you recalled most digits in silence.",
+    "MIXING": "Shuffle problem types in practice sets so you must choose the method yourself since you switch tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.77,
+   "error": null
+  },
+  {
+   "id": "test-011",
+   "person": "lemon:sub-032447",
+   "text": "WHERE: Study early in the morning before home gets noisy since your recall dropped with background sound.\nCHUNKS: Learn a short set of ideas then test yourself because some digits slipped even in silence.\nMIXING: Start each session with older topic questions since you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy since your recall dropped with background sound.",
+    "CHUNKS": "Learn a short set of ideas then test yourself because some digits slipped even in silence.",
+    "MIXING": "Start each session with older topic questions since you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.57,
+   "error": null
+  },
+  {
+   "id": "test-012",
+   "person": "lemon:sub-032478",
+   "text": "WHERE: Wear foam earplugs while reading and memorising since your recall dropped with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.\nMIXING: Use a website blocker during each study block since switching between tasks slowed you more than most.",
+   "tips": {
+    "WHERE": "Wear foam earplugs while reading and memorising since your recall dropped with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.",
+    "MIXING": "Use a website blocker during each study block since switching between tasks slowed you more than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.74,
+   "error": null
+  },
+  {
+   "id": "test-013",
+   "person": "lemon:sub-032478",
+   "text": "WHERE: Skip hunting for the perfect spot and test yourself since your recall stayed steady with sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled most digits.\nMIXING: Close every tab and app not for the current subject since switching tasks slows you down significantly.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and test yourself since your recall stayed steady with sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled most digits.",
+    "MIXING": "Close every tab and app not for the current subject since switching tasks slows you down significantly."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.71,
+   "error": null
+  },
+  {
+   "id": "test-014",
+   "person": "lemon:sub-032476",
+   "text": "WHERE: Study early in the morning before home gets noisy since your recall dropped with background sound.\nCHUNKS: Solve full past-paper problems from start to finish because you recalled most digits in silence.\nSLEEP: Wake up at the same time every day including weekends since you had a short night.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy since your recall dropped with background sound.",
+    "CHUNKS": "Solve full past-paper problems from start to finish because you recalled most digits in silence.",
+    "SLEEP": "Wake up at the same time every day including weekends since you had a short night."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 2.58,
+   "error": null
+  },
+  {
+   "id": "test-015",
+   "person": "lemon:sub-032476",
+   "text": "WHERE: Play an instrumental playlist without lyrics since your recall was higher with background sound than in silence.\nCHUNKS: Read a worked example then solve a similar problem alone because some digits slipped even in silence.\nMIXING: Start each session with a few questions from an older topic since you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Play an instrumental playlist without lyrics since your recall was higher with background sound than in silence.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because some digits slipped even in silence.",
+    "MIXING": "Start each session with a few questions from an older topic since you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.88,
+   "error": null
+  },
+  {
+   "id": "test-016",
+   "person": "lemon:sub-032468",
+   "text": "WHERE: Study early in the morning before home gets noisy because your recall was lower with background sound.\nCHUNKS: Use flashcards that hold one fact each since many digits slipped even in silence during testing.\nSLEEP: Turn screens off well before bed tonight because you had a short night of rest recently.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy because your recall was lower with background sound.",
+    "CHUNKS": "Use flashcards that hold one fact each since many digits slipped even in silence during testing.",
+    "SLEEP": "Turn screens off well before bed tonight because you had a short night of rest recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 2.64,
+   "error": null
+  },
+  {
+   "id": "test-017",
+   "person": "lemon:sub-032468",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.\nCHUNKS: Use flashcards that hold one fact each since many digits slipped even in silence.\nMIXING: Start each session with a few questions from an older topic because you switch tasks easily.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.",
+    "CHUNKS": "Use flashcards that hold one fact each since many digits slipped even in silence.",
+    "MIXING": "Start each session with a few questions from an older topic because you switch tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.54,
+   "error": null
+  },
+  {
+   "id": "test-018",
+   "person": "lemon:sub-032497",
+   "text": "WHERE: Study early in the morning before home gets noisy because your recall dropped with background sound.\nCHUNKS: Work a whole problem then explain the solution aloud since you recalled most digits in silence.\nMIXING: Shuffle problem types in practice sets so you choose the method because you switch tasks easily.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy because your recall dropped with background sound.",
+    "CHUNKS": "Work a whole problem then explain the solution aloud since you recalled most digits in silence.",
+    "MIXING": "Shuffle problem types in practice sets so you choose the method because you switch tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.61,
+   "error": null
+  },
+  {
+   "id": "test-019",
+   "person": "lemon:sub-032497",
+   "text": "WHERE: Skip hunting for the perfect spot since your recall changed only slightly with sound.\nCHUNKS: Read a worked example then solve a similar problem alone because some digits slipped.\nMIXING: Take a mixed quiz across the week's topics at the end of each week.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot since your recall changed only slightly with sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because some digits slipped.",
+    "MIXING": "Take a mixed quiz across the week's topics at the end of each week."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.43,
+   "error": null
+  },
+  {
+   "id": "test-020",
+   "person": "lemon:sub-032496",
+   "text": "MIXING: Shuffle problem types in practice sets so you must choose the method yourself since you switch tasks easily.\nSLEEP: Avoid all-nighters before exams because you had a short night recently.",
+   "tips": {
+    "MIXING": "Shuffle problem types in practice sets so you must choose the method yourself since you switch tasks easily.",
+    "SLEEP": "Avoid all-nighters before exams because you had a short night recently."
+   },
+   "app_ok": {
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 1.74,
+   "error": null
+  },
+  {
+   "id": "test-021",
+   "person": "lemon:sub-032496",
+   "text": "WHERE: Skip hunting for the perfect spot and test yourself since your recall changed only slightly with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.\nMIXING: Learn each topic on its own then mix them in review since your switching speed was typical for your age.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and test yourself since your recall changed only slightly with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.",
+    "MIXING": "Learn each topic on its own then mix them in review since your switching speed was typical for your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.97,
+   "error": null
+  },
+  {
+   "id": "test-022",
+   "person": "lemon:sub-032493",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.\nCHUNKS: Work a whole problem then explain the solution out loud since you recalled most digits in silence.\nMIXING: Learn each topic on its own then mix them in review because your switching speed was typical.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.",
+    "CHUNKS": "Work a whole problem then explain the solution out loud since you recalled most digits in silence.",
+    "MIXING": "Learn each topic on its own then mix them in review because your switching speed was typical."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.66,
+   "error": null
+  },
+  {
+   "id": "test-023",
+   "person": "lemon:sub-032493",
+   "text": "WHERE: Study early in the morning before home gets noisy since your recall dropped with background sound.\nCHUNKS: Learn a short set of ideas then test yourself because some digits slipped even in silence.\nMIXING: Close every tab and app not for the current subject since switching tasks slowed you down.\nSLEEP: Avoid all-nighters before exams because you had a short night recently.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy since your recall dropped with background sound.",
+    "CHUNKS": "Learn a short set of ideas then test yourself because some digits slipped even in silence.",
+    "MIXING": "Close every tab and app not for the current subject since switching tasks slowed you down.",
+    "SLEEP": "Avoid all-nighters before exams because you had a short night recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.33,
+   "error": null
+  },
+  {
+   "id": "test-024",
+   "person": "lemon:sub-032516",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.\nCHUNKS: Use flashcards that hold one fact each since many digits slipped even in silence.\nMIXING: Finish one subject before opening another because switching tasks slowed you more than most.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.",
+    "CHUNKS": "Use flashcards that hold one fact each since many digits slipped even in silence.",
+    "MIXING": "Finish one subject before opening another because switching tasks slowed you more than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.54,
+   "error": null
+  },
+  {
+   "id": "test-025",
+   "person": "lemon:sub-032516",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.\nCHUNKS: Use flashcards that hold one fact each since many digits slipped even in silence.\nMIXING: Finish one subject before opening another because switching tasks slowed you more than most.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.",
+    "CHUNKS": "Use flashcards that hold one fact each since many digits slipped even in silence.",
+    "MIXING": "Finish one subject before opening another because switching tasks slowed you more than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.7,
+   "error": null
+  },
+  {
+   "id": "test-026",
+   "person": "lemon:sub-032440",
+   "text": "WHERE: Turn notification sounds off and set your phone to silent because your recall dropped with background sound.\nCHUNKS: Summarise each section on one index card since some digits slipped even in silence.\nMIXING: Take a mixed quiz across the week's topics at the end of each week because your switching speed was typical.",
+   "tips": {
+    "WHERE": "Turn notification sounds off and set your phone to silent because your recall dropped with background sound.",
+    "CHUNKS": "Summarise each section on one index card since some digits slipped even in silence.",
+    "MIXING": "Take a mixed quiz across the week's topics at the end of each week because your switching speed was typical."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.88,
+   "error": null
+  },
+  {
+   "id": "test-027",
+   "person": "lemon:sub-032440",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since your recall stayed steady with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled digits in order in silence.\nMIXING: Learn each topic on its own then mix them in review since your switching speed was typical for your age.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since your recall stayed steady with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled digits in order in silence.",
+    "MIXING": "Learn each topic on its own then mix them in review since your switching speed was typical for your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.09,
+   "error": null
+  },
+  {
+   "id": "test-028",
+   "person": "srm:sub-005",
+   "text": "WHERE: Study early in the morning before home gets noisy because your recall dropped with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples since you recalled most digits in silence.\nMIXING: Shuffle problem types in practice sets so you must choose the method yourself as you switch tasks easily.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy because your recall dropped with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples since you recalled most digits in silence.",
+    "MIXING": "Shuffle problem types in practice sets so you must choose the method yourself as you switch tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.9,
+   "error": null
+  },
+  {
+   "id": "test-029",
+   "person": "srm:sub-005",
+   "text": "WHERE: Skip hunting for the perfect spot since your recall changed only slightly with background sound.\nCHUNKS: Attempt full past-paper problems from start to finish before checking solutions because you recalled most digits.\nMIXING: Shuffle problem types in practice sets so you must choose the method yourself since you switch tasks easily.\nSLEEP: Avoid all-nighters before exams because you had a short night recently.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot since your recall changed only slightly with background sound.",
+    "CHUNKS": "Attempt full past-paper problems from start to finish before checking solutions because you recalled most digits.",
+    "MIXING": "Shuffle problem types in practice sets so you must choose the method yourself since you switch tasks easily.",
+    "SLEEP": "Avoid all-nighters before exams because you had a short night recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.44,
+   "error": null
+  },
+  {
+   "id": "test-030",
+   "person": "srm:sub-011",
+   "text": "WHERE: Use short waits and commutes for flashcards since your recall changed only slightly with background sound.\nCHUNKS: Read a worked example then solve a similar problem alone because some digits slipped even in silence.\nMIXING: Take a mixed quiz across the week's topics at the end of each week since your switching speed was typical.\nSLEEP: Avoid coffee after lunch on study days because you had a short night recently.",
+   "tips": {
+    "WHERE": "Use short waits and commutes for flashcards since your recall changed only slightly with background sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because some digits slipped even in silence.",
+    "MIXING": "Take a mixed quiz across the week's topics at the end of each week since your switching speed was typical.",
+    "SLEEP": "Avoid coffee after lunch on study days because you had a short night recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.71,
+   "error": null
+  },
+  {
+   "id": "test-031",
+   "person": "srm:sub-011",
+   "text": "MIXING: Alternate between subjects within a practice session since you switch tasks more easily than most people your age.",
+   "tips": {
+    "MIXING": "Alternate between subjects within a practice session since you switch tasks more easily than most people your age."
+   },
+   "app_ok": {
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 1.07,
+   "error": null
+  },
+  {
+   "id": "test-032",
+   "person": "srm:sub-012",
+   "text": "WHERE: Skip hunting for the perfect spot and test yourself since your recall changed only slightly with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.\nMIXING: Finish one subject's work before opening another since switching between tasks slowed you more than most peers.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and test yourself since your recall changed only slightly with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.",
+    "MIXING": "Finish one subject's work before opening another since switching between tasks slowed you more than most peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.87,
+   "error": null
+  },
+  {
+   "id": "test-033",
+   "person": "srm:sub-012",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since your recall changed only slightly with sound.\nCHUNKS: Summarise each section on one index card because some digits slipped even in silence.\nMIXING: Finish one subject before opening another since switching tasks slowed you more than most people your age.\nSLEEP: Avoid all-nighters before exams because you had a short night recently.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since your recall changed only slightly with sound.",
+    "CHUNKS": "Summarise each section on one index card because some digits slipped even in silence.",
+    "MIXING": "Finish one subject before opening another since switching tasks slowed you more than most people your age.",
+    "SLEEP": "Avoid all-nighters before exams because you had a short night recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.55,
+   "error": null
+  },
+  {
+   "id": "test-034",
+   "person": "srm:sub-016",
+   "text": "WHERE: Pick the place that is easiest to reach and start straight away since your recall changed only slightly with sound.\nCHUNKS: Study a few related ideas then close the book to recall them because some digits slipped even in silence.\nMIXING: Finish one subject before opening another since switching between tasks slowed you more than most people your age.",
+   "tips": {
+    "WHERE": "Pick the place that is easiest to reach and start straight away since your recall changed only slightly with sound.",
+    "CHUNKS": "Study a few related ideas then close the book to recall them because some digits slipped even in silence.",
+    "MIXING": "Finish one subject before opening another since switching between tasks slowed you more than most people your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.99,
+   "error": null
+  },
+  {
+   "id": "test-035",
+   "person": "srm:sub-016",
+   "text": "WHERE: Wear foam earplugs while reading and memorising because your recall was lower with background sound.\nCHUNKS: Read a worked example then solve a similar problem on your own since some digits slipped.\nMIXING: Use a website blocker during each study block because switching between tasks slowed you down.",
+   "tips": {
+    "WHERE": "Wear foam earplugs while reading and memorising because your recall was lower with background sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem on your own since some digits slipped.",
+    "MIXING": "Use a website blocker during each study block because switching between tasks slowed you down."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.71,
+   "error": null
+  },
+  {
+   "id": "test-036",
+   "person": "srm:sub-018",
+   "text": "WHERE: Skip hunting for the perfect spot and test yourself since your recall changed only slightly with sound.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem because some digits slipped.\nMIXING: Finish one subject before opening another since switching between tasks slowed you more than most peers.\nSLEEP: Wake up at the same time every day including weekends because you had a short night recently.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and test yourself since your recall changed only slightly with sound.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem because some digits slipped.",
+    "MIXING": "Finish one subject before opening another since switching between tasks slowed you more than most peers.",
+    "SLEEP": "Wake up at the same time every day including weekends because you had a short night recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.73,
+   "error": null
+  },
+  {
+   "id": "test-037",
+   "person": "srm:sub-018",
+   "text": "WHERE: Study early in the morning before home gets noisy since your recall dropped with background sound.\nCHUNKS: Use flashcards that hold one fact each because many digits slipped even in silence.\nMIXING: Start each session with a few questions from an older topic since you switch tasks easily.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy since your recall dropped with background sound.",
+    "CHUNKS": "Use flashcards that hold one fact each because many digits slipped even in silence.",
+    "MIXING": "Start each session with a few questions from an older topic since you switch tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.62,
+   "error": null
+  },
+  {
+   "id": "test-038",
+   "person": "srm:sub-021",
+   "text": "WHERE: Skip hunting for the perfect spot and test yourself since your recall changed only slightly with sound.\nCHUNKS: Read a worked example then solve a similar problem alone because some digits slipped even in silence.\nMIXING: Create one flashcard deck that mixes several subjects since you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and test yourself since your recall changed only slightly with sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because some digits slipped even in silence.",
+    "MIXING": "Create one flashcard deck that mixes several subjects since you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.77,
+   "error": null
+  },
+  {
+   "id": "test-039",
+   "person": "srm:sub-021",
+   "text": "WHERE: Use short waits and commutes for flashcards since your recall changed only slightly with background sound.\nCHUNKS: Split each chapter into short sections and quiz yourself after each because many digits slipped even in silence.\nMIXING: Keep separate notes per topic but use shuffled flashcards for review since your switching speed was typical.",
+   "tips": {
+    "WHERE": "Use short waits and commutes for flashcards since your recall changed only slightly with background sound.",
+    "CHUNKS": "Split each chapter into short sections and quiz yourself after each because many digits slipped even in silence.",
+    "MIXING": "Keep separate notes per topic but use shuffled flashcards for review since your switching speed was typical."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.89,
+   "error": null
+  },
+  {
+   "id": "test-040",
+   "person": "srm:sub-025",
+   "text": "WHERE: Study early in the morning before home gets noisy since your recall dropped with background sound.\nCHUNKS: Read a worked example then solve a similar problem alone because some digits slipped in silence.\nMIXING: Use a website blocker during each study block since switching between tasks slowed you down.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy since your recall dropped with background sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because some digits slipped in silence.",
+    "MIXING": "Use a website blocker during each study block since switching between tasks slowed you down."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.58,
+   "error": null
+  },
+  {
+   "id": "test-041",
+   "person": "srm:sub-025",
+   "text": "MIXING: Use a website blocker during each study block since switching tasks slowed you more than most peers.",
+   "tips": {
+    "MIXING": "Use a website blocker during each study block since switching tasks slowed you more than most peers."
+   },
+   "app_ok": {
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 1.04,
+   "error": null
+  },
+  {
+   "id": "test-042",
+   "person": "srm:sub-034",
+   "text": "WHERE: Play the same instrumental playlist every session since your recall improved with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.\nMIXING: Take a mixed quiz across the week's topics at the end of each week since your switching speed was typical.\nSLEEP: Set a fixed bedtime especially before exams because you had a short night recently.",
+   "tips": {
+    "WHERE": "Play the same instrumental playlist every session since your recall improved with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.",
+    "MIXING": "Take a mixed quiz across the week's topics at the end of each week since your switching speed was typical.",
+    "SLEEP": "Set a fixed bedtime especially before exams because you had a short night recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.58,
+   "error": null
+  },
+  {
+   "id": "test-043",
+   "person": "srm:sub-034",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.\nCHUNKS: Attempt full past-paper problems from start to finish before checking solutions since you recalled most digits.\nMIXING: Use one flashcard deck mixing several subjects because you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because your recall dropped with background sound.",
+    "CHUNKS": "Attempt full past-paper problems from start to finish before checking solutions since you recalled most digits.",
+    "MIXING": "Use one flashcard deck mixing several subjects because you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.73,
+   "error": null
+  },
+  {
+   "id": "test-044",
+   "person": "srm:sub-035",
+   "text": "WHERE: Use short waits and commutes for flashcards since your recall changed only slightly with background sound.\nCHUNKS: Summarise each section on one index card because some digits slipped even when you studied in silence.\nMIXING: Shuffle problem types in practice sets so you choose the method since you switch between tasks easily.",
+   "tips": {
+    "WHERE": "Use short waits and commutes for flashcards since your recall changed only slightly with background sound.",
+    "CHUNKS": "Summarise each section on one index card because some digits slipped even when you studied in silence.",
+    "MIXING": "Shuffle problem types in practice sets so you choose the method since you switch between tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.85,
+   "error": null
+  },
+  {
+   "id": "test-045",
+   "person": "srm:sub-035",
+   "text": "MIXING: Start each session with a few questions from an older topic since you switch between tasks easily.",
+   "tips": {
+    "MIXING": "Start each session with a few questions from an older topic since you switch between tasks easily."
+   },
+   "app_ok": {
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 1.03,
+   "error": null
+  },
+  {
+   "id": "test-046",
+   "person": "srm:sub-047",
+   "text": "WHERE: Skip hunting for the perfect spot and spend that effort testing yourself since your recall changed only slightly with sound.\nCHUNKS: Read a worked example then solve a similar problem alone because some digits slipped even in silence.\nSLEEP: Avoid all-nighters before exams since you had a short night recently.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and spend that effort testing yourself since your recall changed only slightly with sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because some digits slipped even in silence.",
+    "SLEEP": "Avoid all-nighters before exams since you had a short night recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 2.69,
+   "error": null
+  },
+  {
+   "id": "test-047",
+   "person": "srm:sub-047",
+   "text": "WHERE: Use short waits and commutes for flashcards since your recall changed only slightly with background sound.\nCHUNKS: Group related facts into small clusters and recall each because some digits slipped even in silence.\nMIXING: Finish one subject before opening another since switching between tasks slowed you more than most.\nSLEEP: Turn screens off well before bed because you had a short night of rest recently.",
+   "tips": {
+    "WHERE": "Use short waits and commutes for flashcards since your recall changed only slightly with background sound.",
+    "CHUNKS": "Group related facts into small clusters and recall each because some digits slipped even in silence.",
+    "MIXING": "Finish one subject before opening another since switching between tasks slowed you more than most.",
+    "SLEEP": "Turn screens off well before bed because you had a short night of rest recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.45,
+   "error": null
+  },
+  {
+   "id": "test-048",
+   "person": "srm:sub-049",
+   "text": "WHERE: Play the same instrumental playlist every session since your recall was higher with background sound.\nCHUNKS: Read a worked example then solve a similar problem alone because some digits slipped in silence.\nMIXING: Use practice sets that pull questions from several chapters since you switch between tasks easily.",
+   "tips": {
+    "WHERE": "Play the same instrumental playlist every session since your recall was higher with background sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because some digits slipped in silence.",
+    "MIXING": "Use practice sets that pull questions from several chapters since you switch between tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.58,
+   "error": null
+  },
+  {
+   "id": "test-049",
+   "person": "srm:sub-049",
+   "text": "WHERE: Wear foam earplugs while reading and memorising since your recall dropped with background sound.\nCHUNKS: Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.\nMIXING: Use one flashcard deck that mixes several subjects since you switch between tasks more easily than most.",
+   "tips": {
+    "WHERE": "Wear foam earplugs while reading and memorising since your recall dropped with background sound.",
+    "CHUNKS": "Attempt a full textbook problem set without looking at worked examples because you recalled most digits in silence.",
+    "MIXING": "Use one flashcard deck that mixes several subjects since you switch between tasks more easily than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.84,
+   "error": null
+  },
+  {
+   "id": "test-050",
+   "person": "srm:sub-055",
+   "text": "WHERE: Play the same instrumental playlist every session since your recall improved with background sound.\nCHUNKS: Read a worked example then solve a similar problem alone because some digits slipped in silence.\nMIXING: Close every tab and app not for the current subject since switching tasks slowed you down.",
+   "tips": {
+    "WHERE": "Play the same instrumental playlist every session since your recall improved with background sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because some digits slipped in silence.",
+    "MIXING": "Close every tab and app not for the current subject since switching tasks slowed you down."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.54,
+   "error": null
+  },
+  {
+   "id": "test-051",
+   "person": "srm:sub-055",
+   "text": "WHERE: Turn notification sounds off and set your phone to silent because your recall dropped with background sound.\nCHUNKS: Read a worked example then solve a similar problem alone since some digits slipped even in silence.\nMIXING: Keep your phone in another room and change subjects only at breaks because switching tasks slowed you down.",
+   "tips": {
+    "WHERE": "Turn notification sounds off and set your phone to silent because your recall dropped with background sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone since some digits slipped even in silence.",
+    "MIXING": "Keep your phone in another room and change subjects only at breaks because switching tasks slowed you down."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.79,
+   "error": null
+  },
+  {
+   "id": "test-052",
+   "person": "srm:sub-060",
+   "text": "WHERE: Play the same instrumental playlist every session since your recall improved with background sound.\nCHUNKS: Read a worked example then solve a similar problem alone because some digits slipped in silence.\nMIXING: Start each session with questions from an older topic since you switch between tasks easily.",
+   "tips": {
+    "WHERE": "Play the same instrumental playlist every session since your recall improved with background sound.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because some digits slipped in silence.",
+    "MIXING": "Start each session with questions from an older topic since you switch between tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.53,
+   "error": null
+  },
+  {
+   "id": "test-053",
+   "person": "srm:sub-060",
+   "text": "WHERE: Use short waits and commutes for flashcards since your recall changed only slightly with background sound.\nCHUNKS: Summarise each section on one index card because some digits slipped even in silence.\nMIXING: Practice sets pulling questions from several chapters since you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Use short waits and commutes for flashcards since your recall changed only slightly with background sound.",
+    "CHUNKS": "Summarise each section on one index card because some digits slipped even in silence.",
+    "MIXING": "Practice sets pulling questions from several chapters since you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.73,
+   "error": null
+  },
+  {
+   "id": "test-054",
+   "person": "srm:sub-078",
+   "text": "WHERE: Study early in the morning before home gets noisy since your recall dropped with background sound.\nCHUNKS: Write one idea from memory before moving on because many digits slipped even in silence.\nMIXING: Close every tab and app not for the current subject since switching tasks slowed you down.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy since your recall dropped with background sound.",
+    "CHUNKS": "Write one idea from memory before moving on because many digits slipped even in silence.",
+    "MIXING": "Close every tab and app not for the current subject since switching tasks slowed you down."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.64,
+   "error": null
+  },
+  {
+   "id": "test-055",
+   "person": "srm:sub-078",
+   "text": "WHERE: Wear foam earplugs while reading because your recall dropped with background sound.\nCHUNKS: Write one idea from memory before moving on since many digits slipped.\nMIXING: Keep your phone in another room because switching tasks slowed you down.\nSLEEP: Avoid all-nighters before exams since you had a short night.",
+   "tips": {
+    "WHERE": "Wear foam earplugs while reading because your recall dropped with background sound.",
+    "CHUNKS": "Write one idea from memory before moving on since many digits slipped.",
+    "MIXING": "Keep your phone in another room because switching tasks slowed you down.",
+    "SLEEP": "Avoid all-nighters before exams since you had a short night."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 2.99,
+   "error": null
+  },
+  {
+   "id": "test-056",
+   "person": "srm:sub-087",
+   "text": "WHERE: Study early in the morning before home gets noisy because your recall dropped with background sound.\nCHUNKS: Work a whole problem then explain the solution out loud since you recalled most digits in silence.\nMIXING: Learn each topic on its own then mix them in review because your switching speed was typical.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy because your recall dropped with background sound.",
+    "CHUNKS": "Work a whole problem then explain the solution out loud since you recalled most digits in silence.",
+    "MIXING": "Learn each topic on its own then mix them in review because your switching speed was typical."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.79,
+   "error": null
+  },
+  {
+   "id": "test-057",
+   "person": "srm:sub-087",
+   "text": "WHERE: Play the same instrumental playlist every session since your recall improved with background sound.\nCHUNKS: Attempt full textbook problems without worked examples because you recalled most digits in silence.\nMIXING: Take a mixed quiz across the week's topics at the end of each week since your switching speed was typical.",
+   "tips": {
+    "WHERE": "Play the same instrumental playlist every session since your recall improved with background sound.",
+    "CHUNKS": "Attempt full textbook problems without worked examples because you recalled most digits in silence.",
+    "MIXING": "Take a mixed quiz across the week's topics at the end of each week since your switching speed was typical."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.64,
+   "error": null
+  },
+  {
+   "id": "test-058",
+   "person": "srm:sub-090",
+   "text": "WHERE: Pick the place that is easiest to reach and start straight away since your recall changed only slightly with sound.\nCHUNKS: Draw a small sketch or diagram for each idea because many digits slipped even when you studied in silence.\nMIXING: Shuffle problem types in practice sets so you must choose the method yourself since you switch tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Pick the place that is easiest to reach and start straight away since your recall changed only slightly with sound.",
+    "CHUNKS": "Draw a small sketch or diagram for each idea because many digits slipped even when you studied in silence.",
+    "MIXING": "Shuffle problem types in practice sets so you must choose the method yourself since you switch tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.09,
+   "error": null
+  },
+  {
+   "id": "test-059",
+   "person": "srm:sub-090",
+   "text": "WHERE: Study early in the morning before home gets noisy since your recall dropped with background sound.\nCHUNKS: Summarise each section on one index card because some digits slipped even in silence.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy since your recall dropped with background sound.",
+    "CHUNKS": "Summarise each section on one index card because some digits slipped even in silence."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true
+   },
+   "strict_problems": [],
+   "seconds": 1.77,
+   "error": null
+  },
+  {
+   "id": "test-060",
+   "person": "srm:sub-092",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because your recall was lower with background sound than in silence.\nCHUNKS: Read a worked example then solve a similar problem on your own since some digits slipped even in silence.\nMIXING: Keep separate notes per topic but use shuffled flashcards for review because your switching speed was typical.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because your recall was lower with background sound than in silence.",
+    "CHUNKS": "Read a worked example then solve a similar problem on your own since some digits slipped even in silence.",
+    "MIXING": "Keep separate notes per topic but use shuffled flashcards for review because your switching speed was typical."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.01,
+   "error": null
+  },
+  {
+   "id": "test-061",
+   "person": "srm:sub-092",
+   "text": "WHERE: Rotate between a few places to help recall later since your memory changed only slightly with sound.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem because some digits slipped.\nMIXING: Start each session with a few questions from an older topic since you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Rotate between a few places to help recall later since your memory changed only slightly with sound.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem because some digits slipped.",
+    "MIXING": "Start each session with a few questions from an older topic since you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.02,
+   "error": null
+  },
+  {
+   "id": "test-062",
+   "person": "srm:sub-095",
+   "text": "WHERE: Play rain or nature sounds while studying since your recall was higher with background sound.\nCHUNKS: Split each chapter into short sections and quiz yourself after each because many digits slipped.\nMIXING: Take mixed practice tests in the last weeks before exams since your switching speed was typical.",
+   "tips": {
+    "WHERE": "Play rain or nature sounds while studying since your recall was higher with background sound.",
+    "CHUNKS": "Split each chapter into short sections and quiz yourself after each because many digits slipped.",
+    "MIXING": "Take mixed practice tests in the last weeks before exams since your switching speed was typical."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.58,
+   "error": null
+  },
+  {
+   "id": "test-063",
+   "person": "srm:sub-095",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound barely changed your recall.\nCHUNKS: Draw a small sketch or diagram for each idea because many digits slipped even in silence.\nMIXING: Write where you stopped before each break so restarting is quick since switching tasks slowed you.\nSLEEP: Set a fixed bedtime especially before exams because you had a short night recently.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound barely changed your recall.",
+    "CHUNKS": "Draw a small sketch or diagram for each idea because many digits slipped even in silence.",
+    "MIXING": "Write where you stopped before each break so restarting is quick since switching tasks slowed you.",
+    "SLEEP": "Set a fixed bedtime especially before exams because you had a short night recently."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.43,
+   "error": null
+  }
+ ]
+}

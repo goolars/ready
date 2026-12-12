@@ -1,0 +1,1166 @@
+{
+ "name": "ready-qwen-v3-q8",
+ "writer": [
+  "local",
+  "8084",
+  "card"
+ ],
+ "cards": [
+  {
+   "id": "test-000",
+   "person": "lemon:sub-032327",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound made little difference to your recall.\nCHUNKS: Solve full past-paper problems from start to finish before checking solutions because your silence memory span is long.\nMIXING: Shuffle problem types in practice sets so you choose the method yourself since you switch between tasks easily.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound made little difference to your recall.",
+    "CHUNKS": "Solve full past-paper problems from start to finish before checking solutions because your silence memory span is long.",
+    "MIXING": "Shuffle problem types in practice sets so you choose the method yourself since you switch between tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.99,
+   "error": null
+  },
+  {
+   "id": "test-001",
+   "person": "lemon:sub-032327",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound made little difference to recall.\nCHUNKS: Solve full past-paper problems from start to finish before checking solutions because your silence memory span is long.\nMIXING: Learn each topic on its own then mix topics in review since switching costs you about as much as others.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound made little difference to recall.",
+    "CHUNKS": "Solve full past-paper problems from start to finish before checking solutions because your silence memory span is long.",
+    "MIXING": "Learn each topic on its own then mix topics in review since switching costs you about as much as others."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.05,
+   "error": null
+  },
+  {
+   "id": "test-002",
+   "person": "lemon:sub-032415",
+   "text": "WHERE: Wear foam earplugs while reading and memorising because background sound pulled your recall down a lot.\nCHUNKS: Do timed practice under exam conditions since your memory span in silence is longer than most people's.\nMIXING: Keep separate notes per topic but use shuffled flashcards when reviewing because switching costs you average effort.",
+   "tips": {
+    "WHERE": "Wear foam earplugs while reading and memorising because background sound pulled your recall down a lot.",
+    "CHUNKS": "Do timed practice under exam conditions since your memory span in silence is longer than most people's.",
+    "MIXING": "Keep separate notes per topic but use shuffled flashcards when reviewing because switching costs you average effort."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.85,
+   "error": null
+  },
+  {
+   "id": "test-003",
+   "person": "lemon:sub-032415",
+   "text": "WHERE: Wear foam earplugs while reading and memorising because background sound lowered your recall significantly.\nCHUNKS: Do timed practice under exam conditions since your memory span in silence is longer than most.\nMIXING: Keep separate notes per topic but use shuffled flashcards when reviewing because switching costs you average effort.",
+   "tips": {
+    "WHERE": "Wear foam earplugs while reading and memorising because background sound lowered your recall significantly.",
+    "CHUNKS": "Do timed practice under exam conditions since your memory span in silence is longer than most.",
+    "MIXING": "Keep separate notes per topic but use shuffled flashcards when reviewing because switching costs you average effort."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.68,
+   "error": null
+  },
+  {
+   "id": "test-004",
+   "person": "lemon:sub-032336",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound made little difference to your recall.\nCHUNKS: Split each chapter into short sections and quiz yourself after each because your silent memory span was shorter than most.\nMIXING: Use a weekly timetable that gives each block a single subject since switching tasks slowed you more than others.\nSLEEP: Review the hardest material in the evening then sleep on it because you slept under six hours last night.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound made little difference to your recall.",
+    "CHUNKS": "Split each chapter into short sections and quiz yourself after each because your silent memory span was shorter than most.",
+    "MIXING": "Use a weekly timetable that gives each block a single subject since switching tasks slowed you more than others.",
+    "SLEEP": "Review the hardest material in the evening then sleep on it because you slept under six hours last night."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.88,
+   "error": null
+  },
+  {
+   "id": "test-005",
+   "person": "lemon:sub-032336",
+   "text": "WHERE: Agree quiet study hours with the people you live with because background sound lowered your recall.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem since your memory span is average.\nMIXING: Use a website blocker during each block because switching between tasks slowed you more than most peers.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with the people you live with because background sound lowered your recall.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem since your memory span is average.",
+    "MIXING": "Use a website blocker during each block because switching between tasks slowed you more than most peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.9,
+   "error": null
+  },
+  {
+   "id": "test-006",
+   "person": "lemon:sub-032342",
+   "text": "WHERE: Turn notification sounds off and set your phone to silent because background sound lowered your recall significantly.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem since your silence memory was average.\nMIXING: Take a mixed quiz across the week's topics at the end of each week because switching costs you about average.",
+   "tips": {
+    "WHERE": "Turn notification sounds off and set your phone to silent because background sound lowered your recall significantly.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem since your silence memory was average.",
+    "MIXING": "Take a mixed quiz across the week's topics at the end of each week because switching costs you about average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.05,
+   "error": null
+  },
+  {
+   "id": "test-007",
+   "person": "lemon:sub-032342",
+   "text": "WHERE: Turn notification sounds off and set your phone to silent because background sound lowered your recall.\nCHUNKS: Learn a short set of ideas, test yourself, then link them in a practice question since your silence memory was average.\nMIXING: Start each session with a few questions from an older topic because you switch between tasks more easily than most.",
+   "tips": {
+    "WHERE": "Turn notification sounds off and set your phone to silent because background sound lowered your recall.",
+    "CHUNKS": "Learn a short set of ideas, test yourself, then link them in a practice question since your silence memory was average.",
+    "MIXING": "Start each session with a few questions from an older topic because you switch between tasks more easily than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.04,
+   "error": null
+  },
+  {
+   "id": "test-008",
+   "person": "lemon:sub-032358",
+   "text": "WHERE: Agree quiet study hours with the people you live with because background sound lowered your recall significantly.\nCHUNKS: Learn a short set of ideas then link them in a practice question since your silence memory is average.\nMIXING: Shuffle problem types in practice sets so you choose the method, because you switch between tasks easily.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with the people you live with because background sound lowered your recall significantly.",
+    "CHUNKS": "Learn a short set of ideas then link them in a practice question since your silence memory is average.",
+    "MIXING": "Shuffle problem types in practice sets so you choose the method, because you switch between tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.82,
+   "error": null
+  },
+  {
+   "id": "test-009",
+   "person": "lemon:sub-032358",
+   "text": "WHERE: Study in the group area of the library because you recalled more with background sound than in silence.\nCHUNKS: Do timed practice under exam conditions since your memory span in silence was longer than most people's.\nMIXING: Learn each topic on its own then mix topics in review because switching costs you about average.",
+   "tips": {
+    "WHERE": "Study in the group area of the library because you recalled more with background sound than in silence.",
+    "CHUNKS": "Do timed practice under exam conditions since your memory span in silence was longer than most people's.",
+    "MIXING": "Learn each topic on its own then mix topics in review because switching costs you about average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.77,
+   "error": null
+  },
+  {
+   "id": "test-010",
+   "person": "lemon:sub-032447",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since background sound made little difference to your recall.\nCHUNKS: Solve full past-paper problems from start to finish before checking solutions because your memory span in silence was longer than most.\nMIXING: Use one flashcard deck that mixes several subjects since you switch between tasks more easily than most people your age.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since background sound made little difference to your recall.",
+    "CHUNKS": "Solve full past-paper problems from start to finish before checking solutions because your memory span in silence was longer than most.",
+    "MIXING": "Use one flashcard deck that mixes several subjects since you switch between tasks more easily than most people your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.21,
+   "error": null
+  },
+  {
+   "id": "test-011",
+   "person": "lemon:sub-032447",
+   "text": "WHERE: Agree quiet study hours with the people you live with because background sound lowered your recall significantly.\nCHUNKS: Read a worked example then solve a similar problem on your own since your silent memory span was average.\nMIXING: Alternate between two subjects across the session because you switch between tasks more easily than most people.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with the people you live with because background sound lowered your recall significantly.",
+    "CHUNKS": "Read a worked example then solve a similar problem on your own since your silent memory span was average.",
+    "MIXING": "Alternate between two subjects across the session because you switch between tasks more easily than most people."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.8,
+   "error": null
+  },
+  {
+   "id": "test-012",
+   "person": "lemon:sub-032478",
+   "text": "WHERE: Agree quiet study hours with the people you live with because background sound pulled your recall down a lot.\nCHUNKS: Do timed practice under exam conditions since your silence memory span is longer than most people's.\nMIXING: Use a website blocker during each study block because switching between tasks slows you down more than others.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with the people you live with because background sound pulled your recall down a lot.",
+    "CHUNKS": "Do timed practice under exam conditions since your silence memory span is longer than most people's.",
+    "MIXING": "Use a website blocker during each study block because switching between tasks slows you down more than others."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.81,
+   "error": null
+  },
+  {
+   "id": "test-013",
+   "person": "lemon:sub-032478",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since background sound made little difference to your recall.\nCHUNKS: Do timed practice under exam conditions because your memory span in silence was longer than most people's.\nMIXING: Batch similar work like all reading first then problems since switching tasks slowed you down more than others.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since background sound made little difference to your recall.",
+    "CHUNKS": "Do timed practice under exam conditions because your memory span in silence was longer than most people's.",
+    "MIXING": "Batch similar work like all reading first then problems since switching tasks slowed you down more than others."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.92,
+   "error": null
+  },
+  {
+   "id": "test-014",
+   "person": "lemon:sub-032476",
+   "text": "WHERE: Turn notification sounds off and set your phone to silent because background sound lowered your recall significantly.\nCHUNKS: Write a whole chapter summary from memory then check gaps since your memory span in silence was long.\nSLEEP: Avoid all-nighters before exams because you slept under six hours last night and need rest.",
+   "tips": {
+    "WHERE": "Turn notification sounds off and set your phone to silent because background sound lowered your recall significantly.",
+    "CHUNKS": "Write a whole chapter summary from memory then check gaps since your memory span in silence was long.",
+    "SLEEP": "Avoid all-nighters before exams because you slept under six hours last night and need rest."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 2.71,
+   "error": null
+  },
+  {
+   "id": "test-015",
+   "person": "lemon:sub-032476",
+   "text": "WHERE: Play an instrumental playlist without lyrics because you recalled more with background sound than in silence.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem since your memory span in silence was average.\nMIXING: Alternate between two subjects across the session because you switch between tasks more easily than most people your age.",
+   "tips": {
+    "WHERE": "Play an instrumental playlist without lyrics because you recalled more with background sound than in silence.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem since your memory span in silence was average.",
+    "MIXING": "Alternate between two subjects across the session because you switch between tasks more easily than most people your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.04,
+   "error": null
+  },
+  {
+   "id": "test-016",
+   "person": "lemon:sub-032468",
+   "text": "WHERE: Study early in the morning before home gets noisy because background sound lowered your recall.\nCHUNKS: Draw a small sketch or diagram for each idea since your memory span in silence was short.\nSLEEP: Avoid all-nighters before exams because you slept under six hours last night and need rest.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy because background sound lowered your recall.",
+    "CHUNKS": "Draw a small sketch or diagram for each idea since your memory span in silence was short.",
+    "SLEEP": "Avoid all-nighters before exams because you slept under six hours last night and need rest."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 2.61,
+   "error": null
+  },
+  {
+   "id": "test-017",
+   "person": "lemon:sub-032468",
+   "text": "WHERE: Turn notification sounds off and set your phone to silent because background sound lowered your recall significantly.\nCHUNKS: Use flashcards that hold one fact each since your memory span in silence was shorter than most.\nMIXING: Practice sets that pull questions from several chapters because you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Turn notification sounds off and set your phone to silent because background sound lowered your recall significantly.",
+    "CHUNKS": "Use flashcards that hold one fact each since your memory span in silence was shorter than most.",
+    "MIXING": "Practice sets that pull questions from several chapters because you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.76,
+   "error": null
+  },
+  {
+   "id": "test-018",
+   "person": "lemon:sub-032497",
+   "text": "WHERE: Agree quiet study hours with the people you live with because background sound lowered your recall significantly.\nCHUNKS: Talk through a complete solution out loud as if teaching a friend since your memory span in silence is long.\nMIXING: Shuffle problem types in practice sets so you must choose the method yourself because you switch tasks easily.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with the people you live with because background sound lowered your recall significantly.",
+    "CHUNKS": "Talk through a complete solution out loud as if teaching a friend since your memory span in silence is long.",
+    "MIXING": "Shuffle problem types in practice sets so you must choose the method yourself because you switch tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.9,
+   "error": null
+  },
+  {
+   "id": "test-019",
+   "person": "lemon:sub-032497",
+   "text": "WHERE: Skip hunting for the perfect spot and test yourself since sound made little difference to recall.\nCHUNKS: Group facts into small clusters of three or four because your silence memory span was average.\nMIXING: Learn each topic on its own then mix topics in review since switching cost you about average.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and test yourself since sound made little difference to recall.",
+    "CHUNKS": "Group facts into small clusters of three or four because your silence memory span was average.",
+    "MIXING": "Learn each topic on its own then mix topics in review since switching cost you about average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.61,
+   "error": null
+  },
+  {
+   "id": "test-020",
+   "person": "lemon:sub-032496",
+   "text": "MIXING: Alternate between two subjects across the session since you switch between tasks more easily than most peers.\nSLEEP: Avoid all-nighters before exams because you slept under six hours last night and need rest.",
+   "tips": {
+    "MIXING": "Alternate between two subjects across the session since you switch between tasks more easily than most peers.",
+    "SLEEP": "Avoid all-nighters before exams because you slept under six hours last night and need rest."
+   },
+   "app_ok": {
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 1.83,
+   "error": null
+  },
+  {
+   "id": "test-021",
+   "person": "lemon:sub-032496",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound made little difference to your recall.\nCHUNKS: Do timed practice under exam conditions because your silence memory span is longer than most people's.\nMIXING: Learn each topic on its own then mix topics in review since switching costs you about average.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound made little difference to your recall.",
+    "CHUNKS": "Do timed practice under exam conditions because your silence memory span is longer than most people's.",
+    "MIXING": "Learn each topic on its own then mix topics in review since switching costs you about average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.8,
+   "error": null
+  },
+  {
+   "id": "test-022",
+   "person": "lemon:sub-032493",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because background sound lowered your recall significantly.\nCHUNKS: Do timed practice under exam conditions since your memory span in silence is longer than most.\nMIXING: Take mixed practice tests in the last weeks before exams because switching costs you about average.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because background sound lowered your recall significantly.",
+    "CHUNKS": "Do timed practice under exam conditions since your memory span in silence is longer than most.",
+    "MIXING": "Take mixed practice tests in the last weeks before exams because switching costs you about average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.55,
+   "error": null
+  },
+  {
+   "id": "test-023",
+   "person": "lemon:sub-032493",
+   "text": "WHERE: Wear foam earplugs while reading because background sound pulled your recall down a lot.\nCHUNKS: Group facts into small clusters of three or four since your memory span in silence was average.\nMIXING: Use a website blocker during each study block because switching between tasks slowed you down.\nSLEEP: Avoid all-nighters before exams since you slept under six hours last night.",
+   "tips": {
+    "WHERE": "Wear foam earplugs while reading because background sound pulled your recall down a lot.",
+    "CHUNKS": "Group facts into small clusters of three or four since your memory span in silence was average.",
+    "MIXING": "Use a website blocker during each study block because switching between tasks slowed you down.",
+    "SLEEP": "Avoid all-nighters before exams since you slept under six hours last night."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.29,
+   "error": null
+  },
+  {
+   "id": "test-024",
+   "person": "lemon:sub-032516",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because background sound lowered your recall significantly.\nCHUNKS: Use flashcards that hold one fact each since your memory span in silence was shorter.\nMIXING: Batch similar work like all reading first then problems because switching tasks slowed you down.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because background sound lowered your recall significantly.",
+    "CHUNKS": "Use flashcards that hold one fact each since your memory span in silence was shorter.",
+    "MIXING": "Batch similar work like all reading first then problems because switching tasks slowed you down."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.54,
+   "error": null
+  },
+  {
+   "id": "test-025",
+   "person": "lemon:sub-032516",
+   "text": "WHERE: Keep songs and podcasts for breaks only because background sound lowered your recall significantly.\nCHUNKS: Use flashcards that hold one fact each since your memory span in silence was shorter.\nMIXING: Batch similar work like all reading first because switching tasks slowed you more than others.",
+   "tips": {
+    "WHERE": "Keep songs and podcasts for breaks only because background sound lowered your recall significantly.",
+    "CHUNKS": "Use flashcards that hold one fact each since your memory span in silence was shorter.",
+    "MIXING": "Batch similar work like all reading first because switching tasks slowed you more than others."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.44,
+   "error": null
+  },
+  {
+   "id": "test-026",
+   "person": "lemon:sub-032440",
+   "text": "WHERE: Keep songs and podcasts for breaks only because background sound lowered your recall.\nCHUNKS: Learn a short set of ideas, test yourself, then link them since your silence memory is average.\nMIXING: Keep separate notes per topic but use shuffled flashcards when reviewing because switching costs you about average.",
+   "tips": {
+    "WHERE": "Keep songs and podcasts for breaks only because background sound lowered your recall.",
+    "CHUNKS": "Learn a short set of ideas, test yourself, then link them since your silence memory is average.",
+    "MIXING": "Keep separate notes per topic but use shuffled flashcards when reviewing because switching costs you about average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.62,
+   "error": null
+  },
+  {
+   "id": "test-027",
+   "person": "lemon:sub-032440",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound made little difference to recall.\nCHUNKS: Solve full past-paper problems from start to finish before checking solutions because your silence memory span is long.\nMIXING: Learn each topic on its own then mix topics in review since switching costs you about as much as others.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound made little difference to recall.",
+    "CHUNKS": "Solve full past-paper problems from start to finish before checking solutions because your silence memory span is long.",
+    "MIXING": "Learn each topic on its own then mix topics in review since switching costs you about as much as others."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.96,
+   "error": null
+  },
+  {
+   "id": "test-028",
+   "person": "srm:sub-005",
+   "text": "WHERE: Agree quiet study hours with the people you live with because background sound lowered your recall sharply.\nCHUNKS: Do timed practice under exam conditions since your memory span in silence was longer than most people's.\nMIXING: Shuffle problem types in practice sets so you choose the method because you switch tasks easily.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with the people you live with because background sound lowered your recall sharply.",
+    "CHUNKS": "Do timed practice under exam conditions since your memory span in silence was longer than most people's.",
+    "MIXING": "Shuffle problem types in practice sets so you choose the method because you switch tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.68,
+   "error": null
+  },
+  {
+   "id": "test-029",
+   "person": "srm:sub-005",
+   "text": "WHERE: Skip hunting for the perfect spot and spend that effort on testing yourself since sound made little difference.\nCHUNKS: Do timed practice under exam conditions because your memory span in silence was longer than most people's.\nMIXING: Alternate between two subjects across the session since you switch between tasks more easily than most people.\nSLEEP: Avoid all-nighters before exams because you slept under six hours last night and need rest.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and spend that effort on testing yourself since sound made little difference.",
+    "CHUNKS": "Do timed practice under exam conditions because your memory span in silence was longer than most people's.",
+    "MIXING": "Alternate between two subjects across the session since you switch between tasks more easily than most people.",
+    "SLEEP": "Avoid all-nighters before exams because you slept under six hours last night and need rest."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.6,
+   "error": null
+  },
+  {
+   "id": "test-030",
+   "person": "srm:sub-011",
+   "text": "WHERE: Skip hunting for the perfect spot and spend that effort testing yourself since sound made little difference to your recall.\nCHUNKS: Read a worked example then solve a similar problem on your own because your memory span in silence was average.\nMIXING: Keep separate notes per topic but use shuffled flashcards when reviewing since switching costs you about as much as others.\nSLEEP: Avoid all-nighters before exams because you slept under six hours last night and need rest to learn well.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and spend that effort testing yourself since sound made little difference to your recall.",
+    "CHUNKS": "Read a worked example then solve a similar problem on your own because your memory span in silence was average.",
+    "MIXING": "Keep separate notes per topic but use shuffled flashcards when reviewing since switching costs you about as much as others.",
+    "SLEEP": "Avoid all-nighters before exams because you slept under six hours last night and need rest to learn well."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.98,
+   "error": null
+  },
+  {
+   "id": "test-031",
+   "person": "srm:sub-011",
+   "text": "MIXING: Practice sets pulling questions from several chapters since you switch between tasks more easily than most peers.",
+   "tips": {
+    "MIXING": "Practice sets pulling questions from several chapters since you switch between tasks more easily than most peers."
+   },
+   "app_ok": {
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 1.0,
+   "error": null
+  },
+  {
+   "id": "test-032",
+   "person": "srm:sub-012",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound barely changed your recall.\nCHUNKS: Talk through a complete solution out loud as if teaching a friend because your silence memory span is long.\nMIXING: Batch similar work like all reading first then problems since switching tasks slows you down more than others.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound barely changed your recall.",
+    "CHUNKS": "Talk through a complete solution out loud as if teaching a friend because your silence memory span is long.",
+    "MIXING": "Batch similar work like all reading first then problems since switching tasks slows you down more than others."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.8,
+   "error": null
+  },
+  {
+   "id": "test-033",
+   "person": "srm:sub-012",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound made little difference.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem because your silence memory was average.\nMIXING: Write where you stopped before each break so restarting is quick since switching between tasks slowed you greatly.\nSLEEP: Set a fixed bedtime especially in the week before exams because you slept under six hours last night.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound made little difference.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem because your silence memory was average.",
+    "MIXING": "Write where you stopped before each break so restarting is quick since switching between tasks slowed you greatly.",
+    "SLEEP": "Set a fixed bedtime especially in the week before exams because you slept under six hours last night."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.83,
+   "error": null
+  },
+  {
+   "id": "test-034",
+   "person": "srm:sub-016",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound made little difference.\nCHUNKS: Learn a short set of ideas, test yourself, then link them in a practice question.\nMIXING: Batch similar work like all reading first because switching between tasks slowed you down.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound made little difference.",
+    "CHUNKS": "Learn a short set of ideas, test yourself, then link them in a practice question.",
+    "MIXING": "Batch similar work like all reading first because switching between tasks slowed you down."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.57,
+   "error": null
+  },
+  {
+   "id": "test-035",
+   "person": "srm:sub-016",
+   "text": "WHERE: Agree quiet study hours with the people you live with because background sound lowered your recall significantly.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem since your silence memory was average.\nMIXING: Write where you stopped before each break so restarting is quick because switching tasks slowed you more than most.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with the people you live with because background sound lowered your recall significantly.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem since your silence memory was average.",
+    "MIXING": "Write where you stopped before each break so restarting is quick because switching tasks slowed you more than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.98,
+   "error": null
+  },
+  {
+   "id": "test-036",
+   "person": "srm:sub-018",
+   "text": "WHERE: Skip hunting for the perfect spot and spend that effort testing yourself since sound made little difference.\nCHUNKS: Group facts into small clusters of three or four because your silent memory span is about average.\nMIXING: Batch similar work like all reading first then problems since switching tasks slows you more than others.\nSLEEP: Avoid all-nighters before exams because you slept under six hours last night and need rest.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and spend that effort testing yourself since sound made little difference.",
+    "CHUNKS": "Group facts into small clusters of three or four because your silent memory span is about average.",
+    "MIXING": "Batch similar work like all reading first then problems since switching tasks slows you more than others.",
+    "SLEEP": "Avoid all-nighters before exams because you slept under six hours last night and need rest."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.52,
+   "error": null
+  },
+  {
+   "id": "test-037",
+   "person": "srm:sub-018",
+   "text": "WHERE: Wear noise-cancelling headphones with nothing playing because background sound lowered your recall significantly.\nCHUNKS: Split each chapter into short sections and quiz yourself since your memory span in silence was shorter.\nMIXING: Use one flashcard deck mixing several subjects because you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Wear noise-cancelling headphones with nothing playing because background sound lowered your recall significantly.",
+    "CHUNKS": "Split each chapter into short sections and quiz yourself since your memory span in silence was shorter.",
+    "MIXING": "Use one flashcard deck mixing several subjects because you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.65,
+   "error": null
+  },
+  {
+   "id": "test-038",
+   "person": "srm:sub-021",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound made little difference to your recall.\nCHUNKS: Read a worked example then solve a similar problem on your own because your memory span in silence was average.\nMIXING: Use one flashcard deck mixing several subjects since you switched between tasks more easily than most people your age.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound made little difference to your recall.",
+    "CHUNKS": "Read a worked example then solve a similar problem on your own because your memory span in silence was average.",
+    "MIXING": "Use one flashcard deck mixing several subjects since you switched between tasks more easily than most people your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.99,
+   "error": null
+  },
+  {
+   "id": "test-039",
+   "person": "srm:sub-021",
+   "text": "WHERE: Keep a small study kit in your bag so any table works since sound made little difference to your recall.\nCHUNKS: Split each chapter into short sections and quiz yourself after each because your memory span in silence was shorter.\nMIXING: Take mixed practice tests in the last weeks before exams since switching costs you about as much as others.",
+   "tips": {
+    "WHERE": "Keep a small study kit in your bag so any table works since sound made little difference to your recall.",
+    "CHUNKS": "Split each chapter into short sections and quiz yourself after each because your memory span in silence was shorter.",
+    "MIXING": "Take mixed practice tests in the last weeks before exams since switching costs you about as much as others."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.96,
+   "error": null
+  },
+  {
+   "id": "test-040",
+   "person": "srm:sub-025",
+   "text": "WHERE: Wear foam earplugs while reading and memorising because background sound lowered your recall significantly.\nCHUNKS: Group facts into small clusters of three or four since your memory span in silence was average.\nMIXING: Use a website blocker during each study block because switching between tasks slowed you down greatly.",
+   "tips": {
+    "WHERE": "Wear foam earplugs while reading and memorising because background sound lowered your recall significantly.",
+    "CHUNKS": "Group facts into small clusters of three or four since your memory span in silence was average.",
+    "MIXING": "Use a website blocker during each study block because switching between tasks slowed you down greatly."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.62,
+   "error": null
+  },
+  {
+   "id": "test-041",
+   "person": "srm:sub-025",
+   "text": "MIXING: Batch similar work like all reading first because switching tasks slows you down significantly.",
+   "tips": {
+    "MIXING": "Batch similar work like all reading first because switching tasks slows you down significantly."
+   },
+   "app_ok": {
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 0.9,
+   "error": null
+  },
+  {
+   "id": "test-042",
+   "person": "srm:sub-034",
+   "text": "WHERE: Play the same instrumental playlist every session because you recalled more with background sound than in silence.\nCHUNKS: Do timed practice under exam conditions since your memory span in silence was longer than most people's.\nMIXING: Learn each topic on its own then mix them in review because switching costs you about average.\nSLEEP: Avoid all-nighters before exams because you slept under six hours last night and need rest.",
+   "tips": {
+    "WHERE": "Play the same instrumental playlist every session because you recalled more with background sound than in silence.",
+    "CHUNKS": "Do timed practice under exam conditions since your memory span in silence was longer than most people's.",
+    "MIXING": "Learn each topic on its own then mix them in review because switching costs you about average.",
+    "SLEEP": "Avoid all-nighters before exams because you slept under six hours last night and need rest."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.54,
+   "error": null
+  },
+  {
+   "id": "test-043",
+   "person": "srm:sub-034",
+   "text": "WHERE: Agree quiet study hours with the people you live with because background sound lowered your recall significantly.\nCHUNKS: Do timed practice under exam conditions since your memory span in silence was longer than most people's.\nMIXING: Alternate between two subjects across the session because you switch between tasks more easily than most people.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with the people you live with because background sound lowered your recall significantly.",
+    "CHUNKS": "Do timed practice under exam conditions since your memory span in silence was longer than most people's.",
+    "MIXING": "Alternate between two subjects across the session because you switch between tasks more easily than most people."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.72,
+   "error": null
+  },
+  {
+   "id": "test-044",
+   "person": "srm:sub-035",
+   "text": "WHERE: Skip hunting for the perfect spot and spend that effort testing yourself since sound made little difference.\nCHUNKS: Learn a short set of ideas then link them in a practice question because your memory span is average.\nMIXING: Alternate between two subjects across the session since you switch between tasks more easily than most peers.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and spend that effort testing yourself since sound made little difference.",
+    "CHUNKS": "Learn a short set of ideas then link them in a practice question because your memory span is average.",
+    "MIXING": "Alternate between two subjects across the session since you switch between tasks more easily than most peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.74,
+   "error": null
+  },
+  {
+   "id": "test-045",
+   "person": "srm:sub-035",
+   "text": "MIXING: Alternate between two subjects across the session since you switch between tasks more easily than peers.",
+   "tips": {
+    "MIXING": "Alternate between two subjects across the session since you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 0.96,
+   "error": null
+  },
+  {
+   "id": "test-046",
+   "person": "srm:sub-047",
+   "text": "WHERE: Skip hunting for the perfect spot and spend that effort testing yourself since sound made little difference to your recall.\nCHUNKS: Group facts into small clusters of three or four because your memory span in silence was about average.\nSLEEP: Set a fixed bedtime especially in the week before exams since you slept under six hours last night.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and spend that effort testing yourself since sound made little difference to your recall.",
+    "CHUNKS": "Group facts into small clusters of three or four because your memory span in silence was about average.",
+    "SLEEP": "Set a fixed bedtime especially in the week before exams since you slept under six hours last night."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 2.83,
+   "error": null
+  },
+  {
+   "id": "test-047",
+   "person": "srm:sub-047",
+   "text": "WHERE: Use short waits and commutes for flashcards since background sound made little difference to your recall.\nCHUNKS: Study a few related ideas then close the book to recall them because your silence memory span is average.\nMIXING: Batch similar work like all reading first since switching between tasks slows you down more than others.\nSLEEP: Review the hardest material in the evening then sleep on it because you slept under six hours.",
+   "tips": {
+    "WHERE": "Use short waits and commutes for flashcards since background sound made little difference to your recall.",
+    "CHUNKS": "Study a few related ideas then close the book to recall them because your silence memory span is average.",
+    "MIXING": "Batch similar work like all reading first since switching between tasks slows you down more than others.",
+    "SLEEP": "Review the hardest material in the evening then sleep on it because you slept under six hours."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.59,
+   "error": null
+  },
+  {
+   "id": "test-048",
+   "person": "srm:sub-049",
+   "text": "WHERE: Play an instrumental playlist without lyrics while you study because you recalled more with background sound than in silence.\nCHUNKS: Summarise each section on one index card then use the cards for a full problem since your silent memory span was average.\nMIXING: Alternate between two subjects across the session because you switch between tasks more easily than most people your age.",
+   "tips": {
+    "WHERE": "Play an instrumental playlist without lyrics while you study because you recalled more with background sound than in silence.",
+    "CHUNKS": "Summarise each section on one index card then use the cards for a full problem since your silent memory span was average.",
+    "MIXING": "Alternate between two subjects across the session because you switch between tasks more easily than most people your age."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.1,
+   "error": null
+  },
+  {
+   "id": "test-049",
+   "person": "srm:sub-049",
+   "text": "WHERE: Wear foam earplugs while reading and memorising because background sound lowered your recall significantly.\nCHUNKS: Do timed practice under exam conditions since your memory span in silence was longer than most.\nMIXING: Alternate between two subjects across the session because you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Wear foam earplugs while reading and memorising because background sound lowered your recall significantly.",
+    "CHUNKS": "Do timed practice under exam conditions since your memory span in silence was longer than most.",
+    "MIXING": "Alternate between two subjects across the session because you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.61,
+   "error": null
+  },
+  {
+   "id": "test-050",
+   "person": "srm:sub-055",
+   "text": "WHERE: Study in a caf\u00e9 or busy common room because you recalled more with background sound than in silence.\nCHUNKS: Learn a short set of ideas, test yourself, then link them in a practice question since your memory span is average.\nMIXING: Batch similar work like all reading first then all problems because switching tasks slows you down more than most.",
+   "tips": {
+    "WHERE": "Study in a caf\u00e9 or busy common room because you recalled more with background sound than in silence.",
+    "CHUNKS": "Learn a short set of ideas, test yourself, then link them in a practice question since your memory span is average.",
+    "MIXING": "Batch similar work like all reading first then all problems because switching tasks slows you down more than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 3.0,
+   "error": null
+  },
+  {
+   "id": "test-051",
+   "person": "srm:sub-055",
+   "text": "WHERE: Agree quiet study hours with the people you live with because background sound lowered your recall.\nCHUNKS: Study a few related ideas then close the book and recall them since your memory span in silence was average.\nMIXING: Use a website blocker during each study block because switching between tasks slowed you more than most.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with the people you live with because background sound lowered your recall.",
+    "CHUNKS": "Study a few related ideas then close the book and recall them since your memory span in silence was average.",
+    "MIXING": "Use a website blocker during each study block because switching between tasks slowed you more than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.74,
+   "error": null
+  },
+  {
+   "id": "test-052",
+   "person": "srm:sub-060",
+   "text": "WHERE: Play an instrumental playlist without lyrics because you recalled more with background sound than in silence.\nCHUNKS: Group facts into small clusters of three or four since your memory span in silence was about average.\nMIXING: Use one flashcard deck that mixes several subjects because you switch between tasks more easily than most.",
+   "tips": {
+    "WHERE": "Play an instrumental playlist without lyrics because you recalled more with background sound than in silence.",
+    "CHUNKS": "Group facts into small clusters of three or four since your memory span in silence was about average.",
+    "MIXING": "Use one flashcard deck that mixes several subjects because you switch between tasks more easily than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.69,
+   "error": null
+  },
+  {
+   "id": "test-053",
+   "person": "srm:sub-060",
+   "text": "WHERE: Pick the place easiest to reach and start straight away since sound made little difference to your recall.\nCHUNKS: Read a worked example then solve a similar problem alone because your silent memory span is about average.\nMIXING: Shuffle problem types in practice sets so you choose the method since you switch between tasks more easily than peers.",
+   "tips": {
+    "WHERE": "Pick the place easiest to reach and start straight away since sound made little difference to your recall.",
+    "CHUNKS": "Read a worked example then solve a similar problem alone because your silent memory span is about average.",
+    "MIXING": "Shuffle problem types in practice sets so you choose the method since you switch between tasks more easily than peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.87,
+   "error": null
+  },
+  {
+   "id": "test-054",
+   "person": "srm:sub-078",
+   "text": "WHERE: Turn notification sounds off and set your phone to silent because background sound lowered your recall significantly.\nCHUNKS: Write one idea from memory before moving on since your memory span in silence was shorter than most.\nMIXING: Use a website blocker during each study block because switching between tasks slowed you more than most.",
+   "tips": {
+    "WHERE": "Turn notification sounds off and set your phone to silent because background sound lowered your recall significantly.",
+    "CHUNKS": "Write one idea from memory before moving on since your memory span in silence was shorter than most.",
+    "MIXING": "Use a website blocker during each study block because switching between tasks slowed you more than most."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.69,
+   "error": null
+  },
+  {
+   "id": "test-055",
+   "person": "srm:sub-078",
+   "text": "WHERE: Study early in the morning before home gets noisy because background sound lowered your recall significantly.\nCHUNKS: Use flashcards that hold one fact each since your silence memory span was shorter than most.\nMIXING: Keep your phone in another room and change subjects only at breaks because switching slowed you down.\nSLEEP: Turn screens off well before bed since you slept under six hours last night.",
+   "tips": {
+    "WHERE": "Study early in the morning before home gets noisy because background sound lowered your recall significantly.",
+    "CHUNKS": "Use flashcards that hold one fact each since your silence memory span was shorter than most.",
+    "MIXING": "Keep your phone in another room and change subjects only at breaks because switching slowed you down.",
+    "SLEEP": "Turn screens off well before bed since you slept under six hours last night."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.36,
+   "error": null
+  },
+  {
+   "id": "test-056",
+   "person": "srm:sub-087",
+   "text": "WHERE: Agree on quiet study hours with housemates because background sound lowered your recall significantly.\nCHUNKS: Solve full past-paper problems from start to finish since your memory span in silence was longer than most.\nMIXING: Keep separate notes per topic but use shuffled flashcards when reviewing because switching costs you about average.",
+   "tips": {
+    "WHERE": "Agree on quiet study hours with housemates because background sound lowered your recall significantly.",
+    "CHUNKS": "Solve full past-paper problems from start to finish since your memory span in silence was longer than most.",
+    "MIXING": "Keep separate notes per topic but use shuffled flashcards when reviewing because switching costs you about average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.72,
+   "error": null
+  },
+  {
+   "id": "test-057",
+   "person": "srm:sub-087",
+   "text": "WHERE: Study in the group area of the library because you recalled more with background sound than in silence.\nCHUNKS: Talk through a complete solution out loud as if teaching a friend since your memory span in silence was longer.\nMIXING: Learn each topic on its own then mix topics in review because switching tasks cost you about as much as others.",
+   "tips": {
+    "WHERE": "Study in the group area of the library because you recalled more with background sound than in silence.",
+    "CHUNKS": "Talk through a complete solution out loud as if teaching a friend since your memory span in silence was longer.",
+    "MIXING": "Learn each topic on its own then mix topics in review because switching tasks cost you about as much as others."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.96,
+   "error": null
+  },
+  {
+   "id": "test-058",
+   "person": "srm:sub-090",
+   "text": "WHERE: Skip hunting for the perfect spot and spend that effort on testing yourself since sound made little difference.\nCHUNKS: Split each chapter into short sections and quiz yourself after each because your silent memory span is shorter.\nMIXING: Shuffle problem types in practice sets so you choose the method yourself since you switch tasks easily.",
+   "tips": {
+    "WHERE": "Skip hunting for the perfect spot and spend that effort on testing yourself since sound made little difference.",
+    "CHUNKS": "Split each chapter into short sections and quiz yourself after each because your silent memory span is shorter.",
+    "MIXING": "Shuffle problem types in practice sets so you choose the method yourself since you switch tasks easily."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.73,
+   "error": null
+  },
+  {
+   "id": "test-059",
+   "person": "srm:sub-090",
+   "text": "WHERE: Agree quiet study hours with housemates because background sound lowered your recall significantly.\nCHUNKS: Read a worked example then solve a similar problem since your memory span in silence was average.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with housemates because background sound lowered your recall significantly.",
+    "CHUNKS": "Read a worked example then solve a similar problem since your memory span in silence was average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true
+   },
+   "strict_problems": [],
+   "seconds": 1.69,
+   "error": null
+  },
+  {
+   "id": "test-060",
+   "person": "srm:sub-092",
+   "text": "WHERE: Agree quiet study hours with housemates because background sound lowered your recall significantly.\nCHUNKS: Summarise each section on one index card since your silent memory span was average.\nMIXING: Keep separate notes per topic but use shuffled flashcards because switching costs you about average.",
+   "tips": {
+    "WHERE": "Agree quiet study hours with housemates because background sound lowered your recall significantly.",
+    "CHUNKS": "Summarise each section on one index card since your silent memory span was average.",
+    "MIXING": "Keep separate notes per topic but use shuffled flashcards because switching costs you about average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.47,
+   "error": null
+  },
+  {
+   "id": "test-061",
+   "person": "srm:sub-092",
+   "text": "WHERE: Rotate between a few places since background sound made little difference to recall.\nCHUNKS: Group facts into small clusters of three or four because your memory span in silence was average.\nMIXING: Shuffle problem types in practice sets since you switch between tasks more easily than most peers.",
+   "tips": {
+    "WHERE": "Rotate between a few places since background sound made little difference to recall.",
+    "CHUNKS": "Group facts into small clusters of three or four because your memory span in silence was average.",
+    "MIXING": "Shuffle problem types in practice sets since you switch between tasks more easily than most peers."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.5,
+   "error": null
+  },
+  {
+   "id": "test-062",
+   "person": "srm:sub-095",
+   "text": "WHERE: Play an instrumental playlist without lyrics because you recalled more with background sound than in silence.\nCHUNKS: Use flashcards that hold one fact each since your memory span in silence was shorter than most.\nMIXING: Take a mixed quiz across the week's topics at the end of each week because switching costs you about average.",
+   "tips": {
+    "WHERE": "Play an instrumental playlist without lyrics because you recalled more with background sound than in silence.",
+    "CHUNKS": "Use flashcards that hold one fact each since your memory span in silence was shorter than most.",
+    "MIXING": "Take a mixed quiz across the week's topics at the end of each week because switching costs you about average."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true
+   },
+   "strict_problems": [],
+   "seconds": 2.87,
+   "error": null
+  },
+  {
+   "id": "test-063",
+   "person": "srm:sub-095",
+   "text": "WHERE: Rotate between a few places to help recall later since background sound made little difference to your performance.\nCHUNKS: Use flashcards that hold one fact each because your memory span in silence was shorter than most.\nMIXING: Batch similar work like all reading first then problems since switching tasks slowed you down more than others.\nSLEEP: Review the hardest material in the evening then sleep on it because you slept under six hours.",
+   "tips": {
+    "WHERE": "Rotate between a few places to help recall later since background sound made little difference to your performance.",
+    "CHUNKS": "Use flashcards that hold one fact each because your memory span in silence was shorter than most.",
+    "MIXING": "Batch similar work like all reading first then problems since switching tasks slowed you down more than others.",
+    "SLEEP": "Review the hardest material in the evening then sleep on it because you slept under six hours."
+   },
+   "app_ok": {
+    "WHERE": true,
+    "CHUNKS": true,
+    "MIXING": true,
+    "SLEEP": true
+   },
+   "strict_problems": [],
+   "seconds": 3.62,
+   "error": null
+  }
+ ]
+}
