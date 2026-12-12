@@ -72,7 +72,7 @@ How the columns are measured (`score_tips.py`):
 | Adapter | LoRA rank 32, alpha 64, dropout 0, on q, k, v, o, gate, up and down projections |
 | Optimiser | learning rate 1e-4, cosine schedule to 10%, warmup 5%, 2 epochs, largest batch, loss on answers only |
 | Steps | 42 |
-| Held-out loss | 0.21 at the end of training (cards from people kept out of training) |
+| Loss | training 2.33 at the first step → 0.22 at step 42; held-out 0.44 at step 10 → 0.21 at step 42 (`trainer_state.json` in the downloaded adapter) |
 | Platform | Adaption AutoScientist, up to two rounds; the second round it chose did not beat the first |
 
 v1, for comparison, used Adaption's recommended settings (rank 16, alpha 32, learning rate 5e-5, one epoch, 21
