@@ -2,7 +2,7 @@
   <a href="https://goolars.github.io/ready/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
-      <img src="docs/hero-light.png" alt="Ready. How do you study best? Three short browser tests and an optional EEG recording become a study plan built on your own results." width="100%">
+      <img src="docs/hero-light.png" alt="Ready. How do you study best? Start, 3 minutes, or see an example. Above a drawn brain: your cognitive performance and your brain's alpha rhythm." width="100%">
     </picture>
   </a>
 </p>
