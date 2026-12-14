@@ -16,10 +16,10 @@ APP, NA, NB, JUDGE = sys.argv[1:5]
 HERE = Path(__file__).parent
 sys.path.insert(0, APP)
 import server  # noqa: E402  (loads the API key from the app's .env)
-from adaption import Adaption  # noqa: E402
+sys.path.insert(0, str(HERE))
+from adaption_call import respond  # noqa: E402
 
-client = Adaption()
-cards = {c["id"]: c for c in json.load(open(HERE / "ready_eval_cards_v4.json"))}
+cards = {c["id"]: c for c in json.load(open(HERE / os.environ.get("EVAL_CARDS", "ready_eval_cards_v4.json")))}
 A = {r["id"]: r for r in json.load(open(HERE / "results" / f"tips_{NA}.json"))["cards"]}
 B = {r["id"]: r for r in json.load(open(HERE / "results" / f"tips_{NB}.json"))["cards"]}
 
@@ -45,14 +45,11 @@ def shown(r, keys):
 def ask(card, t1, t2):
     msg = f"Student card:\n{card['card']}\n\nTip set 1:\n{t1}\n\nTip set 2:\n{t2}"
     for _ in range(3):
-        try:
-            out = client.responses.create(model=JUDGE, instructions=RUBRIC, input=msg, max_output_tokens=8000,
-                                          temperature=0, timeout=300).output_text
-            m = re.findall(r"WINNER:\s*(1|2|TIE)", out.upper())
-            if m:
-                return m[-1], out.strip()
-        except Exception:
-            continue
+        # waits out Adaption's per-minute rate limit instead of counting a refused request as a tie
+        out = respond(JUDGE, msg, instructions=RUBRIC, max_output_tokens=8000, temperature=0, timeout=300, think=True)
+        m = re.findall(r"WINNER:\s*(1|2|TIE)", out.upper())
+        if m:
+            return m[-1], out.strip()
     return "TIE", "(no verdict)"
 
 
@@ -71,5 +68,5 @@ n = len(log)
 summary = {"judge": JUDGE, "a": NA, "b": NB, "cards": n, "a_wins": t["A"], "ties": t["tie"], "b_wins": t["B"],
            "a_win_rate": round((t["A"] + 0.5 * t["tie"]) / n, 3),
            "no_verdict": sum("(no verdict)" in (r["reason_A_first"] + r["reason_B_first"]) for r in log)}
-json.dump({"summary": summary, "cards": log}, open(HERE / "results" / f"judge_{JUDGE}_{NA}_vs_{NB}.json", "w"), indent=1)
+json.dump({"summary": summary, "cards": log}, open(HERE / "results" / f"judge_{JUDGE}_{NA}_vs_{NB}{'_256' if 'v5' in os.environ.get('EVAL_CARDS', '') else ''}.json", "w"), indent=1)
 print(json.dumps(summary))

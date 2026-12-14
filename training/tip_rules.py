@@ -89,3 +89,30 @@ def reason_problems(tips, decisions):
 
 def is_personal(key, tip):
     return bool(PERSONAL[key].search(tip))
+
+
+# ---- Number words, as the blind judges read the rules -------------------------------------------------------------
+# The app's rules say "no numbers". Its runtime check only blocks digits, and NUMBER_WORDS above lets "one" through,
+# but both judges count every spelled-out number against a tip: all nine of v2's losses to Gemma under DeepSeek cite
+# words like "one" ("read one small idea"). From v5 on, training data and scoring treat these as numbers too.
+ANY_NUMBER_WORD = re.compile(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|"
+                             r"hundred|first|second|third|once|twice|single|half|dozen|couple|percent\w*|minutes?|hours?)\b", re.I)
+
+
+def number_words(tip):
+    return [m.group(0).lower() for m in ANY_NUMBER_WORD.finditer(tip)]
+
+
+# ---- WHERE reasons that the card does not support ----------------------------------------------------------------
+# From v5 the plan says "Study in silence" for most people, because four rounds a side cannot show one person's sound
+# effect and sound lowers recall for most people (server.py, analysis/where_rule.py). So a silence tip may now sit on a
+# card where this student did as well or better with sound; it must not tell them sound lowered *their* recall.
+SOUND_HARM = re.compile(r"\b(lower\w*|hurt\w*|cost\w*|drop\w*|cut|cuts|reduc\w*|disrupt\w*|harm\w*|worse|weaken\w*|interfer\w*)\b", re.I)
+YOUR_RESULT = re.compile(r"\byour (own )?(recall|memory|score|result|test)", re.I)
+
+
+def where_claim_problems(tips, card):
+    t = tips.get("WHERE")
+    if not t or not card or re.search(r"\(\d+ points lower with sound\)", card):
+        return []
+    return ["WHERE: says sound lowered their recall, which the card does not show"] if (YOUR_RESULT.search(t) and SOUND_HARM.search(t)) else []

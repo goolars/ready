@@ -8,7 +8,8 @@ Scores per card: does the app accept every tip (server.parse_tips + server.tip_o
 does the set pass the strict rules (tip_rules.check: format, length, no contradiction), and seconds taken.
 
 Usage: python eval_tips.py /path/to/brainprofile NAME WRITER ARGS...
-Writes results/tips_NAME.json next to this script.
+Writes results/tips_NAME.json next to this script. EVAL_CARDS=ready_eval_cards_v5.json uses the larger test set (256 cards);
+cards already answered in results/tips_NAME.json are kept, so only new cards are written.
 """
 import sys, json, time, os
 from pathlib import Path
@@ -22,7 +23,9 @@ import server  # noqa: E402
 from tip_rules import check  # noqa: E402
 import httpx  # noqa: E402
 
-cards = json.load(open(HERE / "ready_eval_cards_v4.json"))
+cards = json.load(open(HERE / os.environ.get("EVAL_CARDS", "ready_eval_cards_v4.json")))
+OUT = HERE / "results" / f"tips_{NAME}.json"
+kept = {r["id"]: r for r in json.load(open(OUT))["cards"]} if OUT.exists() else {}
 
 
 def write(card):
@@ -55,9 +58,10 @@ def one(c):
 
 workers = 4 if KIND == "adaption" else 1  # local servers answer one request at a time
 with ThreadPoolExecutor(workers) as pool:
-    res = list(pool.map(one, cards))
+    new = dict(zip([c["id"] for c in cards if c["id"] not in kept], pool.map(one, [c for c in cards if c["id"] not in kept])))
+res = [kept.get(c["id"]) or new[c["id"]] for c in cards]
 os.makedirs(HERE / "results", exist_ok=True)
-json.dump({"name": NAME, "writer": [KIND] + ARGS, "cards": res}, open(HERE / "results" / f"tips_{NAME}.json", "w"), indent=1)
+json.dump({"name": NAME, "writer": [KIND] + ARGS, "cards": res}, open(OUT, "w"), indent=1)
 n = sum(len(r["app_ok"]) for r in res); good = sum(sum(r["app_ok"].values()) for r in res)
 strict = sum(not r["strict_problems"] for r in res); secs = sorted(r["seconds"] for r in res)
 print(f"{NAME}: app accepts {good}/{n} tips | strict pass {strict}/{len(res)} cards | "

@@ -1,0 +1,50 @@
+{
+ "ready-qwen-v2-q8": {
+  "app_ok": "672/672",
+  "strict": "256/256",
+  "reasons_ok": 0.993,
+  "no_number_words": 0.588,
+  "personal": 0.29,
+  "distinct_2": 0.047,
+  "top_idea": 0.937,
+  "top_action": 0.935,
+  "distinct_actions": 0.111,
+  "median_s": 4.9
+ },
+ "ready-qwen-v5-q8": {
+  "app_ok": "672/672",
+  "strict": "255/256",
+  "reasons_ok": 1.0,
+  "no_number_words": 1.0,
+  "personal": 0.283,
+  "distinct_2": 0.094,
+  "top_idea": 0.59,
+  "top_action": 0.59,
+  "distinct_actions": 0.166,
+  "median_s": 2.5
+ },
+ "ready-qwen-v6-q8": {
+  "app_ok": "672/672",
+  "strict": "256/256",
+  "reasons_ok": 1.0,
+  "no_number_words": 1.0,
+  "personal": 0.232,
+  "distinct_2": 0.079,
+  "top_idea": 0.673,
+  "top_action": 0.671,
+  "distinct_actions": 0.15,
+  "median_s": 2.4
+ },
+ "ready-qwen-v7-q8": {
+  "app_ok": "672/672",
+  "strict": "256/256",
+  "reasons_ok": 1.0,
+  "no_number_words": 1.0,
+  "personal": 0.217,
+  "distinct_2": 0.072,
+  "top_idea": 0.694,
+  "top_action": 0.694,
+  "distinct_actions": 0.131,
+  "median_s": 2.3
+ }
+}

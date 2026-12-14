@@ -1,0 +1,19 @@
+{
+ "cards_scored": 1372,
+ "sft_rows": 1043,
+ "pairs": 1187,
+ "mean_chosen_reward": 8.44,
+ "chosen_tips_by_writer": {
+  "qwen27b": 2281,
+  "gemma31b": 351,
+  "v2": 139,
+  "qwen397b": 101,
+  "qwen397b-reason": 49,
+  "qwen397b-plain": 37
+ },
+ "pairs: rule break (teacher)": 389,
+ "dropped: a tip below 7": 253,
+ "pairs: rule break (v2)": 615,
+ "pairs: lower score": 183,
+ "no scored candidate": 76
+}

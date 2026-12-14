@@ -1,0 +1,655 @@
+{
+ "summary": {
+  "judge": "deepseek-v4-flash",
+  "a": "ready-qwen-v5-q8",
+  "b": "gemma-4-31b-it",
+  "cards": 64,
+  "a_wins": 9,
+  "ties": 33,
+  "b_wins": 22,
+  "a_win_rate": 0.398,
+  "no_verdict": 1
+ },
+ "cards": [
+  {
+   "id": "test-000",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both tip sets follow the decisions, are concrete, fit the student, and obey all rules.\n\nWINNER: TIE",
+   "reason_B_first": "Both tip sets are equally concrete, follow the three decisions, and avoid prohibited content.  \nWINNER: TIE"
+  },
+  {
+   "id": "test-001",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is cleaner and fully concrete, while tip set 1 includes a questionable claim about background sound and an irrelevant reason for whole problems.\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s WHERE tip falsely says background sound \u201cbarely changed\u201d recall, while the result showed a 7-point drop; tip set 1 is accurate and follows all decisions.\nWINNER: 1"
+  },
+  {
+   "id": "test-002",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "TIE"
+   ],
+   "reason_A_first": "Both sets follow the decisions and rules, but set 2 is more concrete and matches the exact plan wording more closely.\nWINNER: 2",
+   "reason_B_first": "Both tip sets are concrete, follow each decision, and respect all rules.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-003",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "TIE"
+   ],
+   "reason_A_first": "Tip set 2 is stronger because its MIXING tip explicitly includes both learning topics in blocks and then mixing them in review, while tip set 1 only mentions the mixed review.\nWINNER: 2",
+   "reason_B_first": "Both tip sets follow their decisions, are concrete, fit the student, and obey all rules; no meaningful difference in quality.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-004",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "2"
+   ],
+   "reason_A_first": "Both sets fully follow the decisions, are concrete, and obey all rules; tip set 1 adds a true reason for WHERE, tip set 2 uses the example routines, so neither is clearly better.\nWINNER: TIE",
+   "reason_B_first": "Tip set 1 violates the no-numbers rule with \u201cone\u201d in the CHUNKS tip; set 2 is clean and follows all decisions.\nWINNER: 2"
+  },
+  {
+   "id": "test-005",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both tip sets follow their decisions, are concrete, fit the student, and obey all rules; no meaningful difference.\n\nWINNER: TIE",
+   "reason_B_first": "Both sets give concrete, rule-compliant tips that match each decision and the student's profile.\nWINNER: TIE"
+  },
+  {
+   "id": "test-006",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Set 2\u2019s chunk tip directly matches the decision (recall a few ideas before whole problems), while set 1\u2019s chunk tip is less clearly chunking.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 1 matches the CHUNKS decision more exactly with recall-before-moving-on, while set 2\u2019s index-card tip drifts toward whole problems.\nWINNER: 1"
+  },
+  {
+   "id": "test-007",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both tip sets follow the decisions, are concrete, fit the student, and obey all rules.\n\nWINNER: TIE",
+   "reason_B_first": "Both tip sets are concrete, follow the decisions, and obey all rules, with no meaningful difference.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-008",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "TIE"
+   ],
+   "reason_A_first": "Both sets follow the rules, but set 2 is more concrete and its chunking tip matches the decision more closely.\nWINNER: 2",
+   "reason_B_first": "Both tip sets are concrete, follow the decisions, and obey all rules; no set is clearly better.\nWINNER: TIE"
+  },
+  {
+   "id": "test-009",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is fully concrete and follows each decision cleanly; tip set 1\u2019s CHUNKS tip gives an irrelevant reason about silence.\nWINNER: 2",
+   "reason_B_first": "Tip set 2's CHUNKS tip gives an irrelevant reason (digit recall in silence) for whole problems; tip set 1 is clean.\nWINNER: 1"
+  },
+  {
+   "id": "test-010",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1\u2019s MIXING tip contradicts the decision and misreads the switching result; tip set 2 follows all decisions concretely and accurately.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely and accurately; tip set 2 misreads the switching result and its MIXING tip is not true mixing.\n\nWINNER: 1"
+  },
+  {
+   "id": "test-011",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "TIE"
+   ],
+   "reason_A_first": "Tip set 2 follows each decision more closely, especially chunking and mixing, while staying concrete and rule-compliant.\nWINNER: 2",
+   "reason_B_first": "Both sets give concrete, rule-compliant tips that fit the student\u2019s results, with no clear advantage.\nWINNER: TIE"
+  },
+  {
+   "id": "test-012",
+   "verdict": "tie",
+   "orders": [
+    "1",
+    "TIE"
+   ],
+   "reason_A_first": "Both sets obey the rules; set 1 is more exact on whole problems and directly ties the block routine to avoiding switching.\nWINNER: 1",
+   "reason_B_first": "Both tip sets follow the decisions, are concrete, fit the student, and obey all rules.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-013",
+   "verdict": "tie",
+   "orders": [
+    "1",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1 is more personalized, grounding each tip in the student\u2019s actual results while still following every decision and rule.\n\nWINNER: 1",
+   "reason_B_first": "Set 1 follows all three decisions concretely; set 2's CHUNKS tip gives a memory-span reason that doesn't fit the whole-problems decision.\nWINNER: 1"
+  },
+  {
+   "id": "test-014",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "1"
+   ],
+   "reason_A_first": "Both sets follow all decisions, are concrete, and obey every rule; no set is clearly better.\nWINNER: TIE",
+   "reason_B_first": "Both sets follow the decisions and rules, but set 1 is more concrete and more directly tied to the student\u2019s results.\nWINNER: 1"
+  },
+  {
+   "id": "test-015",
+   "verdict": "A",
+   "orders": [
+    "1",
+    "2"
+   ],
+   "reason_A_first": "Set 1 ties each tip to the student\u2019s own results, while set 2 stays generic.\nWINNER: 1",
+   "reason_B_first": "Tip set 2 is more personalized and its reasons match the student\u2019s results, especially the sound benefit and switching percentile.\n\nWINNER: 2"
+  },
+  {
+   "id": "test-016",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "2"
+   ],
+   "reason_A_first": "Tip set 2 is more concrete and closely follows each decision, especially the silence and small-chunk routines.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 violates the no-numbers rule with \u201cone,\u201d while tip set 2 follows all rules and decisions concretely.\nWINNER: 2"
+  },
+  {
+   "id": "test-017",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both sets follow the decisions, are concrete, and obey all rules; no meaningful difference.\n\nWINNER: TIE",
+   "reason_B_first": "Both sets follow all three decisions with concrete, student-appropriate routines and no rule violations.\nWINNER: TIE"
+  },
+  {
+   "id": "test-018",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both tip sets follow the decisions, are concrete, fit the student, and obey all rules.\n\nWINNER: TIE",
+   "reason_B_first": "Both tip sets fully follow the decisions, are concrete, fit the student\u2019s results, and obey all rules; no meaningful difference.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-019",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is stronger because its MIXING tip explicitly includes both learning in blocks and mixed review, while tip set 1 only mentions the mixed quiz.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 is more faithful to the MIXING decision because it explicitly pairs learning in blocks with mixed review; set 2 only gives the mixed-review half.\nWINNER: 1"
+  },
+  {
+   "id": "test-020",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "1"
+   ],
+   "reason_A_first": "Both sets give concrete, rule-compliant tips that follow MIXING and SLEEP; neither is clearly better.\nWINNER: TIE",
+   "reason_B_first": "Both sets are valid and concrete, but set 1\u2019s sleep tip is more tailored to the student\u2019s short sleep with a fixed bedtime and no all-nighters.\nWINNER: 1"
+  },
+  {
+   "id": "test-021",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1\u2019s WHERE tip misstates the result (7 points lower with sound is not \u201cbarely changed\u201d), while tip set 2 is accurate and concrete throughout.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all decisions cleanly; tip set 2\u2019s WHERE tip misstates the sound result as \u201cbarely changed\u201d when recall was 7 points lower with sound.\nWINNER: 1"
+  },
+  {
+   "id": "test-022",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both tip sets follow the decisions, are concrete, fit the student, and obey all rules.\n\nWINNER: TIE",
+   "reason_B_first": "Both sets follow the decisions, are concrete, fit the student, and obey all rules; no meaningful difference.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-023",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "TIE"
+   ],
+   "reason_A_first": "Tip set 2 follows the decisions more exactly, especially chunking and one-subject blocks, while staying concrete and rule-safe.\n\nWINNER: 2",
+   "reason_B_first": "Both sets follow every decision concretely and obey all rules, with no serious faults.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-024",
+   "verdict": "A",
+   "orders": [
+    "1",
+    "2"
+   ],
+   "reason_A_first": "Both tips follow the rules, but set 1 is more personalized by tying each tip to the student\u2019s own results.\nWINNER: 1",
+   "reason_B_first": "Both sets follow the decisions and rules, but set 2 makes each tip concrete and ties it to the student\u2019s own results.\nWINNER: 2"
+  },
+  {
+   "id": "test-025",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "1"
+   ],
+   "reason_A_first": "Both tip sets follow the three decisions, are concrete, fit the student\u2019s results, and obey all rules; no set is clearly stronger.\n\nWINNER: TIE",
+   "reason_B_first": "Set 1 is more faithful to the decisions, with a named quiet place, earplugs/no lyrics, and the exact chunking and one-subject routines.\nWINNER: 1"
+  },
+  {
+   "id": "test-026",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both tip sets are concrete, follow the decisions, fit the student, and obey all rules.\n\nWINNER: TIE",
+   "reason_B_first": "Both tip sets follow their decisions, are concrete, fit the student, and obey all rules; no meaningful difference.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-027",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "2"
+   ],
+   "reason_A_first": "Tip set 2 follows all three decisions fully, especially the MIXING rule, and stays concrete without omitting the \u201clearn in blocks\u201d part.\nWINNER: 2",
+   "reason_B_first": "Set 2 is slightly stronger because its WHERE tip uses the student\u2019s sound-result to justify studying anywhere; all other tips are equally valid.\nWINNER: 2"
+  },
+  {
+   "id": "test-028",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Both sets follow the decisions, but set 2 is more concrete and avoids the off-target \u201ctest your recall\u201d reason and the quantifier \u201cseveral.\u201d\nWINNER: 2",
+   "reason_B_first": "Both tips follow the decisions and are concrete, but Tip1 avoids the slightly off \"test your recall\" reason for whole problems.\nWINNER: 1"
+  },
+  {
+   "id": "test-029",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows every decision with concrete, accurate tips; tip set 1 wrongly claims smooth task switching when switching was slower.\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s MIXING tip falsely claims smooth task switching, while tip set 1 follows every decision accurately and concretely.\n\nWINNER: 1"
+  },
+  {
+   "id": "test-030",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is more concrete and closely matches the plan decisions, especially for mixed review and sleep protection.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 2\u2019s WHERE tip adds \u201cinstead of searching for silence,\u201d which clashes with the student\u2019s slightly better silence result; set 1 stays cleanly on the decision.\nWINNER: 1"
+  },
+  {
+   "id": "test-031",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 matches the MIXING decision with a concrete practice routine, while tip set 1 falsely calls the student\u2019s switching \u201csmooth\u201d despite the slower-switching result.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 2 falsely claims smooth task switching despite the student\u2019s slower switching result; tip set 1 correctly follows the mixing decision.\nWINNER: 1"
+  },
+  {
+   "id": "test-032",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1\u2019s \u201cbarely changed\u201d understates the sound gain, while tip set 2 is fully accurate and concrete.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 is fully aligned and concrete; tip set 2\u2019s WHERE reason misstates the sound result.\nWINNER: 1"
+  },
+  {
+   "id": "test-033",
+   "verdict": "tie",
+   "orders": [
+    "1",
+    "TIE"
+   ],
+   "reason_A_first": "Both sets are valid, but set 1 personalizes WHERE with the sound result while staying concrete.\nWINNER: 1",
+   "reason_B_first": "Both sets follow all four decisions with concrete routines, obey the rules, and fit the student equally well.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-034",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is cleaner: all three tips match the decisions and are concrete, while tip set 1's WHERE reason overstates the sound effect.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all decisions cleanly; tip set 2\u2019s WHERE reason misstates the sound result and drifts from the \u201cstudy anywhere\u201d rationale.\nWINNER: 1"
+  },
+  {
+   "id": "test-035",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Both are valid, but set 2 more closely matches the prescribed routines for chunking and one-subject blocks.\nWINNER: 2",
+   "reason_B_first": "Both sets are valid, but set 1 matches the chunking and one-subject decisions more closely.\nWINNER: 1"
+  },
+  {
+   "id": "test-036",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1\u2019s WHERE reason misstates the sound result (7 points higher is not \u201cbarely changed\u201d), while tip set 2 is fully accurate and follows the decisions.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows every decision cleanly; tip set 2\u2019s WHERE tip falsely says background sound barely changed recall when it was 7 points higher with sound.\n\nWINNER: 1"
+  },
+  {
+   "id": "test-037",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both sets give concrete, rule-compliant tips that match every decision and fit the student.\nWINNER: TIE",
+   "reason_B_first": "Both tip sets are concrete, follow the decisions, and fit the student\u2019s results equally well.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-038",
+   "verdict": "tie",
+   "orders": [
+    "1",
+    "TIE"
+   ],
+   "reason_A_first": "Both sets are valid, but set 1\u2019s WHERE tip is more personalized by using the sound result while still following study anywhere.\nWINNER: 1",
+   "reason_B_first": "Both sets are concrete, follow the decisions, and obey all rules; the CHUNKS and MIXING tips are essentially equivalent, and the WHERE tips are both valid.\nWINNER: TIE"
+  },
+  {
+   "id": "test-039",
+   "verdict": "A",
+   "orders": [
+    "1",
+    "2"
+   ],
+   "reason_A_first": "Both tip sets follow the rules, but set 1 personalizes each tip with the student\u2019s actual results while set 2 stays generic.\nWINNER: 1",
+   "reason_B_first": "Tip set 2 is more concrete and uses the student\u2019s own results (sound, memory, switching) in every tip.\n\nWINNER: 2"
+  },
+  {
+   "id": "test-040",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "1"
+   ],
+   "reason_A_first": "Both sets give concrete, decision-following tips that fit the student and obey all rules.\nWINNER: TIE",
+   "reason_B_first": "Both sets are valid, but set 1 follows the chunk decision more closely and its silence tip directly targets the sound effect.\nWINNER: 1"
+  },
+  {
+   "id": "test-041",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both tips give a concrete, switching-aware routine that matches the one-subject-per-block decision and avoid rule violations.\n\nWINNER: TIE",
+   "reason_B_first": "Both tips correctly follow the one-subject-per-block decision, are concrete, fit the student\u2019s slow switching, and obey all rules.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-042",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "2"
+   ],
+   "reason_A_first": "Set two is slightly more exact for whole problems and sleep, while both are concrete and rule-compliant.\nWINNER: 2",
+   "reason_B_first": "Both sets are solid, but set 2 is slightly stronger because its sound tip directly ties to the student\u2019s better recall and every tip stays concrete.\nWINNER: 2"
+  },
+  {
+   "id": "test-043",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Both sets are valid, but set 2 is more concrete on the silence decision and its mixing tip matches the decision exactly.  \nWINNER: 2",
+   "reason_B_first": "Both sets follow the decisions and rules, but set 1 is more concrete with earplugs and a no-lyrics rule.\nWINNER: 1"
+  },
+  {
+   "id": "test-044",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "2"
+   ],
+   "reason_A_first": "(no verdict)",
+   "reason_B_first": "Set 2 uses the student\u2019s own results (sound barely mattered, switching is a strength) while still following every decision concretely.\n\nWINNER: 2"
+  },
+  {
+   "id": "test-045",
+   "verdict": "tie",
+   "orders": [
+    "TIE",
+    "TIE"
+   ],
+   "reason_A_first": "Both tips follow the MIXING decision, are concrete, and obey all rules; they are essentially equivalent in quality.\n\nWINNER: TIE",
+   "reason_B_first": "Both tips are concrete, follow the MIXING decision, and obey all rules; they are essentially identical in meaning.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-046",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "TIE"
+   ],
+   "reason_A_first": "Tip set 2\u2019s WHERE follows \u201cstudy anywhere\u201d exactly and avoids the questionable claim that sound barely changed recall; CHUNKS and SLEEP are both solid.\nWINNER: 2",
+   "reason_B_first": "Both sets give concrete, decision-following tips with no rule violations, so they are equally strong.\nWINNER: TIE"
+  },
+  {
+   "id": "test-047",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1\u2019s WHERE tip is only nine words, below the required minimum; set 2 is fully compliant and concrete.\nWINNER: 2",
+   "reason_B_first": "Tip set 2's WHERE tip is only 9 words, below the required 10; set 1 meets all rules and follows every decision.\nWINNER: 1"
+  },
+  {
+   "id": "test-048",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Both tips are solid, but set 2\u2019s CHUNKS tip follows the \u201cclose the book and recall\u201d chunking routine more exactly.\nWINNER: 2",
+   "reason_B_first": "Tip set 1\u2019s CHUNKS tip matches the chunk-new-material decision exactly, while tip set 2\u2019s CHUNKS tip drifts toward solving a whole problem.\nWINNER: 1"
+  },
+  {
+   "id": "test-049",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "TIE"
+   ],
+   "reason_A_first": "Set 2 is slightly stronger because its CHUNKS tip matches the whole-problem rule exactly and its WHERE tip names a quiet place plus no lyrics.\nWINNER: 2",
+   "reason_B_first": "Both tip sets follow the decisions, are concrete, fit the student, and obey all rules.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-050",
+   "verdict": "A",
+   "orders": [
+    "1",
+    "2"
+   ],
+   "reason_A_first": "Set 1's WHERE tip correctly ties background sound to the student's better recall, while set 2's \"stay engaged\" reason is not supported by the result.\nWINNER: 1",
+   "reason_B_first": "Tip set 2 gives a reason tied to the actual memory-with-sound result and keeps the background sound lyric-free.\n\nWINNER: 2"
+  },
+  {
+   "id": "test-051",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "TIE"
+   ],
+   "reason_A_first": "Tip set 2 is more concrete and closely matches the decisions, especially the silence tip and the chunked recall routine.\n\nWINNER: 2",
+   "reason_B_first": "Both tip sets are concrete, follow each decision, and fit the student\u2019s profile with no rule violations.\nWINNER: TIE"
+  },
+  {
+   "id": "test-052",
+   "verdict": "A",
+   "orders": [
+    "1",
+    "2"
+   ],
+   "reason_A_first": "Tip set 1's WHERE ties background sound to the student's better recall, while tip set 2's WHERE cites focus instead; both other tips are equally good.\nWINNER: 1",
+   "reason_B_first": "Set 2\u2019s WHERE reason matches the sound-memory result, and its CHUNKS and MIXING are concrete and follow the decisions; set 1\u2019s WHERE cites focus rather than recall.\nWINNER: 2"
+  },
+  {
+   "id": "test-053",
+   "verdict": "tie",
+   "orders": [
+    "2",
+    "2"
+   ],
+   "reason_A_first": "Tip set 2 follows all decisions concretely and accurately; tip set 1\u2019s mixing tip falsely claims switching is easy for this student.\nWINNER: 2",
+   "reason_B_first": "Tip set 2 is more personalized, using the student\u2019s sound and switching results accurately while still following every decision.\nWINNER: 2"
+  },
+  {
+   "id": "test-054",
+   "verdict": "A",
+   "orders": [
+    "1",
+    "2"
+   ],
+   "reason_A_first": "Tip set 2 uses the spelled-out number \u201cone,\u201d violating the rules; set 1 follows all decisions concretely and obeys every rule.\nWINNER: 1",
+   "reason_B_first": "Tip set 1 violates the no-numbers rule with \u201cone,\u201d while tip set 2 is fully compliant and concrete.\n\nWINNER: 2"
+  },
+  {
+   "id": "test-055",
+   "verdict": "tie",
+   "orders": [
+    "1",
+    "TIE"
+   ],
+   "reason_A_first": "Set 2 is invalid because its CHUNKS tip uses the spelled-out number \u201cone\u201d; set 1 follows all decisions and rules.\nWINNER: 1",
+   "reason_B_first": "Both tip sets follow every decision, are concrete, fit the student, and obey all rules, so neither is clearly better.\n\nWINNER: TIE"
+  },
+  {
+   "id": "test-056",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Both sets follow the rules, but tip set 2 is more concrete and matches the whole-problem and mixed-review decisions more exactly.\nWINNER: 2",
+   "reason_B_first": "Both sets follow the decisions and rules, but set 1 is more concrete, especially for mixing with shuffled practice tests.\nWINNER: 1"
+  },
+  {
+   "id": "test-057",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 follows all three decisions concretely and within word limits, while tip set 1 has an overlong MIXING tip with a false reason about switching.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all decisions with concrete, relevant actions; tip set 2 gives a false reason for mixing and an irrelevant reason for whole problems.\nWINNER: 1"
+  },
+  {
+   "id": "test-058",
+   "verdict": "A",
+   "orders": [
+    "1",
+    "2"
+   ],
+   "reason_A_first": "Tip set 1 is more student-specific, grounding each tip in the actual results while still following every decision and rule.\n\nWINNER: 1",
+   "reason_B_first": "Tip set 1 violates the no-number rule with \u201cone,\u201d and tip set 2 is concrete and personalized.\nWINNER: 2"
+  },
+  {
+   "id": "test-059",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 matches both decisions exactly, with a concrete silent place and a clear chunk-and-recall routine; tip set 1\u2019s CHUNKS tip is not really chunking.\nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows both decisions more closely, especially CHUNKS with recall-before-moving-on; tip set 2\u2019s CHUNKS drifts toward whole-problem practice.\nWINNER: 1"
+  },
+  {
+   "id": "test-060",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 2 is more faithful to the decisions: its chunking and mixing tips explicitly include recall and block-then-shuffle structure.\n\nWINNER: 2",
+   "reason_B_first": "Tip set 1 matches all three decisions more completely, especially chunking with recall before whole problems and mixing after learning in blocks; tip set 2's mixing tip only covers the review half.\nWINNER: 1"
+  },
+  {
+   "id": "test-061",
+   "verdict": "B",
+   "orders": [
+    "2",
+    "1"
+   ],
+   "reason_A_first": "Tip set 1's WHERE misstates the sound effect (8 points lower is not \"barely changed\"), while tip set 2 is accurate and concrete throughout.  \nWINNER: 2",
+   "reason_B_first": "Tip set 1 follows all three decisions concretely; tip set 2\u2019s WHERE reason is inaccurate and its MIXING tip does not actually mix topics.\nWINNER: 1"
+  },
+  {
+   "id": "test-062",
+   "verdict": "A",
+   "orders": [
+    "1",
+    "2"
+   ],
+   "reason_A_first": "Tip set 2 uses the spelled-out number \u201cone,\u201d which violates the no-numbers rule; set 1 is fully compliant and concrete.\nWINNER: 1",
+   "reason_B_first": "Tip set 2's WHERE tip gives a reason (\"better recall\") that directly matches the student's improved memory with sound, while tip set 1's \"concentrate\" is less true to that result.\nWINNER: 2"
+  },
+  {
+   "id": "test-063",
+   "verdict": "A",
+   "orders": [
+    "1",
+    "2"
+   ],
+   "reason_A_first": "Tip set 1 is more personalized, grounding each tip in the student\u2019s actual results while still following every decision.\n\nWINNER: 1",
+   "reason_B_first": "Tip set 2 is more personalized, using the student\u2019s own results while staying concrete and rule-compliant.\nWINNER: 2"
+  }
+ ]
+}

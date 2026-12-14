@@ -89,26 +89,28 @@ flowchart TD
 
 ## Fine-tuning an open model with Adaption
 
-On the laptop version, the tips are written by **Ready v2**: [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), a 4-billion-parameter open-weights model (Apache 2.0), fine-tuned with [Adaption](https://adaptionlabs.ai) and running on the laptop itself. Judged blind, on people it never saw in training, it is level with Gemma 4 31B, a hosted model nearly eight times its size.
+On the laptop version, the tips are written by **Ready v7**: [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), a 4-billion-parameter open-weights model (Apache 2.0), fine-tuned with [Adaption](https://adaptionlabs.ai) and running on the laptop itself. It learned from the best of several models' answers, as picked by two reward judges. Judged blind on 256 cards from people it never saw in training, it beats the version before it under two judges from different model families. Like that version, it is close to Gemma 4 31B, a hosted model nearly eight times its size: neither judge finds a significant difference.
 
-<p align="center"><img src="docs/eval-judging.png" width="720" alt="Blind judging against Gemma 4 31B on 64 held-out cards. v2: 8 wins, 47 ties, 9 losses. v1: 6 wins, 48 ties, 10 losses. v4: 2 wins, 8 ties, 54 losses. v3: 64 losses."></p>
+<p align="center"><img src="docs/eval-judging.png" width="720" alt="Blind judging against v2 on 256 held-out cards. DeepSeek V4 Flash: v7 66 wins, 153 ties, 37 losses; v6 63, 131, 62; v5 40, 129, 87. GLM 5.3 Flash: v7 108 wins, 110 ties, 38 losses."></p>
 
 | Step | What I did |
 |---|---|
-| **1. Cards from real people** | `training/make_cards_v4.py` turns **310 real people** from MPI-LEMON and SRM into cards with the app's own card builder, **split by person**: 2,495 training cards from 278 people, 64 test cards from 32 people the model never sees. |
-| **2. A teacher** | Qwen 3.5 397B on Adaption writes the tips under the app's rules; strict checks (`tip_rules.py`) keep 2,356 cards. |
-| **3. AutoScientist** | A LoRA adapter on Qwen3.5-4B (rank 32, alpha 64, learning rate 1e-4, 2 epochs), trained on the card alone so the model learns the rules instead of reading them at run time. |
-| **4. On the laptop** | The adapter is merged into the base weights and saved at 8 bits (4.2 GB) for `mlx_lm.server`. If it is down or slow, the app asks Gemma on Adaption, then falls back to the built-in tips. |
-| **5. Evaluation** | Every writer answers the 64 held-out cards. Tips are checked against the rules and judged blind, in both orders, by DeepSeek V4 Flash and GLM 5.3 Flash. |
+| **1. Cards from real people** | `training/make_cards_v4.py` and `make_cards_v5.py` turn **310 real people** from MPI-LEMON and SRM into cards with the app's own card builder, **split by person**: 32 people are held out for 256 test cards and never appear in training. |
+| **2. Many writers** | Qwen 3.8 27B, Gemma 4 31B, Qwen 3.5 397B and the previous model answer each training card (`candidates.py`). |
+| **3. Verifiers and reward judges** | Rule checks (`tip_rules.py`) drop broken answers. Two reward judges, Qwen 3.8 27B and Nemotron 120B, score every tip after reading what each decision means in the app; only cards whose every tip scores 7 of 10 or more are kept, 1,029 of 2,400 (`reward_judge.py`, `select_data.py`). |
+| **4. AutoScientist** | A LoRA adapter on Qwen3.5-4B (rank 32, alpha 64, learning rate 1e-4, 3 epochs), trained on the card alone so the model learns the rules instead of reading them at run time. |
+| **5. On the laptop** | The adapter is merged into the base weights and saved at 8 bits (4.2 GB) for `mlx_lm.server`. If it is down or slow, the app asks Gemma on Adaption, then falls back to the built-in tips. |
+| **6. Evaluation** | Every writer answers the held-out cards. Tips are checked against the rules and judged blind, in both orders, by DeepSeek V4 Flash and GLM 5.3 Flash, which are from other families than the reward judges. |
 
-| Writer | Runs on | Passes every rule | Blind judging vs Gemma 31B | Median time |
+| Writer | Runs on | Passes every rule | Blind judging, wins · ties · losses | Median time |
 |---|---|---|---|---|
-| **Ready v2** · Qwen3.5-4B fine-tuned | Laptop | **64/64** | 8 wins · 47 ties · 9 losses (DeepSeek)<br>14 · 31 · 19 (GLM) | 2.7 s |
+| **Ready v7** · Qwen3.5-4B fine-tuned | Laptop | **256/256** | vs v2, 256 cards: **66 · 153 · 37** (DeepSeek), **108 · 110 · 38** (GLM)<br>vs Gemma 31B, 64 cards: 9 · 45 · 10 (DeepSeek), 13 · 31 · 20 (GLM) | **2.5 s** |
+| Ready v2 · previous | Laptop | 256/256 | vs Gemma 31B: 8 · 47 · 9 (DeepSeek), 14 · 31 · 19 (GLM) | 2.7 s |
 | Ready v1 · first fine-tune | Laptop | 61/64 | 6 · 48 · 10 (DeepSeek) | 5.3 s |
 | Qwen3.5-4B + rules · not fine-tuned | Laptop | 47/64 | | 4.6 s |
 | Gemma 4 31B + rules | Adaption | 64/64 | | 1.1 s, but 8 of 64 over the 25 s limit |
 
-**What did not work.** v2's advice repeats, because its teacher copied the examples in the app's prompt. Two more models (v3, v4), trained with identical settings on more varied data that explained each tip with the student's own result, wrote far more personal tips and lost clearly in blind judging: the judges penalised reasons that overclaimed or read as beside the point. Ready already shows each result next to its tip, so the next version keeps the varied ideas and drops the reasons. The full write-up is in the [model card](training/MODEL_CARD.md), and the method in [training/README.md](training/README.md).
+**What it took.** v2's advice repeated itself, because its single teacher copied the examples in the app's prompt. v3 and v4 explained each tip with the student's own result and lost clearly: the judges penalised reasons that overclaimed or read as beside the point. v5 switched to best-of-n data with reward judges and still lost, 40 wins to 87; the judges' reasons showed why. Its reward judges had never seen what each decision means in the app, so tips that drifted from the decision still scored 8 of 10. v6 dropped the reasons and drew level. v7 showed the reward judges the app's meaning of every decision, and won. Most of its lead comes from keeping the app's rule against number words, which v2 breaks in 41% of its tips ("one idea at a time"); where v2 kept that rule, the judges preferred v2's fuller tips or called a tie. The full write-up is in the [model card](training/MODEL_CARD.md), and the method in [training/README.md](training/README.md).
 
 ## Two ways to run it
 
@@ -131,7 +133,7 @@ uvicorn server:app --port 8000
 
 Open http://localhost:8000.
 
-- **Your own model:** set `PROFILE_BACKEND=openai`, `OPENAI_BASE_URL` and `OPENAI_MODEL` to use any OpenAI-compatible server (mlx-lm, Ollama, vLLM, LM Studio). Add `OPENAI_PROMPT=card` for a model fine-tuned on the card alone, like Ready v2 ([training/README.md](training/README.md)).
+- **Your own model:** set `PROFILE_BACKEND=openai`, `OPENAI_BASE_URL` and `OPENAI_MODEL` to use any OpenAI-compatible server (mlx-lm, Ollama, vLLM, LM Studio). Add `OPENAI_PROMPT=card` for a model fine-tuned on the card alone, like Ready v7 ([training/README.md](training/README.md)).
 - **Browser-only copy:** `bash build_site.sh` builds `_site/`, the folder GitHub Pages serves (see `.github/workflows/pages.yml`).
 
 ## What's inside
@@ -162,7 +164,7 @@ build_site.sh     builds the GitHub Pages copy
 - **[MPI-LEMON](https://fcon_1000.projects.nitrc.org/indi/retro/MPI_LEMON.html)** (Max Planck Institute, Leipzig): resting EEG and cognitive tests behind the norms and the training cards.
 - **[SRM resting-state EEG](https://openneuro.org/datasets/ds003775)** (OpenNeuro ds003775, CC0): resting EEG, the repeat recordings for the stability check, and the two recordings in `demo_files/`.
 - **[Adaption](https://adaptionlabs.ai):** Adaptive Data, AutoScientist fine-tuning and hosted models: Qwen 3.5 397B (teacher), Gemma 4 31B (fallback), DeepSeek V4 Flash and GLM 5.3 Flash (judges).
-- **[Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B)** (Apache 2.0): the open model fine-tuned into Ready v2, served with [mlx-lm](https://github.com/ml-explore/mlx-lm).
+- **[Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B)** (Apache 2.0): the open model fine-tuned into Ready v7, served with [mlx-lm](https://github.com/ml-explore/mlx-lm).
 - **[MNE-Python](https://github.com/mne-tools/mne-python)**, **[FOOOF](https://github.com/fooof-tools/fooof)**, SciPy and FastAPI.
 - **Music in the pitch film:** Sascha Ende, ende.app (CC BY 4.0).
 
