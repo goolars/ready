@@ -43,10 +43,11 @@ const fmt1 = x => pyRound(x, 1).toFixed(1);
 const BROWSER_LATENCY_MS = 65;
 const femaleWeight = sex => ({ female: 1.0, male: 0.0 })[(sex || '').toLowerCase()] ?? 0.5;
 const normExpected = (key, age, sex) => { const n = NORMS[key]; return n.intercept + n.slope_per_year * age + (n.female || 0) * femaleWeight(sex); };
-function alphaInfo(iaf, age, sex) {
-  const expected = normExpected('iaf', age, sex);
-  return { iaf_hz: iaf, expected_for_age_hz: pyRound(expected, 2), percentile_for_age: pct((iaf - expected) / NORMS.iaf.resid_sd),
-           retest_variation_hz: NORMS.retest_iaf_abs_diff_hz };
+function alphaInfo(f, age, sex) {  // server.py alpha_info()
+  const key = f.alpha_cog_hz ? 'alpha_cog' : 'iaf', hz = f.alpha_cog_hz || f.iaf_hz, n = NORMS[key];
+  const expected = normExpected(key, age, sex), z = (hz - expected) / n.resid_sd, e = n.retest_sd / n.resid_sd;
+  return { alpha_hz: hz, iaf_hz: f.iaf_hz, expected_for_age_hz: pyRound(expected, 2), percentile_for_age: pct(z),
+           percentile_range: [pct(z - e), pct(z + e)], retest_variation_hz: pyRound(n.retest_sd, 2) };
 }
 function rtPercentile(rt, age, sex) {
   const lab = Math.max(120.0, rt - BROWSER_LATENCY_MS);
@@ -62,6 +63,7 @@ function contextNotes(sleep, caffeine, alphabet, hasTmt) {
 }
 
 /* ---------- the plan (server.py plan_rows): fixed rules on the results ---------- */
+const SOUND_COST_MEAN = 6.0, SOUND_WEIGHT = 8.4 ** 2 / (8.4 ** 2 + 18.5 ** 2);
 function roundPairs(rounds) {
   const sil = rounds.filter(r => !r.sound).map(r => r.hits), snd = rounds.filter(r => r.sound).map(r => r.hits);
   return sil.slice(0, Math.min(sil.length, snd.length)).map((a, i) => [a, snd[i]]);
@@ -71,17 +73,22 @@ function planRows(caps, mem, sleep, tmtRatio, rounds) {
   if (mem) {
     const s = mem.silent_pct, n = mem.sound_pct, d = s - n;
     const pairs = rounds && rounds.length ? roundPairs(rounds) : [];
-    let r, impact, prio, same;
-    if (d >= 10) {
+    let r, impact, prio;
+    // Weigh four rounds against what is known about everyone (server.py, analysis/where_rule.py).
+    const post = SOUND_COST_MEAN + SOUND_WEIGHT * (d - SOUND_COST_MEAN);
+    if (post >= 2) {
       r = ['Study in silence', 'Use the quiet floor of the library or earplugs, and skip music with lyrics while you learn.'];
-      impact = `Sound cost you about 1 in ${Math.max(2, pyRound(s / d))} digits`; prio = d / 10; same = pairs.filter(([a, b]) => a > b).length;
-    } else if (d <= -10) {
+      if (d >= 10) { impact = `Sound cost you about 1 in ${Math.max(2, pyRound(s / d))} digits`; prio = d / 10; }
+      else if (d > 0) { impact = `${d} points lower with sound, as for most people`; prio = 0.3; }
+      else { impact = 'Too close to call in four rounds, and sound lowers recall for most people'; prio = 0.3; }
+    } else if (post <= -2) {
       r = ['Add background sound', 'Try a café or brown noise in your headphones, and keep lyrics out of it.'];
-      impact = `You recalled ${-d} points more with sound`; prio = -d / 12; same = pairs.filter(([a, b]) => b > a).length;
+      impact = `You recalled ${-d} points more with sound`; prio = -d / 12;
     } else {
-      r = ['Study anywhere', "Background sound didn't change your recall, so pick whatever place is easiest to get to."];
-      impact = 'Sound made no real difference'; prio = 0.2; same = null;
+      r = ['Study anywhere', "Sound didn't hold you back, so pick whatever place is easiest to get to."];
+      impact = `You recalled ${-d} points more with sound`; prio = 0.2;
     }
+    const same = d > 0 ? pairs.filter(([a, b]) => a > b).length : d < 0 ? pairs.filter(([a, b]) => b > a).length : null;
     const viz = { type: 'bars', silent: s, sound: n, impact };
     if (pairs.length && same !== null) viz.consistency = `${d > 0 ? 'Lower' : 'Higher'} with sound in ${same} of ${pairs.length} round pairs`;
     rows.push({ key: 'WHERE', label: 'Where', action: r[0], tip: r[1], priority: prio, viz });
@@ -571,7 +578,7 @@ function fooof(freqs, spectrum, range, opts) {
   const mean = a => a.reduce((x, y) => x + y, 0) / a.length, mp = mean(ps), mm = mean(model);
   let sxy = 0, sxx = 0, syy = 0;
   ps.forEach((v, i) => { sxy += (v - mp) * (model[i] - mm); sxx += (v - mp) ** 2; syy += (model[i] - mm) ** 2; });
-  return { aperiodic: ap, peaks, r2: (sxy / Math.sqrt(sxx * syy)) ** 2 };
+  return { aperiodic: ap, peaks, r2: (sxy / Math.sqrt(sxx * syy)) ** 2, freqs: f, flat: ps.map((v, i) => v - apFit[i]) };
 }
 
 /* ---------- features.py extract() ---------- */
@@ -593,9 +600,17 @@ function extract(rec, fileName) {
   const best = alpha.length ? alpha.reduce((a, b) => (b[1] > a[1] ? b : a)) : null;
   const band = (lo, hi) => spec.reduce((s, v, j) => s + (freqs[j] >= lo && freqs[j] < hi ? v : 0), 0), total = band(1, 40);
   const iaf = best ? best[0] : null;
+  let cog = null;  // alpha centre of gravity (features.py)
+  if (iaf) {
+    let sw = 0, sfw = 0;
+    fm.freqs.forEach((fq, i) => {
+      if (fq >= Math.max(7.0, iaf - 2.5) && fq <= Math.min(14.0, iaf + 2.5)) { const w = Math.max(0, 10 ** fm.flat[i] - 1); sw += w; sfw += fq * w; }
+    });
+    cog = sw > 0 ? sfw / sw : null;
+  }
   const out = {
     file: fileName, duration_s: pyRound(dur, 1), n_channels_used: chans.length,
-    iaf_hz: iaf ? pyRound(iaf, 2) : null, alpha_peak_power: pyRound(best ? best[1] : 0, 3),
+    iaf_hz: iaf ? pyRound(iaf, 2) : null, alpha_cog_hz: cog ? pyRound(cog, 2) : null, alpha_peak_power: pyRound(best ? best[1] : 0, 3),
     aperiodic_exponent: pyRound(fm.aperiodic[1], 3), aperiodic_offset: pyRound(fm.aperiodic[0], 3),
     rel_theta: pyRound(band(4, 8) / total, 4), rel_alpha: pyRound(band(8, 13) / total, 4), rel_beta: pyRound(band(13, 30) / total, 4),
     fit_r2: pyRound(fm.r2, 3),
@@ -627,7 +642,7 @@ async function eeg(file, age, sex) {
     throw new Error("Couldn't read this file. Upload a resting EEG recording as EDF or BDF, or a Muse CSV from Mind Monitor.");
   }
   const out = { features: f, quality_ok: f.quality_ok, quality_issues: f.quality_issues };
-  if (f.quality_ok) out.alpha = alphaInfo(f.iaf_hz, +age, sex);
+  if (f.quality_ok) out.alpha = alphaInfo(f, +age, sex);
   return out;
 }
 async function demoList() { await ready(); return SAMPLES.map(s => ({ id: s.id, age: s.age, sex: s.sex })); }
@@ -636,7 +651,7 @@ async function demo(id, age, sex) {
   const s = SAMPLES.find(x => x.id === id);
   if (!s) throw new Error('Not Found');
   const n = age == null || age === '' ? 0 : +age, [a, x] = n ? [n, sex || null] : [s.age, s.sex];  // as the server: no age, use the sample's own
-  return { id, age: a, sex: x, features: s.features, alpha: s.features.quality_ok ? alphaInfo(s.features.iaf_hz, a, x) : null };
+  return { id, age: a, sex: x, features: s.features, alpha: s.features.quality_ok ? alphaInfo(s.features, a, x) : null };
 }
 
 root.ReadyLocal = { profile, eeg, demoList, demo, _test: { setData(n, s) { NORMS = n; SAMPLES = s; }, extract, readEDF, readMuseCSV, pyRound, erf } };

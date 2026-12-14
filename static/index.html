@@ -305,6 +305,7 @@ async function call(path, opts = {}) {
 }
 const $ = id => document.getElementById(id);
 const ord = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({1:'st',2:'nd',3:'rd'}[n % 10] || 'th'));
+const rangeTxt = a => a.percentile_range && a.percentile_range[0] !== a.percentile_range[1] ? ` (likely ${ord(a.percentile_range[0])}–${ord(a.percentile_range[1])})` : '';  // one recording leaves this much open
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FLOW = ['landing','you','eeg','speed','memory','switch','results'];
@@ -560,7 +561,7 @@ $('youNext').onclick = () => go('eeg');
 function showEeg(d, label) {
   S.eeg = d.alpha; S.spec = d.features && d.features.spectrum; $('eegErr').textContent = '';
   $('eegOk').hidden = false; $('eegNext').hidden = false;
-  $('eegOk').innerHTML = `<div><b class="num">${d.alpha.iaf_hz.toFixed(1)} Hz</b> <span class="small">alpha peak · ${ord(d.alpha.percentile_for_age)} percentile for your age</span></div><span class="small">${esc(label)}</span>`;
+  $('eegOk').innerHTML = `<div><b class="num">${(d.alpha.alpha_hz ?? d.alpha.iaf_hz).toFixed(1)} Hz</b> <span class="small">alpha rhythm · ${ord(d.alpha.percentile_for_age)} percentile for your age${rangeTxt(d.alpha)}</span></div><span class="small">${esc(label)}</span>`;
 }
 async function upload(f) {
   if (!f) return;
@@ -797,8 +798,8 @@ async function buildResults() {
       <span>Numbers + letters</span><div class="track"><i data-w="${b / mx * 100}" style="background:#f472b6"></i></div><b>${b.toFixed(1)} s</b></div>
       <span class="vcap">Time to tap all 16 circles in each part</span></div>`;
   }
-  if (S.eeg) also += `<div class="card dark mcard spectrum"><div class="mhead"><b>Your brain rhythm</b><span>${S.eeg.iaf_hz.toFixed(1)} Hz</span></div>
-    ${S.spec ? spectrumSVG(S.spec, S.eeg.iaf_hz) : ''}<span class="vcap">Alpha peak, ${ord(S.eeg.percentile_for_age)} percentile for your age. It changes with age, not with ability.</span></div>`;
+  if (S.eeg) also += `<div class="card dark mcard spectrum"><div class="mhead"><b>Your brain rhythm</b><span>${(S.eeg.alpha_hz ?? S.eeg.iaf_hz).toFixed(1)} Hz</span></div>
+    ${S.spec ? spectrumSVG(S.spec, S.eeg.alpha_hz ?? S.eeg.iaf_hz) : ''}<span class="vcap">Alpha rhythm, ${ord(S.eeg.percentile_for_age)} percentile for your age${rangeTxt(S.eeg)}. It changes with age, not with ability.</span></div>`;
   $('also').innerHTML = also; $('alsoWrap').hidden = !also;
   $('notes').innerHTML = (d.context_notes || []).map(n => `<p>${esc(n)}</p>`).join('');
   $('fine').textContent = 'Percentiles compare you with adults of your age and sex in Germany and Norway. One session, so treat it as a starting point.'

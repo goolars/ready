@@ -68,6 +68,15 @@ def extract(path):
     alpha = [pk for pk in peaks if 7 <= pk[0] <= 14]
     iaf = float(max(alpha, key=lambda pk: pk[1])[0]) if alpha else None
     alpha_pw = float(max(alpha, key=lambda pk: pk[1])[1]) if alpha else 0.0
+    # Alpha centre of gravity: the power-weighted mean frequency of the alpha peak above the aperiodic fit, within
+    # 2.5 Hz of the peak (Klimesch 1999; Corcoran et al. 2018). Twice as repeatable between recordings as the peak's
+    # centre alone (analysis/RESULTS.md): retest SD 0.27 vs 0.47 Hz in 42 people recorded twice.
+    cog = None
+    if iaf:
+        flat = fm.power_spectrum - fm._ap_fit
+        m = (fm.freqs >= max(7.0, iaf - 2.5)) & (fm.freqs <= min(14.0, iaf + 2.5))
+        w = np.clip(10 ** flat[m] - 1, 0, None)
+        cog = float((fm.freqs[m] * w).sum() / w.sum()) if w.sum() > 0 else None
 
     def band(lo, hi):
         m = (freqs >= lo) & (freqs < hi)
@@ -78,6 +87,7 @@ def extract(path):
         "duration_s": round(float(dur), 1),
         "n_channels_used": len(chans),
         "iaf_hz": round(iaf, 2) if iaf else None,
+        "alpha_cog_hz": round(cog, 2) if cog else None,
         "alpha_peak_power": round(alpha_pw, 3),
         "aperiodic_exponent": round(float(exponent), 3),
         "aperiodic_offset": round(float(offset), 3),

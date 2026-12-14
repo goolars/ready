@@ -1,0 +1,39 @@
+{
+ "people": 131,
+ "mean_cost": 12.22,
+ "true_sd": 8.41,
+ "noise_sd_4v4": 17.87,
+ "shrinkage": 0.181,
+ "rules": {
+  "current": {
+   "same_verdict_on_retake": 0.469,
+   "points_lost": 3.7,
+   "wrong_direction": 0.099,
+   "verdicts": {
+    "anywhere": 0.361,
+    "silence": 0.523,
+    "sound": 0.116
+   }
+  },
+  "shrunk": {
+   "same_verdict_on_retake": 0.996,
+   "points_lost": 1.03,
+   "wrong_direction": 0.078,
+   "verdicts": {
+    "anywhere": 0.002,
+    "silence": 0.998,
+    "sound": 0.0
+   }
+  },
+  "shrunk, half the average cost": {
+   "same_verdict_on_retake": 0.881,
+   "points_lost": 1.3,
+   "wrong_direction": 0.073,
+   "verdicts": {
+    "anywhere": 0.06,
+    "silence": 0.935,
+    "sound": 0.005
+   }
+  }
+ }
+}

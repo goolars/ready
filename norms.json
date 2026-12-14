@@ -1,10 +1,13 @@
 {
  "iaf": {
-  "intercept": 10.391080416080833,
-  "slope_per_year": -0.012889948595861279,
-  "resid_sd": 0.8976490082947879,
-  "n": 310,
-  "female": 0.16366680212818258
+  "intercept": 10.3875,
+  "slope_per_year": -0.01311,
+  "female": 0.177,
+  "resid_sd": 0.9021,
+  "n": 299,
+  "retest_sd": 0.4694,
+  "retest_n": 42,
+  "source": "MPI-LEMON + SRM eyes-closed resting EEG, Ready's own pipeline (features.py); analysis/RESULTS.md"
  },
  "rt_log_ms": {
   "intercept": 5.216245288399507,
@@ -17,8 +20,8 @@
  "retest_iaf_abs_diff_hz": 0.46,
  "retest_iaf_r": 0.744,
  "validation": {
-  "n_people": 310,
-  "note": "After age adjustment, resting EEG features predicted no capability (|r|<=0.13, LEMON->SRM)"
+  "n_people": 299,
+  "note": "Once age and sex are known, all resting EEG features together add no out-of-sample R^2 for any ability (largest gain +0.003); see analysis/RESULTS.md"
  },
  "tmt_log_ratio": {
   "intercept": 0.6540510157278426,
@@ -27,5 +30,15 @@
   "resid_sd": 0.294613933872386,
   "n": 226,
   "source": "MPI-LEMON Trail Making Test, log(B time / A time)"
+ },
+ "alpha_cog": {
+  "intercept": 10.4138,
+  "slope_per_year": -0.01154,
+  "female": 0.1986,
+  "resid_sd": 0.8197,
+  "n": 299,
+  "retest_sd": 0.3194,
+  "retest_n": 42,
+  "source": "MPI-LEMON + SRM eyes-closed resting EEG, Ready's own pipeline (features.py); analysis/RESULTS.md"
  }
 }

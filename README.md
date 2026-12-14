@@ -33,10 +33,10 @@ The live site runs entirely in your browser. Nothing to install, and your record
 
 | Test | What you do | What it decides |
 |---|---|---|
-| **Memory, with and without sound** | Recall 7 digits in order, 8 rounds. Half the rounds play background sound. | **Where** you study. Recall 10 or more points lower with sound gives *Study in silence*; 10 or more points higher gives *Add background sound*. Your recall in silence sets **chunk size**. |
+| **Memory, with and without sound** | Recall 7 digits in order, 8 rounds. Half the rounds play background sound. | **Where** you study. Four rounds a side swing by about 18 points on chance alone, so your difference is weighed against a lab study of 131 people in which background sound lowered recall for most. You get *Study in silence* unless sound helped you by 18 points or more (*Study anywhere*) or by 41 or more (*Add background sound*). On real trial data this verdict repeats on a retake 88% of the time, against 47% for a plain ±10-point cut ([analysis](analysis/RESULTS.md#5-study-in-silence-or-with-sound-what-four-rounds-can-decide)). Your recall in silence sets **chunk size**. |
 | **Speed** | Tap when the box turns green, 10 times. | Your median reaction time, scored against age- and sex-matched norms. |
 | **Switching** | Tap 16 circles: numbers, then numbers and letters in turn. | Whether to keep **one subject per block** or **mix topics**, from how much switching slows you down compared with people your age. |
-| **EEG** *(optional)* | Upload a resting recording: EDF, BDF or a Muse CSV. | Nothing about ability. You see your alpha peak and percentile for your age, because that is all the data supports (see below). |
+| **EEG** *(optional)* | Upload a resting recording: EDF, BDF or a Muse CSV. | Nothing about ability. You see your alpha rhythm and its percentile for your age, with the range one recording leaves open, because that is all the data supports (see below). |
 
 ## A plan you can act on
 
@@ -48,28 +48,29 @@ Each card is one decision, the number behind it, and one concrete thing to do. T
 
 <p align="center"><img src="docs/insights.png" width="900" alt="Charts of memory round by round, reaction speed, switching cost and the EEG spectrum"></p>
 
-Nothing is hidden behind a score. You see every memory round, every tap, both switching times and your full EEG spectrum with its alpha peak.
+Nothing is hidden behind a score. You see every memory round, every tap, both switching times and your full EEG spectrum with its alpha rhythm.
 
 ## The honest part
 
-Ready started with a question: can a resting EEG tell you your strengths? I tested it on 310 people from two open datasets, [MPI-LEMON](https://fcon_1000.projects.nitrc.org/indi/retro/MPI_LEMON.html) in Germany and [SRM](https://openneuro.org/datasets/ds003775) in Norway: 356 recordings, about 10 GB.
+Ready started with a question: can a resting EEG tell you your strengths? I tested it on 299 adults from two open datasets, [MPI-LEMON](https://fcon_1000.projects.nitrc.org/indi/retro/MPI_LEMON.html) in Germany and [SRM](https://openneuro.org/datasets/ds003775) in Norway, each with an eyes-closed recording and lab-measured abilities. Every number below, and the code behind it, is in [`analysis/RESULTS.md`](analysis/RESULTS.md).
 
 | Check | Result |
 |---|---|
-| Alpha peak vs. processing speed, raw | r = +0.18 in Germany, +0.09 in Norway |
-| The same, once age is taken into account | **r = 0.01 in both** |
-| Young people only / older people only | r = +0.06 / −0.09 |
-| Five EEG measures combined, trained in Germany, tested in Norway | r between 0 and 0.13 for every ability |
-| Alpha peak, same person recorded twice (42 people) | r = 0.74, about 0.46 Hz apart |
+| Alpha frequency vs. processing speed, raw | r = +0.11 in Germany, +0.08 in Norway |
+| The same, once age and sex are held constant | **r = −0.04 and −0.01**; Bayes factors of 12 to 14 *for* no link, across all three abilities |
+| All nine EEG measures together, predicting people the model never saw | add at most 0.003 R² over age and sex (none significant) |
+| Trained in Germany, tested in Norway, and back | r between −0.03 and +0.17 for every ability |
+| The strongest hint: alpha *power* | r ≈ +0.15 with every ability, but no link survives correction for the 27 pairs tested |
+| Same person recorded twice (42 people) | alpha peak 0.47 Hz apart (ICC 0.75); alpha centre of gravity 0.32 Hz (ICC 0.87) |
 
-The resting EEG mostly reflects age. Older brains have a slower alpha rhythm *and* slower test scores, which is where the raw link comes from. So Ready never infers ability from an EEG: abilities come from the tests, the EEG is shown as what it is (a stable trait that tracks age), and every plan decision is tied to a number you produced.
+The resting EEG mostly reflects age. Older brains have a slower alpha rhythm *and* slower test scores, which is where the raw link comes from. So Ready never infers ability from an EEG: abilities come from the tests, and the EEG is shown as what it is, a stable trait that tracks age. Ready reports the alpha rhythm's centre of gravity, the steadiest measure, with the range a single recording leaves open ("81st percentile for your age, likely 68th–89th").
 
 ## How the plan is made
 
 ```mermaid
 flowchart TD
     T["Three browser tests"]:::test --> R["Fixed rules: one decision per result"]:::rule
-    E["EEG recording (optional)"]:::test --> A["Alpha peak vs. your age"]:::rule
+    E["EEG recording (optional)"]:::test --> A["Alpha rhythm vs. your age"]:::rule
     R --> M["A language model writes each tip"]:::lm
     M --> C{"Passes the checks?"}:::rule
     C -- yes --> P["Your study plan"]:::out
@@ -137,7 +138,7 @@ Open http://localhost:8000.
 
 ```
 server.py         FastAPI app: plan rules, norms, percentiles and the tip writer
-features.py       EEG features: MNE 1–45 Hz filter, Welch spectrum, FOOOF alpha peak
+features.py       EEG features: MNE 1–45 Hz filter, Welch spectrum, FOOOF alpha peak and centre of gravity
 norms.json        age- and sex-matched norms fitted on MPI-LEMON and SRM
 static/           the page, the in-browser engine (local.js) and the pitch page
 training/         cards, teacher, fine-tuning, evaluation and the model card

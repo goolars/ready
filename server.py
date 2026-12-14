@@ -86,12 +86,17 @@ def norm_expected(key, age, sex):
     return n["intercept"] + n["slope_per_year"] * age + n.get("female", 0.0) * female_weight(sex)
 
 
-def alpha_info(iaf, age, sex=None):
-    n = NORMS["iaf"]
-    expected = norm_expected("iaf", age, sex)
-    return {"iaf_hz": iaf, "expected_for_age_hz": round(expected, 2),
-            "percentile_for_age": pct((iaf - expected) / n["resid_sd"]),
-            "retest_variation_hz": NORMS["retest_iaf_abs_diff_hz"]}
+def alpha_info(f, age, sex=None):
+    """The alpha rhythm as Ready reports it: its centre of gravity, which repeats between recordings better than the
+    peak alone (retest SD 0.32 vs 0.47 Hz), placed among people of the same age and sex. percentile_range is where
+    the person's usual value most likely sits (plus or minus one retest SD), since one recording cannot pin it down."""
+    key = "alpha_cog" if f.get("alpha_cog_hz") else "iaf"
+    hz, n = f.get("alpha_cog_hz") or f["iaf_hz"], NORMS[key]
+    expected = norm_expected(key, age, sex)
+    z, e = (hz - expected) / n["resid_sd"], n["retest_sd"] / n["resid_sd"]
+    return {"alpha_hz": hz, "iaf_hz": f["iaf_hz"], "expected_for_age_hz": round(expected, 2),
+            "percentile_for_age": pct(z), "percentile_range": [pct(z - e), pct(z + e)],
+            "retest_variation_hz": round(n["retest_sd"], 2)}
 
 
 def rt_percentile(rt_ms, age, sex=None):
@@ -120,6 +125,12 @@ def context_notes(sleep, caffeine, alphabet=None, has_tmt=False):
 
 # ---- The plan: decisions are fixed rules on the results; only the tips are written by the model ----
 
+# Background sound and recall, from 131 people with 21 lists in each condition (Elliott et al. 2022, OSF kpc9d):
+# sound cost 12 points on average with a true person-to-person spread of 8; a 4-vs-4 test adds 18 points of chance.
+SOUND_COST_MEAN = 6.0  # half the lab cost: Ready runs online with synthetic chatter, which disrupts less than speech
+SOUND_WEIGHT = 8.4 ** 2 / (8.4 ** 2 + 18.5 ** 2)  # how much of a person's own 4-vs-4 difference is signal (~0.17)
+
+
 def round_pairs(rounds):
     """Pair the i-th silent round with the i-th sound round (the test runs them in ABBA order)."""
     sil = [r["hits"] for r in rounds if not r.get("sound")]
@@ -134,17 +145,25 @@ def plan_rows(caps: Dict[str, Optional[int]], mem: Optional[dict], sleep=None, t
         s, n = mem["silent_pct"], mem["sound_pct"]
         d = s - n  # 10 points ~ 3 of 28 digits
         pairs = round_pairs(rounds) if rounds else []
-        if d >= 10:
+        # Four rounds a side cannot measure one person's sound effect: chance alone moves the difference by ~18 points,
+        # and retakes agree only half the time. So the person's result is weighed against what is known about everyone
+        # (analysis/where_rule.py): sound costs most people recall, and almost nobody recalls more with it.
+        post = SOUND_COST_MEAN + SOUND_WEIGHT * (d - SOUND_COST_MEAN)
+        if post >= 2:
             r = ("Study in silence", "Use the quiet floor of the library or earplugs, and skip music with lyrics while you learn.")
-            impact, prio = f"Sound cost you about 1 in {max(2, round(s / d))} digits", d / 10
-            same = sum(a > b for a, b in pairs)
-        elif d <= -10:
+            if d >= 10:
+                impact, prio = f"Sound cost you about 1 in {max(2, round(s / d))} digits", d / 10
+            elif d > 0:
+                impact, prio = f"{d} points lower with sound, as for most people", 0.3
+            else:
+                impact, prio = "Too close to call in four rounds, and sound lowers recall for most people", 0.3
+        elif post <= -2:
             r = ("Add background sound", "Try a café or brown noise in your headphones, and keep lyrics out of it.")
             impact, prio = f"You recalled {-d} points more with sound", -d / 12
-            same = sum(b > a for a, b in pairs)
         else:
-            r = ("Study anywhere", "Background sound didn't change your recall, so pick whatever place is easiest to get to.")
-            impact, prio, same = "Sound made no real difference", 0.2, None
+            r = ("Study anywhere", "Sound didn't hold you back, so pick whatever place is easiest to get to.")
+            impact, prio = f"You recalled {-d} points more with sound", 0.2
+        same = sum(a > b for a, b in pairs) if d > 0 else sum(b > a for a, b in pairs) if d < 0 else None
         viz = {"type": "bars", "silent": s, "sound": n, "impact": impact}
         if pairs and same is not None:
             viz["consistency"] = f"{'Lower' if d > 0 else 'Higher'} with sound in {same} of {len(pairs)} round pairs"
@@ -198,13 +217,25 @@ def build_card(age, caps: Dict[str, Optional[int]], eeg: Optional[dict], mem: Op
     if caps.get("Processing speed") is not None:
         L.append(f"- Reaction speed: {ordinal(caps['Processing speed'])} percentile for age")
     if eeg:
-        L.append(f"- Resting EEG alpha rhythm: {eeg['iaf_hz']:.1f} Hz, {ordinal(eeg['percentile_for_age'])} percentile for age "
+        L.append(f"- Resting EEG alpha rhythm: {eeg.get('alpha_hz', eeg['iaf_hz']):.1f} Hz, {ordinal(eeg['percentile_for_age'])} percentile for age "
                  "(tracks age, not ability)")
     if sleep == "under6":
         L.append("- Slept under 6 hours last night")
     L += ["", "Plan decisions:"] + [f"- {r['key']}: {r['action']}" for r in rows]
     L += ["", "Write one tip for each plan decision."]
     return "\n".join(L)
+
+
+SOUND_HARM = re.compile(r"\b(lower\w*|hurt\w*|cost\w*|drop\w*|cut|cuts|reduc\w*|disrupt\w*|harm\w*|worse|weaken\w*|interfer\w*)\b", re.I)
+YOUR_RESULT = re.compile(r"\byour (own )?(recall|memory|score|result|test)", re.I)
+
+
+def tip_true(key, t, mem):
+    """A WHERE tip may not tell a student that sound lowered their recall when their own result does not show it
+    (the plan says "Study in silence" for most people, including some who did as well or better with sound)."""
+    if key != "WHERE" or not mem or mem["silent_pct"] - mem["sound_pct"] > 0:
+        return True
+    return not (YOUR_RESULT.search(t) and SOUND_HARM.search(t))
 
 
 def tip_ok(t):
@@ -250,6 +281,11 @@ def llm_tips(card):
 
 
 app = FastAPI(title="Ready")
+# CORS_ORIGINS lets another site use this server, e.g. the GitHub Pages copy asking a hosted copy for the model's tips
+if os.getenv("CORS_ORIGINS"):
+    from fastapi.middleware.cors import CORSMiddleware
+    app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in os.environ["CORS_ORIGINS"].split(",") if o.strip()],
+                       allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 
 @app.post("/api/eeg")
@@ -269,7 +305,7 @@ async def eeg(file: UploadFile = File(...), age: float = Form(...), sex: str = F
         os.unlink(tmp.name)
     out = {"features": f, "quality_ok": f["quality_ok"], "quality_issues": f["quality_issues"]}
     if f["quality_ok"]:
-        out["alpha"] = alpha_info(f["iaf_hz"], age, sex)
+        out["alpha"] = alpha_info(f, age, sex)
     return out
 
 
@@ -311,7 +347,7 @@ def profile(req: ProfileReq):
                 used = 0
                 for r in rows:
                     t = tips.get(r["key"])
-                    if t and tip_ok(t):
+                    if t and tip_ok(t) and tip_true(r["key"], t, mem):
                         r["tip"] = t; used += 1
                 writer = model if used else None
                 if used < len(rows):
@@ -339,7 +375,7 @@ def demo_run(sid: str, age: Optional[float] = None, sex: Optional[str] = None):
         raise HTTPException(404)
     f = extract(str(HERE / "demo_files" / f"{sid}.edf"))
     age, sex = (age, sex or None) if age else (DEMO[sid]["age"], DEMO[sid].get("sex"))
-    a = alpha_info(f["iaf_hz"], age, sex) if f["quality_ok"] else None
+    a = alpha_info(f, age, sex) if f["quality_ok"] else None
     return {"id": sid, "age": age, "sex": sex, "features": f, "alpha": a, "lab_percentiles": DEMO[sid]["percentiles"]}
 
 
